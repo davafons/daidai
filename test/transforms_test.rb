@@ -21,8 +21,13 @@ class TransformsTest < Minitest::Test
   end
 
   def test_a_godan_u_verb_is_not_read_as_a_historical_volitional
-    refute(Daidai.deinflect("もらう").any? { _1.term == "もる" })
+    { "もらう" => "もる", "しまう" => "しむ", "つかう" => "つく", "向かう" => "向く" }.each do |surface, term|
+      misread = Daidai.deinflect(surface).select { _1.term == term && _1.matches_pos?(%w[v5]) }
+
+      assert_empty misread, "#{surface} read as #{term}"
+    end
     assert(Daidai.deinflect("思はう").any? { _1.term == "思う" && _1.inflections == %w[volitional] })
+    assert(Daidai.deinflect("買はう").any? { _1.term == "買う" && _1.matches_pos?(%w[v5]) })
   end
 
   def test_withdrawing_a_rule_upstream_no_longer_has_fails_the_merge
