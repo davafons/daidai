@@ -117,7 +117,8 @@ module Daidai
       # to a rule that already exists, so the chain shows the derivation. The
       # helper is gated on adj-i so it may inflect first (ならなかった), and the
       # negated forms land on ない so 〜てはいけない inside 〜なくてはいけない
-      # cannot win as prohibition.
+      # cannot win as prohibition. A helper in ません takes -ません instead, so
+      # でした may follow it (なりませんでした).
       "obligation" => {
         at: :end,
         description:
@@ -126,15 +127,15 @@ module Daidai
           "is the obligation: 行かなければならない = there is no not-going.",
         rules: [
           [ "なければならない", "なければ", %w[adj-i], %w[-ば] ],
-          [ "なければなりません", "なければ", %w[adj-i], %w[-ば] ],
+          [ "なければなりません", "なければ", %w[-ません], %w[-ば] ],
           [ "なければいけない", "なければ", %w[adj-i], %w[-ば] ],
-          [ "なければいけません", "なければ", %w[adj-i], %w[-ば] ],
+          [ "なければいけません", "なければ", %w[-ません], %w[-ば] ],
           [ "ねばならない", "ねば", %w[adj-i], %w[-ば] ],
-          [ "ねばなりません", "ねば", %w[adj-i], %w[-ば] ],
+          [ "ねばなりません", "ねば", %w[-ません], %w[-ば] ],
           [ "なくてはならない", "ない", %w[adj-i], %w[adj-i] ],
           [ "なくてはいけない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくてはなりません", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくてはいけません", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてはなりません", "ない", %w[-ません], %w[adj-i] ],
+          [ "なくてはいけません", "ない", %w[-ません], %w[adj-i] ],
           [ "なくちゃならない", "ない", %w[adj-i], %w[adj-i] ],
           [ "なくちゃいけない", "ない", %w[adj-i], %w[adj-i] ],
           [ "なくちゃだめ", "ない", %w[adj-i], %w[adj-i] ],
@@ -157,16 +158,16 @@ module Daidai
         rules: [
           [ "てはいけない", "て", %w[adj-i], %w[-て] ],
           [ "てはならない", "て", %w[adj-i], %w[-て] ],
-          [ "てはいけません", "て", %w[adj-i], %w[-て] ],
-          [ "てはなりません", "て", %w[adj-i], %w[-て] ],
+          [ "てはいけません", "て", %w[-ません], %w[-て] ],
+          [ "てはなりません", "て", %w[-ません], %w[-て] ],
           [ "てはだめ", "て", %w[adj-i], %w[-て] ],
           [ "ちゃいけない", "て", %w[adj-i], %w[-て] ],
           [ "ちゃならない", "て", %w[adj-i], %w[-て] ],
           [ "ちゃだめ", "て", %w[adj-i], %w[-て] ],
           [ "ではいけない", "で", %w[adj-i], %w[-て] ],
           [ "ではならない", "で", %w[adj-i], %w[-て] ],
-          [ "ではいけません", "で", %w[adj-i], %w[-て] ],
-          [ "ではなりません", "で", %w[adj-i], %w[-て] ],
+          [ "ではいけません", "で", %w[-ません], %w[-て] ],
+          [ "ではなりません", "で", %w[-ません], %w[-て] ],
           [ "ではだめ", "で", %w[adj-i], %w[-て] ],
           [ "じゃいけない", "で", %w[adj-i], %w[-て] ],
           [ "じゃならない", "で", %w[adj-i], %w[-て] ],
@@ -186,9 +187,13 @@ module Daidai
           [ "でもよい", "で", %w[adj-i], %w[-て] ],
           [ "てもかまわない", "て", %w[adj-i], %w[-て] ],
           [ "でもかまわない", "で", %w[adj-i], %w[-て] ],
-          [ "てもかまいません", "て", %w[adj-i], %w[-て] ],
-          [ "でもかまいません", "で", %w[adj-i], %w[-て] ],
+          [ "てもかまいません", "て", %w[-ません], %w[-て] ],
+          [ "でもかまいません", "で", %w[-ません], %w[-て] ],
           [ "てもだいじょうぶ", "て", %w[adj-i], %w[-て] ],
+          [ "ていい", "て", %w[adj-i], %w[-て] ],
+          [ "でいい", "で", %w[adj-i], %w[-て] ],
+          [ "てよい", "て", %w[adj-i], %w[-て] ],
+          [ "でよい", "で", %w[adj-i], %w[-て] ],
           [ "でもだいじょうぶ", "で", %w[adj-i], %w[-て] ]
         ]
       },
@@ -202,7 +207,9 @@ module Daidai
           [ "なくてもいい", "ない", %w[adj-i], %w[adj-i] ],
           [ "なくてもよい", "ない", %w[adj-i], %w[adj-i] ],
           [ "なくてもかまわない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくてもかまいません", "ない", %w[adj-i], %w[adj-i] ]
+          [ "なくてもかまいません", "ない", %w[-ません], %w[adj-i] ],
+          [ "なくていい", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてよい", "ない", %w[adj-i], %w[adj-i] ]
         ]
       },
       # The て-auxiliaries beside Yomitan's -おく and -しまう (0.2.4). The
@@ -350,6 +357,11 @@ module Daidai
         at: :end,
         description: "Having someone do, humble.\nUsage: attach いただく to the て-form of a verb.",
         rules: te("いただく", %w[v5])
+      },
+      "-てほしい" => {
+        at: :end,
+        description: "Wanting someone else to do something.\nUsage: attach ほしい to the て-form of a verb.",
+        rules: te("ほしい", %w[adj-i]) + te("欲しい", %w[adj-i])
       },
       "-てください" => {
         at: :end,

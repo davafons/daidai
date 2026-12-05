@@ -676,4 +676,26 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -いる -て], chain("読んどった", "読む")
     assert accepted?("飲んどります", "飲む", "v5m")
   end
+
+  # A helper in ません takes でした, so the polite past of each construction
+  # resolves as the plain past does.
+  def test_constructions_with_a_polite_past_helper
+    assert_equal %w[-た obligation -ば negative], chain("行かなければなりませんでした", "行く")
+    assert_equal %w[-た prohibition -て], chain("食べてはいけませんでした", "食べる")
+  end
+
+  # Permission and exemption also drop も (行っていい, 行かなくていい).
+  def test_permission_and_exemption_without_mo
+    assert_equal %w[permission -て], chain("行っていい", "行く")
+    assert_equal %w[permission -て], chain("読んでいい", "読む")
+    assert_equal %w[exemption negative], chain("行かなくていい", "行く")
+  end
+
+  # Wanting someone else to do something: ほしい after the て-form.
+  def test_tehoshii
+    assert_equal %w[-てほしい -て], chain("読んでほしい", "読む")
+    assert_equal %w[-た -てほしい -て], chain("来てほしかった", "来る")
+    assert_equal %w[-てほしい -ないで negative], chain("行かないでほしい", "行く")
+    assert_equal [ "wanting someone to (-tehoshii)", "te-form" ], shortest("読んでほしい", "読む").labels
+  end
 end

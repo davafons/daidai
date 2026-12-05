@@ -173,7 +173,7 @@ module Daidai
       "-ていらっしゃる" => "honorific state (-teirassharu)", "-なさる" => "honorific (-nasaru)",
       "contracted いらっしゃる" => "contracted (irassharu)",
       "-てもらう" => "having someone do (-temorau)", "-ていただく" => "having someone do, humble (-teitadaku)",
-      "-てください" => "polite request (-tekudasai)",
+      "-てください" => "polite request (-tekudasai)", "-てほしい" => "wanting someone to (-tehoshii)",
       "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "cannot (-kaneru)",
       "-かねない" => "might well (-kanenai)"
     }.freeze

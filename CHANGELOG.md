@@ -8,6 +8,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `-てほしい`, labelled `wanting someone to (-tehoshii)`: 読んでほしい and
+  行かないでほしい deinflect.
 - `-ていらっしゃる` (待っていらっしゃる, 待ってらっしゃる), labelled `honorific
   state (-teirassharu)`, and `-なさる` after a verb or a suru noun (帰りなさる,
   仕事なさる), labelled `honorific (-nasaru)`.
@@ -31,6 +33,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The polite past of obligation and prohibition deinflects
+  (行かなければなりませんでした, 食べてはいけませんでした), and so do
+  permission and exemption without も (行っていい, 行かなくていい).
 - 読んどる, 読んどった and 泳いどる deinflect, as 行っとる already did.
 - A na-adjective's すぎる and さ deinflect: 静かすぎる and 便利さ reach their
   na-adjective.
