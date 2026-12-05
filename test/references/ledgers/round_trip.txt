@@ -138,8 +138,8 @@ vs-s past negative 1  19/100	# e.g. あいさなかった, たいさなかった
 vs-s past negative 2  28/100	# e.g. かんさなかった, さっさなかった, せっさなかった
 vs-s potential 1  72/100	# e.g. あいせる, 愛せる, 対せる
 vs-s potential 2  28/100	# e.g. かんしえる, さっしえる, せっしえる
-vs-s potential 3  100/100	# e.g. あいしえる, 愛しえる, 対しえる
-vs-s potential 4  100/100	# e.g. あいしうる, 愛しうる, 対しうる
+vs-s potential 3  72/100	# e.g. あいしえる, 愛しえる, 対しえる
+vs-s potential 4  28/100	# e.g. かんせる, さっせる, せっせる
 vs-s potential negative 1  72/100	# e.g. あいせない, 愛せない, 対せない
 vs-s potential negative 2  28/100	# e.g. かんしえない, さっしえない, せっしえない
 vs-s potential negative 3  100/100	# e.g. あいしえない, 愛しえない, 対しえない

@@ -177,7 +177,7 @@ module Daidai
       "-てもらう" => "having someone do (-temorau)", "-ていただく" => "having someone do, humble (-teitadaku)",
       "-てください" => "polite request (-tekudasai)", "-てほしい" => "wanting someone to (-tehoshii)",
       "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "cannot (-kaneru)",
-      "-かねない" => "might well (-kanenai)"
+      "-得る" => "can (-uru)", "-かねない" => "might well (-kanenai)"
     }.freeze
 
     # One rule of a transform: an inflected suffix (or whole word) and what

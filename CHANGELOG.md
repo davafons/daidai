@@ -21,6 +21,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   高いでしょう, 会っただろう, 学生でしょう), with でしょう read as the polite
   だろう. An adjective's かろう (高かろう) moves here from `volitional`: it
   guesses, and an adjective has no will.
+- `-得る`, labelled `can (-uru)`: 起こりうる, 考え得る, 為し得る and
+  考え得なかった deinflect. The kana える (考ええる) does not: after a stem it
+  read 見える as 見る and 教える as 押す.
 - 〜かねない, labelled `might well (-kanenai)`: 起こりかねない and
   なりかねません read as their own suffix instead of the negative of 〜かねる
   ("cannot"), which said the opposite of what they mean.

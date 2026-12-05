@@ -387,6 +387,13 @@ module Daidai
         description: "Left as it is.\nUsage: attach っぱなし to the continuative form (連用形).",
         rules: continuative("っぱなし", %w[n])
       },
+      # 起こりうる, 考え得る. The kana える is left out: after the continuative
+      # it read 見える as 見る, 教える as 押す and 消える as 来る.
+      "-得る" => {
+        at: :end,
+        description: "Can, be possible to.\nUsage: attach うる or える (得る) to the continuative form (連用形).",
+        rules: continuative("うる") + continuative("得る", %w[v1])
+      },
       "-かねる" => {
         at: :end,
         description: "Cannot bring oneself to.\nUsage: attach かねる to the continuative form (連用形).",

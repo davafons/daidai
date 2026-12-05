@@ -146,6 +146,16 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -ます], chain("食べました", "食べる")
   end
 
+  # 〜うる and 〜得る, "can". The kana える is left out: it read 見える as 見る
+  # and 教える as 押す.
+  def test_uru_after_the_continuative
+    { "起こりうる" => "起こる", "考えうる" => "考える", "しうる" => "する", "為し得る" => "為す",
+      "考え得ない" => "考える", "考え得た" => "考える" }.each do |surface, verb|
+      assert_includes shortest(surface, verb)&.labels.to_a, "can (-uru)", surface
+    end
+    refute(Daidai.deinflect("見える").any? { _1.term == "見る" && _1.inflections == %w[-得る] })
+  end
+
   # ある's negative is ない, an adjective of its own, so its forms reach both.
   def test_aru_takes_nai_as_its_negative
     %w[ない なかった なければ なくて].each { assert accepted?(_1, "ある", "v5r-i"), _1 }
