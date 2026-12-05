@@ -1035,39 +1035,58 @@ te negative 3		あいしなくて
 te negative 4		あいしないで
 te negative polite 1		あいしませんで
 provisional 1		あいすれば
+provisional 2		あいせば
 provisional polite 1		あいしますなら
 provisional polite 2		あいしますならば
 provisional negative 1		あいさなければ
 provisional negative 2		あいしなければ
 provisional negative polite 1		あいしませんなら
 provisional negative polite 2		あいしませんならば
-potential 1		あいしえる
-potential 2		あいしうる
-potential polite 1		あいしえます
-potential negative 1		あいしえない
-potential negative polite 1		あいしえません
+potential 1		あいせる
+potential 2		あいせられる
+potential 3		あいしえる
+potential 4		あいしうる
+potential polite 1		あいせます
+potential polite 2		あいせられます
+potential polite 3		あいしえます
+potential negative 1		あいせない
+potential negative 2		あいせられない
+potential negative 3		あいしえない
+potential negative polite 1		あいせません
+potential negative polite 2		あいせられません
+potential negative polite 3		あいしえません
 passive 1		あいされる
+passive 2		あいせられる
 passive polite 1		あいされます
+passive polite 2		あいせられます
 passive negative 1		あいされない
+passive negative 2		あいせられない
 passive negative polite 1		あいされません
+passive negative polite 2		あいせられません
 causative 1		あいさせる
 causative 2		あいさす
+causative 3		あいしさせる
 causative polite 1		あいさせます
 causative polite 2		あいさします
+causative polite 3		あいしさせます
 causative negative 1		あいさせない
 causative negative 2		あいささない
+causative negative 3		あいしさせない
 causative negative polite 1		あいさせません
 causative negative polite 2		あいさしません
+causative negative polite 3		あいしさせません
 causative_passive 1		あいさせられる
 causative_passive polite 1		あいさせられます
 causative_passive negative 1		あいさせられない
 causative_passive negative polite 1		あいさせられません
 volitional 1		あいしよう
+volitional 2		あいそう
 volitional polite 1		あいしましょう
 volitional negative 1		あいするまい
 volitional negative polite 1		あいしますまい
 imperative 1		あいしろ
 imperative 2		あいせよ
+imperative 3		あいせ
 imperative polite 1		あいしなさい
 imperative negative 1		あいするな
 imperative negative polite 1		あいしなさるな

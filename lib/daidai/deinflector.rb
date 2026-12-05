@@ -116,10 +116,9 @@ module Daidai
                       "adj-ix" => "adj-i", "vs-s" => "vs-i" }.freeze
     # The rules whose base is a cell of the conjugator's paradigm (-た the past,
     # -ば the provisional, short causative its second causative), so for an
-    # irregular class the base must be one of the word's forms. "potential or
-    # passive" is left out: 察せられる is right and the paradigm has no cell for it.
+    # irregular class the base must be one of the word's forms.
     GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ば", "-たら", "-たり", "potential", "passive",
-                        "causative", "short causative", "volitional", "imperative" ].freeze
+                        "potential or passive", "causative", "short causative", "volitional", "imperative" ].freeze
 
     # English labels for the rule names #deinflect emits. The names come from
     # the rules, Yomitan's and daidai's own, and often spell a suffix ("-いる",

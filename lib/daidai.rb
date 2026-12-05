@@ -29,9 +29,9 @@ module Daidai
     # part-of-speech code ("v5k", "adj-i", …) or an array of them; the first
     # conjugatable one wins. `reading` fills in each form's kana. The kanji
     # forms need none, since conjugation rewrites only the okurigana, except for
-    # a vs-s verb: its reading decides which negative comes first (察しない for
-    # さっする, 愛さない for あいする or no reading). Returns a Daidai::Word, or nil
-    # when nothing is conjugatable. To conjugate a word whose part of
+    # a vs-s verb: its reading decides whether the サ変 or the godan forms come
+    # first (察しない for さっする, 愛さない for あいする or no reading). Returns a
+    # Daidai::Word, or nil when nothing is conjugatable. To conjugate a word whose part of
     # speech you don't know, or an inflected one, see Daidai::Sudachi.
     def conjugate(word, pos, reading: nil)
       return nil if word.nil? || word.to_s.empty?

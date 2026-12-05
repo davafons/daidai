@@ -58,7 +58,7 @@ verb.potential     # => 書ける
 verb.volitional    # => 書こう
 ```
 
-The `reading` is **optional**: conjugation only ever rewrites the okurigana, which is already in the surface form, so the kanji forms need no reading. Pass one when you also want each form's kana, and for a vs-s verb, whose reading decides which negative comes first (察する read さっする gives 察しない, without a reading 察さない):
+The `reading` is **optional**: conjugation only ever rewrites the okurigana, which is already in the surface form, so the kanji forms need no reading. Pass one when you also want each form's kana, and for a vs-s verb, whose reading decides whether its サ変 or its godan forms come first (察する read さっする gives 察しない and 察せられる, without a reading 察さない and 察せる):
 
 ```ruby
 verb = Daidai.conjugate("書く", "v5k", reading: "かく")
@@ -254,7 +254,7 @@ The *conjugation* knowledge lives in tab-separated tables vendored under `lib/da
 | `conotes.csv` | usage notes attached to conjugations, vendored for the drift check; daidai does not read them |
 | `kwpos.csv` | JMdict part-of-speech keywords and their numeric ids |
 
-The conjugator just applies these rules: it drops the citation-form okurigana, applies any euphonic change, and appends the conjugated ending. Nothing is hard-coded per verb. What daidai changes in the tables lives in code beside them, so the files stay byte-identical to upstream: `Daidai::Tables::CONJO_ERRATA` corrects or adds rows, `CONJO_REMOVED` drops rows that are no form of their class, and `Daidai::Conjugator::SAHEN_STEM` orders the two negatives of a vs-s verb by its reading. (Japanese conjugation grammar is stable, so these tables change rarely.)
+The conjugator just applies these rules: it drops the citation-form okurigana, applies any euphonic change, and appends the conjugated ending. Nothing is hard-coded per verb. What daidai changes in the tables lives in code beside them, so the files stay byte-identical to upstream: `Daidai::Tables::CONJO_ERRATA` corrects or adds rows, `CONJO_REMOVED` drops rows that are no form of their class, and `Daidai::Conjugator::SAHEN_STEM` orders a vs-s verb's サ変 and godan forms by its reading. (Japanese conjugation grammar is stable, so these tables change rarely.)
 
 Refresh the vendored tables from upstream with:
 

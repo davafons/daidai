@@ -25,6 +25,25 @@ module Daidai
                   [ 2, false, 2 ] => "なかった", [ 2, true, 2 ] => "ありませんでした", [ 3, false, 2 ] => "なくて",
                   [ 11, false, 2 ] => "なかったら", [ 11, true, 2 ] => "ありませんでしたら" }.freeze
 
+    # A vs-s verb's forms upstream lacks, as [conj_id, negative?, polite?, onum]
+    # => the stem kana and what follows it, built on the ichidan ending of each
+    # quadrant: the godan potential, volitional, provisional and imperative
+    # (愛せる, 愛そう, 愛せば, 愛せ), the サ変 potential and passive せられる,
+    # and the causative しさせる.
+    SAHEN_ROWS = begin
+      rows = { [ false, false ] => "る", [ false, true ] => "ます", [ true, false ] => "ない", [ true, true ] => "ません" }
+             .flat_map do |(neg, fml), ending|
+               [ [ 5, neg, fml, 1, "せ", ending ], [ 5, neg, fml, 2, "せ", "られ#{ending}" ],
+                 [ 5, neg, fml, 3, "しえ", ending ], [ 6, neg, fml, 2, "せ", "られ#{ending}" ],
+                 [ 7, neg, fml, 3, "し", "させ#{ending}" ] ]
+             end
+      rows += [ [ 5, false, false, 4, "しう", "る" ], [ 9, false, false, 2, "そ", "う" ], [ 4, false, false, 2, "せ", "ば" ],
+                [ 10, false, false, 3, "せ", "" ] ]
+      rows.to_h do |conj, neg, fml, onum, kana, okuri|
+        [ [ "vs-s", conj, neg, fml, onum ], { stem: 1, okuri:, euphr: kana } ]
+      end
+    end.freeze
+
     # Corrections for known errors in the upstream JMdictDB tables, applied at
     # load so the vendored CSVs stay byte-identical to upstream (keeping
     # `rake daidai:check_resources` green) while daidai still emits the right
@@ -57,6 +76,16 @@ module Daidai
     #     for that cell, so it goes.
     #   • する's second polite provisional: "ますなれば" in the vs-i and vs-s
     #     rows, where every other class has ますならば beside ますなら.
+    #   • vs-s forms of the godan す verb: ja.wiktionary 愛する says it also
+    #     conjugates as the godan 愛す, and Wikipedia (Japanese conjugation)
+    #     gives 愛する aiseru, aiseba, aise. Its potential is せられる for every
+    #     vs-s verb (Wikipedia: aise(ra)reru, sasse(ra)reru; ja.wiktionary
+    #     察する: 察せられる, also its passive), where upstream has only the
+    #     literary しえる and しうる, and Wikipedia adds the causative
+    #     しさせる (aishisaseru, sasshisaseru). The サ変 volitional, provisional
+    #     and imperative stay first: ja.wiktionary calls the godan conjugation
+    #     an also, and Wikipedia lists aisureba before aiseba.
+    #     Conjugator::SAHEN_STEM orders the other cells.
     #   • The copula's negatives: upstream has only では (ではない). Speech
     #     contracts it to じゃ (Tae Kim, "Attach じゃない to the noun or
     #     na-adjective"; Wiktionary's だ marks じゃない "colloquial contraction"),
@@ -87,6 +116,7 @@ module Daidai
       [ "vs-s", 4, false, true, 2 ] => { stem: 1, okuri: "ますならば", euphr: "し" },
       [ "cop", 1, true, false, 3 ] => { stem: 0, okuri: "でない" },
       **COPULA_JA.to_h { |(conj, fml, onum), ja| [ [ "cop", conj, true, fml, onum ], { stem: 0, okuri: "じゃ#{ja}" } ] },
+      **SAHEN_ROWS,
       **GODAN_I_ROW.to_h { |code, kana| [ [ code, 9, true, true, 1 ], { stem: 1, okuri: "#{kana}ますまい" } ] }
     }.freeze
 

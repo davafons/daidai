@@ -254,6 +254,15 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た negative], negative_past.inflections
   end
 
+  # 察せられる is a cell of the vs-s paradigm, so the irregular check holds
+  # "potential or passive" to it like any generated rule.
+  def test_special_suru_verbs_accept_serareru
+    %w[察せられる 察せられない 愛せられます].each do |surface|
+      found = Daidai.deinflect(surface).any? { |c| c.term.end_with?("する") && c.matches_pos?(%w[vs-s]) }
+      assert found, surface
+    end
+  end
+
   # A vs-c verb is the classical す form of a する verb (屈す beside 屈する).
   # Written with す it conjugates as a godan verb in modern Japanese.
   def test_classical_su_verbs_take_the_godan_forms

@@ -7,7 +7,7 @@ module Daidai
   # Turns a dictionary-form word + its JMdict part-of-speech into the full
   # conjugation paradigm. This is a Ruby port of jconj's table-driven algorithm
   # (Stuart McGraw / EDRDG; GPL): the vendored tables, with Tables' errata,
-  # hold the grammar, and SAHEN_STEM orders a vs-s verb's negatives.
+  # hold the grammar, and SAHEN_STEM orders a vs-s verb's サ変 and godan forms.
   module Conjugator
     # The four (negative?, polite?) quadrants every conjugation is generated in.
     QUADRANTS = [ [ false, false ], [ false, true ], [ true, false ], [ true, true ] ].freeze
@@ -31,9 +31,12 @@ module Daidai
 
     # A vs-s stem whose reading has a 促音, 撥音 or long vowel keeps the サ変
     # negative (察しない, 反しない, 有しない); any other takes the godan one
-    # (愛さない, 略さない, 課さない). 田野村忠温 measured this in newspaper and web
-    # corpora (NINJAL 国立国語研究所論集, 2001 and 2009). 対する breaks it: たい has
-    # none of the three, yet nine in ten of its negatives are 対しない.
+    # (愛さない, 略さない, 課さない), and its potential, passive and causative
+    # follow it (察せられる and 察しさせる, 愛せる and 愛させる); its volitional,
+    # provisional and imperative lead with サ変 either way (愛しよう before 愛そう).
+    # 田野村忠温 measured the negatives in newspaper and web corpora (NINJAL
+    # 国立国語研究所論集, 2001 and 2009). 対する breaks it: たい has none of the
+    # three, yet nine in ten of its negatives are 対しない.
     SAHEN_STEM = /[っんー]|[うくすつぬふむゆるぐずづぶぷゅおこそとのほもよろごぞどぼぽょ]う|[えけせてねへめれげぜでべぺ]い/
 
     # JMdict code => how it conjugates: its conjo pos id and kind, and whether
@@ -91,8 +94,8 @@ module Daidai
       private
 
       # Construct the inflected kanji + reading of every row defined for this
-      # pos. `sahen_first` puts a vs-s verb's サ変 negatives (察しない) ahead of
-      # its godan ones (察さない).
+      # pos. `sahen_first` puts a vs-s verb's サ変 forms, on し or on せ before
+      # られる (察しない, 察せられる), ahead of its godan ones (察さない, 察せる).
       def build(strat, kanji, reading, sahen_first: false)
         if strat[:append]
           kanji = (kanji || reading) + strat[:append]
@@ -100,7 +103,7 @@ module Daidai
         end
 
         PARADIGMS.fetch(strat[:pos_id]).flat_map do |name, negative, polite, rows|
-          rows = rows.partition { |row| row.euphr == "し" }.sum([]) if sahen_first && negative && !polite
+          rows = rows.partition { |row| sahen?(row) }.sum([]) if sahen_first
           rows.each.with_index(1).filter_map do |row, onum|
             kf = inflect(strat, kanji, row)
             rf = inflect(strat, reading, row)
@@ -110,6 +113,8 @@ module Daidai
           end
         end
       end
+
+      def sahen?(row) = row.euphr&.start_with?("し") || row.okuri.start_with?("られ")
 
       def inflect(strat, text, row)
         return nil if text.nil? || text.empty?

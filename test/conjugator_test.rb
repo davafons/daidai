@@ -109,6 +109,30 @@ class ConjugatorTest < Minitest::Test
     assert_equal %w[愛します], word.variants(:non_past, polite: true).map(&:text)
   end
 
+  # A vs-s verb also conjugates as the godan す verb (ja.wiktionary 愛する: 五段動詞
+  # 愛す のようにも活用する), and its potential is せられる or the godan せる
+  # (Wikipedia, Japanese conjugation: aiseru, aise(ra)reru; sasse(ra)reru).
+  def test_special_suru_verbs_also_take_the_godan_forms
+    word = Daidai.conjugate("愛する", "vs-s", reading: "あいする")
+    assert_equal %w[愛せる 愛せられる 愛しえる 愛しうる], word.variants(:potential).map(&:text)
+    assert_equal %w[愛せない 愛せられない 愛しえない], word.variants(:potential, negative: true).map(&:text)
+    assert_equal %w[愛しよう 愛そう], word.variants(:volitional).map(&:text)
+    assert_equal %w[愛すれば 愛せば], word.variants(:provisional).map(&:text)
+    assert_equal %w[愛しろ 愛せよ 愛せ], word.variants(:imperative).map(&:text)
+    assert_equal %w[愛させる 愛さす 愛しさせる], word.variants(:causative).map(&:text)
+    assert_equal %w[愛される 愛せられる], word.variants(:passive).map(&:text)
+  end
+
+  # A stem that keeps the サ変 negative keeps the サ変 forms first: 察せられる
+  # (ja.wiktionary 察する), 察しさせる (Wikipedia: sassesaseru, sasshisaseru).
+  def test_special_suru_verbs_that_keep_sahen_lead_with_it
+    word = Daidai.conjugate("察する", "vs-s", reading: "さっする")
+    assert_equal "察せられる", word.potential.text
+    assert_equal "察せられる", word.passive.text
+    assert_equal "察しさせる", word.causative.text
+    assert_equal "察しよう", word.volitional.text
+  end
+
   # The -aru honorifics take い only before ます and as the imperative; their
   # continuative is also the regular り (おっしゃりたい, なさりながら).
   def test_aru_honorifics_list_both_continuatives
