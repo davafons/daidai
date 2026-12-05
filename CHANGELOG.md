@@ -11,6 +11,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `Daidai::Deinflector.rules`: the merged deinflection rules as a frozen Hash
   in the shape of Yomitan's `japanese-transforms`, to hand to a Yomitan-style
   transformer elsewhere.
+- Yomitan's rules up to its commit e7334a96 (2026-10-09). 食べやしない and
+  買いやしません deinflect, labelled `emphatic negative`, and so do historical
+  kana spellings such as 思はない, 思ひます, 思ふ, 食べてゐる and 食べやう.
+  The historical godan volitionals (書かう for 書こう) are left out: their
+  ending is the dictionary form of every godan-u verb whose stem ends in that
+  kana, so もらう read as the volitional of 盛る and 向かう of 向く.
 
 ### Changed
 
@@ -34,6 +40,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Daidai::Deinflector.transform` and the Deinflector's `Rule`, `Transform`
   and `TransformedText` types are gone.
 - Requires Ruby 3.2 or later.
+- `resources/japanese-transforms.json` is Yomitan's rules exactly as
+  generated from the commit the Rakefile pins, and daidai's own rules are in
+  `Daidai::Transforms`, merged in at load. `rake daidai:sync_transforms`
+  regenerates the file and `rake daidai:check_transforms` reports upstream
+  changes, as `daidai:sync` and `daidai:check_resources` do for the
+  conjugation tables.
 
 ### Removed
 

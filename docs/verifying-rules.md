@@ -27,7 +27,7 @@ another checkout proves only that nothing changed.
 | Round trip: conjugate every form of 1,915 JMdict words across every class (`words.tsv`), then deinflect each back | a form daidai generates but cannot read back; a wrong `matches_pos?` | Ledger `round_trip.txt`, counted per class and form |
 | Snapshot: every deinflection and conjugation of the words and cases, against another checkout | any output a refactor changes by accident | `rake snapshot BASE=../daidai`; `conjugations.txt` holds every form of one word per class |
 | JMdictDB drift: `rake daidai:check_resources` | upstream fixes to the conjugation tables | Automated |
-| Yomitan drift: compare the rules with a pinned upstream commit | upstream rule fixes and additions daidai lacks | Not possible yet: daidai's own rules are edited into the vendored JSON and the upstream commit is not recorded. Split them first (see below) |
+| Yomitan drift: `rake daidai:check_transforms` | upstream rule fixes and additions daidai lacks | Automated |
 | Peer test suites: Yomitan's and 10ten's deinflection cases (`yomitan.tsv`, `tenten.tsv`) | cases other deinflectors already know to get right | Ledgers `yomitan.txt`, `tenten.txt`; `rake references:refresh` fetches the pinned commits |
 | Oracle agreement: deinflect J-UniMorph's forms (`junimorph.tsv`) and compare lemma and features | wrong lemma or wrong label on forms written by someone else | Ledger `junimorph.txt`, per feature bundle |
 | Conjugator against J-UniMorph: its forms of 107 regular verbs must be in daidai's paradigm, in the cell their features name | a wrong conjugated form, for the classes J-UniMorph covers | Ledger `junimorph_conjugations.txt`; Wiktionary tables, for the irregular classes, still to build |
@@ -35,15 +35,18 @@ another checkout proves only that nothing changed.
 | Labels against grammar references | an English label that misnames the grammar | By hand, per release |
 | Corpus recall: real sentences whose inflected words daidai cannot reach | gaps that matter in real text | In Shirabe (`tokenizer_eval:deinflection`, Tatoeba corpus) |
 
-### Splitting upstream from daidai's own rules
+### Upstream and daidai's own rules
 
-The conjugation tables already work this way: `resources/*.csv` stay
+The conjugation tables and the deinflection rules both keep upstream's data
+unedited and put daidai's changes on top. `resources/*.csv` stay
 byte-identical to JMdictDB, and `Tables::CONJO_ERRATA` and `CONJO_REMOVED` hold
-daidai's corrections on top. The deinflection rules should match. Keep
-`japanese-transforms.json` as generated from a recorded Yomitan commit, put
-daidai's additions and withdrawals in a separate overlay, and add a drift check
-like `check_resources`. Shirabe's Reader receives the merged rules, so daidai
-would publish the merged set as one file.
+daidai's corrections. `resources/japanese-transforms.json` is generated from
+the Yomitan commit `YOMITAN_COMMIT` pins in the Rakefile, and
+`Daidai::Transforms` holds daidai's additions and the upstream rules it
+withdraws, each with where it goes and why. The same commit pins the cases in
+`yomitan.tsv`, so the Yomitan ledger measures rules and cases from one commit.
+A consumer that runs the rules elsewhere exports the merged set with
+`Daidai::Deinflector.rules`.
 
 ## Rule sources and peer implementations
 
@@ -52,10 +55,6 @@ would publish the merged set as one file.
   Tests: [`test/language/japanese-transforms.test.js`](https://github.com/yomidevs/yomitan/blob/master/test/language/japanese-transforms.test.js).
   How its tests are written, including cases that must *not* deinflect:
   [`docs/development/language-features.md`](https://github.com/yomidevs/yomitan/blob/master/docs/development/language-features.md).
-  Recent upstream changes daidai has not taken: -やしない and -やしません
-  ([#2500](https://github.com/yomidevs/yomitan/pull/2500)), historical kana
-  spellings ([#2474](https://github.com/yomidevs/yomitan/pull/2474),
-  [#2501](https://github.com/yomidevs/yomitan/pull/2501)).
 - **10ten Japanese Reader**, an independent deinflector from the Rikaichan
   line, with its own rule set and tests:
   [`src/background/deinflect.ts`](https://github.com/birchill/10ten-ja-reader/blob/main/src/background/deinflect.ts),

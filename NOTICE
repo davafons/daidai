@@ -20,9 +20,12 @@ conjugation algorithm is a faithful port of jconj's.
 -------------------------------------------------------------------------------
 Yomitan
 -------------------------------------------------------------------------------
-The deinflector (lib/daidai/deinflector.rb) and its rule set vendored under
-lib/daidai/resources/japanese-transforms.json are ported from Yomitan's
-Japanese language transforms and LanguageTransformer.
+The deinflector (lib/daidai/deinflector.rb) is a port of Yomitan's
+LanguageTransformer. Its rule set, lib/daidai/resources/japanese-transforms.json,
+is generated from Yomitan's ext/js/language/ja/japanese-transforms.js at commit
+e7334a96106a6c74e6fa75bd33a5ea1219d92712, keeping each transform's name,
+description and rules and leaving out the translations. Daidai's own rules,
+and the upstream rules it withdraws, are in lib/daidai/transforms.rb.
 
     Yomitan — by the Yomitan Authors
     https://github.com/yomidevs/yomitan

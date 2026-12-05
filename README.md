@@ -215,9 +215,9 @@ inflection, without a morphological analyzer. (For a single authoritative lemma
 + reading from arbitrary text, including full sentences, the Sudachi path above
 is still the tool; the two are complementary.)
 
-The rule set is ported from [Yomitan](https://github.com/yomidevs/yomitan)'s
-Japanese language transforms, with daidai's own rules merged in. Both Yomitan
-and Daidai are GPL-3.0; see `NOTICE`.
+The rule set is [Yomitan](https://github.com/yomidevs/yomitan)'s Japanese
+language transforms, with daidai's own rules merged in. Both Yomitan and Daidai
+are GPL-3.0; see `NOTICE`.
 
 To run the same rules somewhere else, such as a browser extension with a
 Yomitan-style transformer, export them as JSON. `Daidai::Deinflector.rules` is
@@ -248,6 +248,14 @@ rake daidai:sync
 ```
 
 This downloads the latest `conj.csv`, `conjo.csv`, `conotes.csv`, and `kwpos.csv` from the [JMdictDB repository](https://gitlab.com/yamagoya/jmdictdb) and writes them into `lib/daidai/resources/`. Review the diff before committing. `rake daidai:check_resources` fails if the bundled tables have drifted from upstream.
+
+The deinflection rules work the same way. `japanese-transforms.json` is Yomitan's [`japanese-transforms.js`](https://github.com/yomidevs/yomitan/blob/master/ext/js/language/ja/japanese-transforms.js) at the commit `YOMITAN_COMMIT` pins in the `Rakefile`, converted to JSON and never edited by hand. Daidai's own conditions, transforms and rules live in `lib/daidai/transforms.rb`, each placed by name in upstream's order, with the upstream rules daidai withdraws, and are merged in when daidai is required. To take upstream's changes, move the pin and regenerate (this needs Node):
+
+```sh
+rake daidai:sync_transforms
+```
+
+`rake daidai:check_transforms` fails if the vendored file is not the pinned commit's, or if Yomitan's master has changed the rules since.
 
 ## Data & attribution
 
