@@ -70,6 +70,18 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `Deinflector::IRREGULAR_POS` is a Hash from each irregular class to its
+  regular class (`"v5k-s" => "v5k"`), not an Array of the irregular classes.
+  `GENERATED_RULES` gains `-ないで` and `potential or passive`.
+- A copula word conjugates on its own head: ようだ gives ようだった, ようで and
+  ようなら, where it gave だ's bare forms; である conjugates as ある (であった,
+  でない, であります); じゃ conjugates as だ does, with じゃ (じゃった,
+  じゃろう). Any other copula (也, なり, や, でござる, っす) now returns `nil`,
+  while `conjugatable?("cop")` stays true.
+- A vs-s verb's paradigm adds its godan forms (愛せる, 愛そう, 愛せば, 愛せ),
+  せられる as potential and passive (察せられる) and しさせる as causative. The
+  reading that already put a vs-s verb's godan or サ変 negative first now
+  orders every cell, so some forms' `onum` changes: 愛する leads with 愛せる.
 - Two `Daidai::FORMS` display labels follow the deinflection labels:
   `:provisional` is labelled Conditional (~eba) instead of Provisional
   (~eba), and `:alternative` Listing (~tari) instead of Alternative (~tari).
@@ -136,6 +148,30 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- An irregular word's form must start with a stem its own class writes:
+  いく, いさ and いそう no longer read as いい, nor 行いちゃった as 行く.
+- 良くありません and 良くありませんでした are forms of adj-ix 良い, so they
+  deinflect to it.
+- vs-c verbs (屈す) match their godan forms: 屈さない, 屈した and 屈せば
+  reach 屈す.
+- A katakana adjective conjugates on its own spelling: スゴイ's non-past is
+  スゴイ, not スゴい, and カッコイイ's past is カッコよかった, not
+  カッコイかった.
+- The -aru honorifics' continuative has り beside い, so なさりながら and
+  おっしゃりたい are forms of theirs; their polite imperative is
+  くださいませ and なさいませ, not くださいなさい, and the polite negative
+  imperative, which no source attests, is gone.
+- 行く read ゆく no longer conjugates to ゆった, ゆって, ゆったら or
+  ゆったり: デジタル大辞泉 says ゆく takes no 促音便.
+- する's second polite provisional is ますならば, as in every other class,
+  not the archaic ますなれば.
+- The copula's negatives take じゃ beside では (静かじゃない,
+  学生じゃなかった), and its plain negative also has でない.
+- 21 cells JMdictDB's tables get wrong are corrected: v5t's polite
+  conditional is 待ちましたら, not 待ちまったら; every godan class's polite
+  negative volitional is 書きますまい, not the double negative 書きませんまい;
+  and 来る takes the right stem kana in seven cells (こなければ, きなさい,
+  きますなら).
 - 厭うた, 給うて, 賜うたり and たもうたら deinflect, as 問うた already did:
   their past keeps the う.
 - An adjective's く before する deinflects, and so does its causative:
