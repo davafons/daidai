@@ -13,8 +13,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   state (-tearu) of its て-form.
 - `-てほしい`, labelled `wanting someone to (-tehoshii)`: 読んでほしい and
   行かないでほしい deinflect.
-- `-ていらっしゃる` (待っていらっしゃる, 待ってらっしゃる), labelled `honorific
-  state (-teirassharu)`, and `-なさる` after a verb or a suru noun (帰りなさる,
+- `-ていらっしゃる` (待っていらっしゃる, 待ってらっしゃる), labelled `ongoing or
+  resulting state, honorific (-teirassharu)`, and `-なさる` after a verb or a suru noun (帰りなさる,
   仕事なさる), labelled `honorific (-nasaru)`.
 - A `presumptive (-darou)` transform: だろう and でしょう deinflect after a
   verb, an i-adjective, a past form, a noun or a na-adjective (会うだろう,
@@ -39,17 +39,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Eight inflection labels name the grammar instead of the shape, with
-  provisional for ば and conditional for たら throughout:
+- Nine inflection labels name the grammar as the grammar references do:
   `-いる` progressive → ongoing or resulting state (-teiru), since
-  知っている and 結婚している are states; `-ないで` negative (-naide) → te-form
-  (-naide), so 食べないで no longer reads as two negatives; `-べき` obligation
-  (-beki) → should (-beki); `-ゃ` conditional contraction (-ya) → provisional
-  contraction (-ya); `-ねば` negative conditional (-neba) → negative
-  provisional (-neba); `-たり` representative (-tari) → alternative (-tari), as
-  `Daidai::Word` names the form; `-ちゃ` contracted (-cha) → te-form + wa
-  (-cha); and `n-slang`, labelled by its id, → contracted (-n). A consumer
-  that keys translations on the label text needs the new keys.
+  死んでいる and 結婚している are states; `-ば` provisional (-ba) →
+  conditional (-ba), as ば, たら and なら are all conditionals; `-ないで`
+  negative (-naide) → negative te-form (-naide); `-べき` obligation (-beki) →
+  should (-beki), since べき advises; `-たり` representative (-tari) →
+  listing (-tari), a non-exhaustive list; `-ちゃ` contracted (-cha) → -te wa
+  contraction (-cha); `-かねる` cannot (-kaneru) → unable to (-kaneru);
+  `imperative negative slang` imperative negative (slang) → negative
+  imperative (slang); and `n-slang`, labelled by its id, → contracted (-n). A
+  consumer that keys translations on the label text needs the new keys.
 - `Daidai.conjugate` always takes a part of speech. To conjugate a word
   without one, or an inflected word, build a `Daidai::Sudachi` around a
   Sudachi tokenizer you already have and call its `conjugate` or `resolve`.
@@ -135,8 +135,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   deinflect. Its rules took no inflection after them, so only the bare
   分かりかねる resolved.
 - The negative imperative 行くな deinflects, labelled `negative imperative
-  (-na)`, and so does the casual imperative 食べな, labelled `imperative
-  (-na)`. Every verb class's 〜な form now reads back to its verb.
+  (-na)`, and so does the casual imperative 食べな, labelled `soft
+  imperative (-na)`. Every verb class's 〜な form now reads back to its verb.
 - なさそう, よさそう and なさすぎる deinflect to ない and よい, and so do
   知らなさそう and 食べなさすぎる to their verbs. ない and よい keep a さ
   before そう and すぎる, which Yomitan's rules miss, so なさそう read as なさい

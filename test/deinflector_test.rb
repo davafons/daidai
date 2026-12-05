@@ -601,7 +601,7 @@ class DeinflectorTest < Minitest::Test
       assert accepted?(surface, base, pos), surface
     end
     assert_equal [ "negative imperative (-na)" ], Daidai.deinflect("行くな").find { _1.term == "行く" }.labels
-    assert_equal [ "imperative (-na)" ], Daidai.deinflect("食べな").find { _1.term == "食べる" }.labels
+    assert_equal [ "soft imperative (-na)" ], Daidai.deinflect("食べな").find { _1.term == "食べる" }.labels
   end
 
   # な follows only a verb's dictionary form, so an adjective's な is not read as one.
@@ -772,15 +772,15 @@ class DeinflectorTest < Minitest::Test
   end
 
   # Labels say what the grammar does. 食べないで is the て-form of 食べない, not a
-  # second negative; ている also names a state (知っている); ば is provisional
+  # second negative; ている also names a state (知っている); ば is a conditional
   # wherever it appears; べき advises, which obligation (must) does not.
   def test_labels_that_name_the_grammar_not_the_shape
-    assert_equal [ "te-form (-naide)", "negative" ], shortest("食べないで", "食べる").labels
-    assert_equal [ "provisional contraction (-ya)", "provisional (-ba)" ], shortest("行きゃ", "行く").labels
-    assert_equal [ "negative provisional (-neba)" ], shortest("行かねば", "行く").labels
+    assert_equal [ "negative te-form (-naide)", "negative" ], shortest("食べないで", "食べる").labels
+    assert_equal [ "conditional contraction (-ya)", "conditional (-ba)" ], shortest("行きゃ", "行く").labels
+    assert_equal [ "negative conditional (-neba)" ], shortest("行かねば", "行く").labels
     assert_equal [ "should (-beki)" ], shortest("行くべき", "行く").labels
-    assert_equal [ "alternative (-tari)" ], shortest("食べたり", "食べる").labels
-    assert_equal [ "te-form + wa (-cha)" ], shortest("食べちゃ", "食べる").labels
+    assert_equal [ "listing (-tari)" ], shortest("食べたり", "食べる").labels
+    assert_equal [ "-te wa contraction (-cha)" ], shortest("食べちゃ", "食べる").labels
     assert_includes shortest("分かんない", "分かる").labels, "contracted (-n)"
   end
 end

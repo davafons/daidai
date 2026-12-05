@@ -115,15 +115,17 @@ module Daidai
     IRREGULAR_POS = { "v5k-s" => "v5k", "v5u-s" => "v5u", "v5r-i" => "v5r", "v5aru" => "v5r", "v1-s" => "v1",
                       "adj-ix" => "adj-i", "vs-s" => "vs-i" }.freeze
     # The rules whose base is a cell of the conjugator's paradigm (-た the past,
-    # -ば the provisional, short causative its second causative), so for an
+    # -ば the :provisional form, short causative its second causative), so for an
     # irregular class the base must be one of the word's forms.
     GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ば", "-たら", "-たり", "potential", "passive",
                         "potential or passive", "causative", "short causative", "volitional", "imperative" ].freeze
 
     # English labels for the rule names #deinflect emits. The names come from
     # the rules, Yomitan's and daidai's own, and often spell a suffix ("-いる",
-    # "-て", "-ます"); the labels name the grammar ("ongoing or resulting state
-    # (-teiru)", "te-form", "polite"). A test fails on an emitted name without
+    # "-て", "-ます"); the labels name the grammar as the grammars do ("ongoing
+    # or resulting state (-teiru)", "te-form", "polite"): ば, たら and なら are
+    # each a conditional, told apart by the ending in parentheses, and ている is
+    # not only progressive (死んでいる). A test fails on an emitted name without
     # one, and Deinflector.label falls back to the name. The label text is an
     # API: consumers key translations on it (Shirabe builds its i18n and legend
     # keys from it), so renaming a label is a breaking change.
@@ -137,24 +139,24 @@ module Daidai
       "presumptive" => "presumptive (-darou)",
       "imperative" => "imperative", "continuative" => "continuative", "adverbial" => "adverbial (-ni)",
       "-たい" => "desiderative (-tai)", "-たら" => "conditional (-tara)",
-      "-たり" => "alternative (-tari)", "-ば" => "provisional (-ba)",
-      "-ゃ" => "provisional contraction (-ya)", "-ちゃ" => "te-form + wa (-cha)",
+      "-たり" => "listing (-tari)", "-ば" => "conditional (-ba)",
+      "-ゃ" => "conditional contraction (-ya)", "-ちゃ" => "-te wa contraction (-cha)",
       "-ちゃう" => "completive (-chau)", "-ちまう" => "completive (-chimau)",
       "-しまう" => "completive (-shimau)", "-おく" => "preparatory (-oku)",
       "-そう" => "looks like (-sou)", "-すぎる" => "excessive (-sugiru)",
       "-過ぎる" => "excessive (-sugiru)", "-なさい" => "polite imperative (-nasai)",
       "-さ" => "nominalization (-sa)", "-げ" => "appearance (-ge)",
       "-がる" => "showing signs (-garu)", "-やがる" => "contemptuous (-yagaru)",
-      "-ないで" => "te-form (-naide)", "-やしない" => "emphatic negative (-yashinai)",
+      "-ないで" => "negative te-form (-naide)", "-やしない" => "emphatic negative (-yashinai)",
       "-やしません" => "emphatic negative, polite (-yashimasen)", "-ふ" => "historical kana (-fu)",
       "-ず" => "negative (-zu)", "-ぬ" => "negative (-nu)", "-ん" => "negative (-n)",
-      "-ざる" => "negative (-zaru)", "-ねば" => "negative provisional (-neba)",
+      "-ざる" => "negative (-zaru)", "-ねば" => "negative conditional (-neba)",
       "-まい" => "negative volitional (-mai)", "-く" => "adverbial (-ku)",
       "-き" => "attributive (-ki)", "-む" => "archaic volitional (-mu)",
       "-んばかり" => "on the verge (-nbakari)", "-んとする" => "intentive (-ntosuru)",
       "-え" => "slang (-e)", "n-slang" => "contracted (-n)",
-      "imperative negative slang" => "imperative negative (slang)",
-      "imperative negative" => "negative imperative (-na)", "-な" => "imperative (-na)",
+      "imperative negative slang" => "negative imperative (slang)",
+      "imperative negative" => "negative imperative (-na)", "-な" => "soft imperative (-na)",
       "kansai-ben" => "kansai dialect",
       # Opposites, despite looking alike: obligation negates the verb and then
       # negates the helper (行かなければならない, "there is no not-going"), while
@@ -172,11 +174,12 @@ module Daidai
       "-てあげる" => "doing for someone (-teageru)", "-てやる" => "doing for someone, plain (-teyaru)",
       "-てさしあげる" => "doing for someone, humble (-tesashiageru)",
       "-てくれる" => "done for me (-tekureru)", "-てくださる" => "done for me, honorific (-tekudasaru)",
-      "-ていらっしゃる" => "honorific state (-teirassharu)", "-なさる" => "honorific (-nasaru)",
+      "-ていらっしゃる" => "ongoing or resulting state, honorific (-teirassharu)",
+      "-なさる" => "honorific (-nasaru)",
       "contracted いらっしゃる" => "contracted (irassharu)",
       "-てもらう" => "having someone do (-temorau)", "-ていただく" => "having someone do, humble (-teitadaku)",
       "-てください" => "polite request (-tekudasai)", "-てほしい" => "wanting someone to (-tehoshii)",
-      "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "cannot (-kaneru)",
+      "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "unable to (-kaneru)",
       "-得る" => "can (-uru)", "-かねない" => "might well (-kanenai)"
     }.freeze
 
