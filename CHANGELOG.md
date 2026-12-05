@@ -39,6 +39,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Two `Daidai::FORMS` display labels follow the deinflection labels:
+  `:provisional` is labelled Conditional (~eba) instead of Provisional
+  (~eba), and `:alternative` Listing (~tari) instead of Alternative (~tari).
+  The form names stay.
 - 〜ないで reaches the verb in one step: 食べないで deinflects as
   `[-ないで]`, labelled `negative te-form (-naide)`, instead of
   `[-ないで, negative]`, which read as a second negative.

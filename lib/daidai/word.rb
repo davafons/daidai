@@ -3,11 +3,13 @@
 module Daidai
   # The conjugation forms daidai generates, in table order, with display labels.
   # These names replace the numeric conjugation ids of the underlying tables.
+  # The names keep JMdict's terms (provisional, alternative); the labels name
+  # the grammar as the deinflection labels do (conditional, listing).
   FORMS = {
     non_past: "Non-past",
     past: "Past",
     te: "Te-form",
-    provisional: "Provisional (~eba)",
+    provisional: "Conditional (~eba)",
     potential: "Potential",
     passive: "Passive",
     causative: "Causative",
@@ -15,7 +17,7 @@ module Daidai
     volitional: "Volitional",
     imperative: "Imperative",
     conditional: "Conditional (~tara)",
-    alternative: "Alternative (~tari)",
+    alternative: "Listing (~tari)",
     stem: "Continuative (~i)",
     adverbial: "Adverbial"
   }.freeze

@@ -111,6 +111,14 @@ class DaidaiTest < Minitest::Test
     refute_predicate f, :negative?
   end
 
+  # The display labels say what the deinflection labels say: ば is a
+  # conditional and たり a listing. The form names stay JMdict's.
+  def test_form_labels_match_the_deinflection_labels
+    word = Daidai.conjugate("書く", "v5k")
+    assert_equal "Conditional (~eba)", word.provisional.label
+    assert_equal "Listing (~tari)", word.alternative.label
+  end
+
   def test_forms_constant
     assert_kind_of Hash, Daidai::FORMS
     assert_equal "Past", Daidai::FORMS[:past]
