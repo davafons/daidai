@@ -708,4 +708,12 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-ば -である copula], shortest("静かであれば", "静か").inflections
     assert_equal [ "formal copula (-dearu)" ], shortest("である", "だ").labels
   end
+
+  # でない is the copula's negative without は, not the negative of でる (でいる).
+  def test_negative_copula_without_wa
+    { "でない" => %w[negative], "でなければ" => %w[-ば negative], "でなくて" => %w[-て negative] }.each do |surface, chain|
+      assert_equal chain, shortest(surface, "だ").inflections, surface
+    end
+    assert accepted?("学生でなければ", "学生", "n")
+  end
 end

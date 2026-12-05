@@ -444,6 +444,8 @@ module Daidai
         { at: :start, rules: [
           [ "ではない", "だ", %w[adj-i copula], %w[copula] ],
           [ "じゃない", "だ", %w[adj-i copula], %w[copula] ],
+          # Without it でない read as the negative of でる, the spoken でいる.
+          [ "でない", "だ", %w[adj-i copula], %w[copula] ],
           [ "ではありません", "です", %w[copula -ません], %w[copula] ],
           [ "じゃありません", "です", %w[copula -ません], %w[copula] ],
           # 死になさるな (0.3.0).

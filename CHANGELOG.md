@@ -36,6 +36,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- でない, でなければ and でなくて read as the copula's negative. They read as
+  the negative of the progressive, through でる for でいる.
 - The polite past of obligation and prohibition deinflects
   (行かなければなりませんでした, 食べてはいけませんでした), and so do
   permission and exemption without も (行っていい, 行かなくていい).
