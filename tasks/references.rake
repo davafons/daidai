@@ -196,6 +196,11 @@ namespace :references do
     sh "ruby", "-Ilib", "script/compare.rb", *fetch_peers,
        ENV.fetch("COMMON", File.join(REFERENCES_DIR, "words.tsv"))
   end
+
+  desc "Compare the lemma Sudachi gives each J-UniMorph form with daidai's (needs kabosu and a Sudachi dictionary)"
+  task :sudachi do
+    sh "ruby", "-Ilib", "script/sudachi_agreement.rb"
+  end
 end
 
 desc "Diff every deinflection and conjugation against another checkout: rake snapshot BASE=../daidai"

@@ -33,7 +33,7 @@ another checkout proves only that nothing changed.
 | Conjugator against J-UniMorph: its forms of 107 regular verbs must be in daidai's paradigm, in the cell their features name | a wrong conjugated form, for the classes J-UniMorph covers | Ledger `junimorph_conjugations.txt` |
 | Conjugator against Wiktionary: the modern conjugation tables of 132 words of the irregular classes J-UniMorph leaves out (vs, vs-s, vs-i, vk, v5k-s, v5aru, v5r-i, v5u-s, adj-ix, cop), from kaikki.org (`wiktionary.tsv`) | a wrong or missing form in an irregular class | Ledger `wiktionary_conjugations.txt`; `rake references:wiktionary` re-reads the tables |
 | Peer comparison: the same surfaces through daidai, Yomitan's LanguageTransformer and 10ten's `deinflect` at their pinned commits | whether daidai reads more or less than its peers, and what it reads that no peer does | By hand: `rake references:compare` (needs bun and the network), see below |
-| Analyzer agreement: compare with Sudachi's and UniDic's lemma and 活用形 for the same surface | disagreements worth a look; neither analyzer is ground truth | To build |
+| Analyzer agreement: compare with Sudachi's and UniDic's lemma and 活用形 for the same surface | disagreements worth a look; neither analyzer is ground truth | Sudachi's lemma for J-UniMorph's forms: by hand, `rake references:sudachi` (needs kabosu and a dictionary), see below; UniDic to build |
 | Labels against grammar references | an English label that misnames the grammar | By hand, per release |
 | Corpus recall: real sentences whose inflected words daidai cannot reach | gaps that matter in real text | In Shirabe (`tokenizer_eval:deinflection`, Tatoeba corpus) |
 
@@ -90,6 +90,20 @@ The last row needs a list of words; without `COMMON`, the task uses
 `words.tsv`. The 38,420 headwords were JMdict's common writings with their
 codes (`COMMON=path.tsv`, one writing and comma-separated codes a line),
 which are not committed.
+
+### Analyzer agreement
+
+`rake references:sudachi` resolves each J-UniMorph form with Sudachi (mode C,
+through kabosu and `Daidai::Sudachi#resolve`) and asks whether Sudachi's lemma
+is J-UniMorph's, and whether daidai's deinflection reaches it. On 2026-12-05,
+of 10,398 forms both reach 7,717. Only Sudachi reaches 725, 709 of them
+お〜する, お〜になる and お〜ください, which no rule of daidai's covers; the rest
+are J-UniMorph's 消さされる and 有らない, which `junimorph.txt` already
+carries with verdicts, and two honorifics of おく. Only daidai
+reaches 1,588, mostly where Sudachi files a potential (会える) or a short
+causative (会わす) as a word of its own, or splits the -な imperative (開きな)
+as the copula. Neither reaches 368 お〜になる forms, which Sudachi reads as
+なる.
 
 ### Upstream and daidai's own rules
 
