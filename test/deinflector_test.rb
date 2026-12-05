@@ -648,4 +648,16 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-ていらっしゃる -て], shortest("待っていらっしゃる", "待つ").inflections
     refute accepted?("読みませ", "読む", "v5m")
   end
+
+  # A そう, べき, がち or っぱなし form is a nominal (Wiktionary, べき: "Can be
+  # followed by copula だ"), so it takes the copula, and そう and がち, being
+  # na-adjectives, take に too.
+  def test_nominal_suffixes_take_the_copula
+    { "おいしそうです" => %w[おいしい adj-i], "降りそうだった" => %w[降る v5r], "おいしそうに" => %w[おいしい adj-i],
+      "読むべきだ" => %w[読む v5m], "読むべきだった" => %w[読む v5m], "読むべきではない" => %w[読む v5m],
+      "忘れがちだ" => %w[忘れる v1], "開けっぱなしだった" => %w[開ける v1] }.each do |surface, (base, pos)|
+      assert accepted?(surface, base, pos), surface
+    end
+    refute accepted?("読むべきに", "読む", "v5m")
+  end
 end

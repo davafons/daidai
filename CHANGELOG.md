@@ -31,6 +31,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- 〜そう, 〜べき, 〜がち and 〜っぱなし deinflect before the copula:
+  おいしそうです, 降りそうだった, 読むべきではない, 忘れがちだ and
+  開けっぱなしだった reach their words, and so does おいしそうに.
 - The honorific verbs' ます forms deinflect after another word:
   読んでくださいます, でございます, and 御座います, 為さいます and
   らっしゃいます, which had no ます rule at all. Their ませ imperative

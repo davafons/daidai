@@ -228,12 +228,14 @@ module Daidai
         description: "Progression toward.\nUsage: attach くる to the て-form of a verb.",
         rules: te("くる", %w[vk])
       },
+      # べき, がち and っぱなし make a nominal, so each takes the copula (読むべきだ,
+      # 忘れがちだ), and がち, a na-adjective, takes に too.
       "-べき" => {
         at: :end,
         description:
           "Expresses that something should be done.\n" \
           "Usage: attach べき to the dictionary form (終止形) of verbs. する takes すべき.",
-        rules: [ [ "べき", "", [], %w[v1 v5 vk vs vz] ], [ "すべき", "する", [], %w[vs] ] ]
+        rules: [ [ "べき", "", %w[n], %w[v1 v5 vk vs vz] ], [ "すべき", "する", %w[n], %w[vs] ] ]
       },
       # 連用形 suffixes and aspectual compounds (0.2.4). -やすい and -にくい are
       # i-adjectives, so 読みやすかった resolves too. 〜だす, 〜なおす, 〜きる
@@ -357,12 +359,12 @@ module Daidai
       "-がち" => {
         at: :end,
         description: "Tends to.\nUsage: attach がち to the continuative form (連用形).",
-        rules: continuative("がち")
+        rules: continuative("がち", %w[adj-na])
       },
       "-っぱなし" => {
         at: :end,
         description: "Left as it is.\nUsage: attach っぱなし to the continuative form (連用形).",
-        rules: continuative("っぱなし")
+        rules: continuative("っぱなし", %w[n])
       },
       "-かねる" => {
         at: :end,
@@ -462,6 +464,14 @@ module Daidai
       "-ます" => HONORIFIC_STEMS.except("らっしゃい", "為さい", "御座い").map { |stem, verb| [ "#{stem}ます", verb ] }
     }.freeze
 
+    # Conditions daidai lets feed every rule of an upstream transform, keyed by
+    # the transform, added to each rule's conditions in.
+    CONDITIONS_IN = {
+      # A そう form is a na-adjective (おいしそうな), so it also takes the
+      # copula and に (おいしそうです, おいしそうに). Upstream's rules end the word.
+      "-そう" => %w[adj-na]
+    }.freeze
+
     class << self
       # Yomitan's conditions and transforms with daidai's merged in, in
       # Yomitan's JSON shape: { "conditions" => …, "transforms" => … }.
@@ -490,13 +500,18 @@ module Daidai
         transforms = upstream.map do |id, transform|
           added = RULES.fetch(id, []).flat_map { |insertion| suffix_rules(insertion[:rules]).map { [ _1, insertion ] } }
           rules = withdraw(transform.fetch("rules"), WITHDRAWN.fetch(id, []))
-          [ id, transform.merge("rules" => place(rules, added) { _1.values_at("inflected", "deinflected") }) ]
+          rules = place(rules, added) { _1.values_at("inflected", "deinflected") }
+          [ id, transform.merge("rules" => feed(rules, CONDITIONS_IN.fetch(id, []))) ]
         end
         added = TRANSFORMS.map do |id, transform|
           rules = suffix_rules(transform[:rules])
           [ [ id, { "name" => id, "description" => transform[:description], "rules" => rules }.compact ], transform ]
         end
         place(transforms, added, &:first).to_h
+      end
+
+      def feed(rules, conditions)
+        rules.map { _1.merge("conditionsIn" => _1["conditionsIn"] | conditions) }
       end
 
       def withdraw(rules, withdrawn)
