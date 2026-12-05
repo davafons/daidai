@@ -708,12 +708,16 @@ class DeinflectorTest < Minitest::Test
     refute accepted?("読むべきに", "読む", "v5m")
   end
 
-  # A na-adjective takes すぎる on its bare stem. Its そう and さ are left out.
-  def test_na_adjectives_take_sugiru
-    { "静かすぎる" => %w[静か adj-na], "静か過ぎた" => %w[静か adj-na] }.each do |surface, (base, pos)|
+  # A na-adjective takes すぎる on its bare stem, and そう on a stem of two
+  # characters or more with a kanji. Its さ is left out.
+  def test_na_adjectives_take_sugiru_and_sou
+    { "静かすぎる" => %w[静か adj-na], "静か過ぎた" => %w[静か adj-na], "元気そう" => %w[元気 adj-na],
+      "静かそう" => %w[静か adj-na], "便利そう" => %w[便利 adj-na], "元気そうだった" => %w[元気 adj-na] }.each do |surface, (base, pos)|
       assert accepted?(surface, base, pos), surface
     end
-    refute(Daidai.deinflect("かんそう").any? { _1.term == "かん" && _1.inflections == %w[-そう] })
+    %w[かんそう ありそう 楽そう].each do |surface|
+      refute(Daidai.deinflect(surface).any? { _1.inflections == %w[-そう] && _1.word_classes == %w[adj-na] }, surface)
+    end
     refute(Daidai.deinflect("けさ").any? { _1.term == "け" && _1.inflections == %w[-さ] })
   end
 

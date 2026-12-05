@@ -184,8 +184,10 @@ module Daidai
     }.freeze
 
     # One rule of a transform: an inflected suffix (or whole word) and what
-    # replaces it, gated by the grammatical conditions on each side.
-    Rule = Data.define(:type, :inflected, :deinflected, :conditions_in, :conditions_out) do
+    # replaces it, gated by the grammatical conditions on each side. A rule
+    # with `kanji_stem` applies only where what it leaves has a kanji and at
+    # least two characters ("stem": "kanji" in the rules).
+    Rule = Data.define(:type, :inflected, :deinflected, :conditions_in, :conditions_out, :kanji_stem) do
       def apply(text)
         type == :whole_word ? deinflected : text[0, text.length - inflected.length] + deinflected
       end
@@ -245,8 +247,10 @@ module Daidai
             step = Step.new(transform: transform.id, rule_index:, text: current.text)
             next if current.trace.include?(step)
 
-            results << Reached.new(text: rule.apply(current.text), conditions: rule.conditions_out,
-                                   trace: [ step, *current.trace ].freeze)
+            text = rule.apply(current.text)
+            next if rule.kanji_stem && !KANJI_STEM.match?(text)
+
+            results << Reached.new(text:, conditions: rule.conditions_out, trace: [ step, *current.trace ].freeze)
           end
           i += 1
         end
@@ -307,9 +311,14 @@ module Daidai
             type = { "suffix" => :suffix, "wholeWord" => :whole_word }.fetch(rule["type"]) do
               raise Error, "Unknown deinflection rule type: #{rule["type"]}"
             end
+            kanji_stem = case rule["stem"]
+                         when nil then false
+                         when "kanji" then true
+                         else raise Error, "Unknown deinflection stem requirement: #{rule["stem"]}"
+                         end
             Rule.new(type:, inflected: -rule["inflected"], deinflected: -rule["deinflected"],
                      conditions_in: rule["conditionsIn"].sum { flags.fetch(_1) },
-                     conditions_out: rule["conditionsOut"].sum { flags.fetch(_1) })
+                     conditions_out: rule["conditionsOut"].sum { flags.fetch(_1) }, kanji_stem:)
           end
           Transform.new(id: -id, name: -transform["name"], rules: rules.freeze, position:)
         end.freeze
@@ -336,6 +345,7 @@ module Daidai
     WHOLE_WORD = index(:whole_word)
     MAX_SUFFIX = SUFFIXES.keys.map(&:length).max
     EMPTY = [].freeze
+    KANJI_STEM = /\A(?=.*\p{Han}).{2,}\z/
     # The dictionary-form word classes each reachable condition mask names. A
     # reached form carries the output conditions of the rule that made it.
     WORD_CLASSES = TRANSFORMS.flat_map { |transform| transform.rules.map(&:conditions_out) }.uniq.to_h do |mask|
@@ -345,6 +355,6 @@ module Daidai
       [ mask, classes.keys.map(&:-@).freeze ]
     end.freeze
     private_constant :DATA, :CONDITION_FLAGS, :DICTIONARY_MASK, :TRANSFORMS, :TRANSFORMS_BY_ID, :SUFFIXES, :WHOLE_WORD,
-                     :MAX_SUFFIX, :EMPTY, :WORD_CLASSES
+                     :MAX_SUFFIX, :EMPTY, :KANJI_STEM, :WORD_CLASSES
   end
 end

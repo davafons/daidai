@@ -499,11 +499,13 @@ module Daidai
       ],
       # ない and よい keep a さ before そう and すぎる (なさそう, よさすぎる), so
       # upstream's そう → い read なさそう as なさい and offered なす. A
-      # na-adjective takes すぎる on its bare stem (静かすぎる); upstream's
-      # rules take i-adjectives and verbs only. Its そう and さ (元気そう, 便利さ)
-      # are left out: common kana words read as a one- or two-kana stem
-      # (かんそう as かん, けさ as け), and a prefix match reaches 元気 and 便利.
-      "-そう" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さそう", "#{_1}い", [], %w[adj-i] ] } } ],
+      # na-adjective takes すぎる and そう on its bare stem (静かすぎる, 元気そう);
+      # upstream's rules take i-adjectives and verbs only. Its そう needs a
+      # stem of two characters or more with a kanji: on a bare kana stem every
+      # common word ending in そう read as one (かんそう as かん). Its さ is left
+      # out for the same reason (けさ as け); a prefix match reaches 便利.
+      "-そう" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さそう", "#{_1}い", [], %w[adj-i] ] } },
+                   { at: :end, rules: [ [ "そう", "", [], %w[adj-na], { stem: "kanji" } ] ] } ],
       "-すぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さすぎる", "#{_1}い", %w[v1], %w[adj-i] ] } },
                      { at: :end, rules: [ [ "すぎる", "", %w[v1], %w[adj-na] ] ] } ],
       "-過ぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さ過ぎる", "#{_1}い", %w[v1], %w[adj-i] ] } },
@@ -597,10 +599,13 @@ module Daidai
         rules.reject { withdrawn.include?(_1.values_at("inflected", "deinflected")) }
       end
 
+      # A row is [inflected, deinflected, conditions in, conditions out], then
+      # optionally a type ("wholeWord") and options ({ stem: "kanji" }).
       def rule_hashes(rows)
-        rows.map do |inflected, deinflected, conditions_in, conditions_out, type = "suffix"|
-          { "type" => type, "conditionsIn" => conditions_in, "conditionsOut" => conditions_out,
-            "inflected" => inflected, "deinflected" => deinflected }
+        rows.map do |inflected, deinflected, conditions_in, conditions_out, *rest|
+          options = rest.last.is_a?(Hash) ? rest.pop : {}
+          { "type" => rest.first || "suffix", "conditionsIn" => conditions_in, "conditionsOut" => conditions_out,
+            "inflected" => inflected, "deinflected" => deinflected, "stem" => options[:stem] }.compact
         end
       end
 

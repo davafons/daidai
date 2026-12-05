@@ -30,6 +30,14 @@ class TransformsTest < Minitest::Test
     assert(Daidai.deinflect("買はう").any? { _1.term == "買う" && _1.matches_pos?(%w[v5]) })
   end
 
+  # Daidai::Deinflector.rules hands the gate on, for a transformer elsewhere.
+  def test_a_kanji_stem_rule_carries_its_gate
+    rule = Daidai::Deinflector.rules["transforms"]["-そう"]["rules"].find { _1["inflected"] == "そう" && _1["deinflected"] == "" }
+
+    assert_equal "kanji", rule["stem"]
+    assert_nil Daidai::Deinflector.rules["transforms"]["-た"]["rules"].first["stem"]
+  end
+
   def test_withdrawing_a_rule_upstream_no_longer_has_fails_the_merge
     upstream = JSON.parse(File.read(Daidai::Transforms::FILE))
     upstream["transforms"]["volitional"]["rules"].reject! { _1["inflected"] == "らう" }
