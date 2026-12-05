@@ -14,24 +14,9 @@ misses やらざるえぬ -> やる	# deinflects ざるを得ない	# verdict: d
 misses やらざるをえぬ -> やる	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
 misses やらざるを得ぬ -> やる	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
 misses やらざる得ぬ -> やる	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
-misses エンジョイなさって -> エンジョイ	# deinflects なさる as respectful speech for する	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 仕事なさる -> 仕事	# deinflects なさる as respectful speech for する	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かっていらっしゃい -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かっていらっしゃいます -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かっていらっしゃって -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かっていらっしゃる -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かってらっしゃい -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かってらっしゃいます -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かってらっしゃって -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 分かってらっしゃる -> 分かる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
 misses 到着になります -> 到着	# deinflects になる as respectful speech	# verdict: daidai lacks it: no rule for 〜いたします or 〜になります after a stem
-misses 喜びなさった -> 喜ぶ	# deinflects なさる as respectful speech for する	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 帰りなさいませ -> 帰る	# deinflects なさる as respectful speech for する	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
 misses 待ちいたします -> 待つ	# deinflects 致す as humble speech for する	# verdict: daidai lacks it: no rule for 〜いたします or 〜になります after a stem
 misses 待ち致します -> 待つ	# deinflects 致す as humble speech for する	# verdict: daidai lacks it: no rule for 〜いたします or 〜になります after a stem
-misses 御座います -> 御座る	# deinflects ござる	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 御座いません -> 御座る	# deinflects ござる	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 御座いませんでした -> 御座る	# deinflects ござる	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
 misses 愛せ -> 愛する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
 misses 愛せば -> 愛する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
 misses 来得る -> 来る	# deinflects -得る	# verdict: daidai lacks it: 得る after a stem (あり得る) has no rule
@@ -41,10 +26,6 @@ misses 発そう -> 発する	# deinflects additional forms of special class sur
 misses 考え得る -> 考える	# deinflects -得る	# verdict: daidai lacks it: 得る after a stem (あり得る) has no rule
 misses 見えになります -> 見える	# deinflects になる as respectful speech	# verdict: daidai lacks it: no rule for 〜いたします or 〜になります after a stem
 misses 読みになります -> 読む	# deinflects になる as respectful speech	# verdict: daidai lacks it: no rule for 〜いたします or 〜になります after a stem
-misses 読んでいらっしゃい -> 読む	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 読んでいらっしゃる -> 読む	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 読んでらっしゃい -> 読む	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 読んでらっしゃる -> 読む	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
 misses 読んどり -> 読む	# deinflects humble or Kansai dialect continuous forms	# verdict: daidai lacks it: どる for でいる (読んどる); upstream Yomitan lacks it too
 misses 読んどる -> 読む	# deinflects humble or Kansai dialect continuous forms	# verdict: daidai lacks it: どる for でいる (読んどる); upstream Yomitan lacks it too
 misses 走っタ -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
@@ -54,10 +35,6 @@ misses 走ッた -> 走る	# deinflects kana variations	# verdict: out of scope:
 misses 走ッタ -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
 misses 走リマす -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
 misses 走リマス -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
-misses 起きていらっしゃい -> 起きる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 起きていらっしゃる -> 起きる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 起きてらっしゃい -> 起きる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
-misses 起きてらっしゃる -> 起きる	# deinflects respectful continuous forms	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
 misses 闘わざるえなかった -> 闘う	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
 misses 闘わざるをえなかった -> 闘う	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
 misses 闘わざるを得なかった -> 闘う	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it

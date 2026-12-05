@@ -630,4 +630,22 @@ class DeinflectorTest < Minitest::Test
       assert accepted?(surface, base, pos), surface
     end
   end
+
+  # The honorific verbs keep their irregular ます stem (くださいます) when they
+  # follow another word, as auxiliaries or after で, and take the ませ
+  # imperative (Wiktionary, ます: "only used with honorific verbs, e.g.
+  # いらっしゃいませ, なさいませ, 下さいませ").
+  def test_honorific_verbs_as_auxiliaries
+    { "読んでくださいます" => %w[読む v5m], "読んでくださいました" => %w[読む v5m], "読んでくださいません" => %w[読む v5m],
+      "待っていらっしゃる" => %w[待つ v5t], "待っていらっしゃいます" => %w[待つ v5t], "待ってらっしゃる" => %w[待つ v5t],
+      "待っていらして" => %w[待つ v5t], "御座います" => %w[御座る v5aru], "でございます" => %w[でござる v5aru],
+      "為さいます" => %w[為さる v5aru], "らっしゃいます" => %w[らっしゃる v5aru], "いらして" => %w[いらっしゃる v5aru],
+      "いらした" => %w[いらっしゃる v5aru], "くださいませ" => %w[くださる v5aru], "いらっしゃいませ" => %w[いらっしゃる v5aru],
+      "なさいませ" => %w[なさる v5aru], "帰りなさいませ" => %w[帰る v5r], "喜びなさった" => %w[喜ぶ v5b],
+      "仕事なさる" => %w[仕事 vs] }.each do |surface, (base, pos)|
+      assert accepted?(surface, base, pos), surface
+    end
+    assert_equal %w[-ていらっしゃる -て], shortest("待っていらっしゃる", "待つ").inflections
+    refute accepted?("読みませ", "読む", "v5m")
+  end
 end

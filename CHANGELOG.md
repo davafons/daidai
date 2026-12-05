@@ -8,6 +8,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `-ていらっしゃる` (待っていらっしゃる, 待ってらっしゃる), labelled `honorific
+  state (-teirassharu)`, and `-なさる` after a verb or a suru noun (帰りなさる,
+  仕事なさる), labelled `honorific (-nasaru)`.
 - A `presumptive (-darou)` transform: だろう and でしょう deinflect after a
   verb, an i-adjective, a past form, a noun or a na-adjective (会うだろう,
   高いでしょう, 会っただろう, 学生でしょう), with でしょう read as the polite
@@ -28,6 +31,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The honorific verbs' ます forms deinflect after another word:
+  読んでくださいます, でございます, and 御座います, 為さいます and
+  らっしゃいます, which had no ます rule at all. Their ませ imperative
+  (いらっしゃいませ, くださいませ) deinflects, and so do いらして and いらした,
+  labelled `contracted (irassharu)`.
 - 〜ずに deinflects: 食べずに, 行かずに, せずに and 来ずに reach their verbs.
 - The copula's だったり and ならば deinflect (静かだったり, 学生ならば), and
   so does だった before だろう (静かだっただろう).

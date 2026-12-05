@@ -116,24 +116,12 @@ v1-s provisional polite 1  11/11	# e.g. くれますなら, 呉れますなら, 
 v1-s provisional polite 2  11/11	# e.g. くれますならば, 呉れますならば, だしてくれますならば
 v1-s te negative polite 1  11/11	# e.g. くれませんで, 呉れませんで, だしてくれませんで
 v5aru alternative negative polite 1  14/14	# e.g. くださいませんでしたり, 下さいませんでしたり, なさいませんでしたり
-v5aru alternative polite 1  7/14	# e.g. 為さいましたり, らっしゃいましたり, おいでなさいましたり
 v5aru conditional negative polite 1  14/14	# e.g. くださいませんでしたら, 下さいませんでしたら, なさいませんでしたら
-v5aru conditional polite 1  7/14	# e.g. 為さいましたら, らっしゃいましたら, おいでなさいましたら
-v5aru imperative 1  1/14	# e.g. らっしゃい
-v5aru imperative polite 1  14/14	# e.g. くださいませ, 下さいませ, なさいませ
-v5aru non_past negative polite 1  7/14	# e.g. 為さいません, らっしゃいません, おいでなさいません
-v5aru non_past polite 1  7/14	# e.g. 為さいます, らっしゃいます, おいでなさいます
-v5aru past negative polite 1  7/14	# e.g. 為さいませんでした, らっしゃいませんでした, おいでなさいませんでした
-v5aru past polite 1  7/14	# e.g. 為さいました, らっしゃいました, おいでなさいました
 v5aru provisional negative polite 1  14/14	# e.g. くださいませんなら, 下さいませんなら, なさいませんなら
 v5aru provisional negative polite 2  14/14	# e.g. くださいませんならば, 下さいませんならば, なさいませんならば
 v5aru provisional polite 1  14/14	# e.g. くださいますなら, 下さいますなら, なさいますなら
 v5aru provisional polite 2  14/14	# e.g. くださいますならば, 下さいますならば, なさいますならば
-v5aru stem 1  1/14	# e.g. らっしゃい
 v5aru te negative polite 1  14/14	# e.g. くださいませんで, 下さいませんで, なさいませんで
-v5aru te polite 1  7/14	# e.g. 為さいまして, らっしゃいまして, おいでなさいまして
-v5aru volitional negative polite 1  7/14	# e.g. 為さいますまい, らっしゃいますまい, おいでなさいますまい
-v5aru volitional polite 1  7/14	# e.g. 為さいましょう, らっしゃいましょう, おいでなさいましょう
 v5b alternative negative polite 1  100/100	# e.g. よびませんでしたり, 呼びませんでしたり, 喚びませんでしたり
 v5b conditional negative polite 1  100/100	# e.g. よびませんでしたら, 呼びませんでしたら, 喚びませんでしたら
 v5b provisional negative polite 1  100/100	# e.g. よびませんなら, 呼びませんなら, 喚びませんなら

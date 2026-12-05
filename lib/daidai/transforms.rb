@@ -36,6 +36,14 @@ module Daidai
       [ [ "て#{auxiliary}", "て", conditions_in, %w[-て] ], [ "で#{auxiliary}", "で", conditions_in, %w[-て] ] ]
     end
 
+    # The honorific verbs, whose continuative is the irregular 〜い (ください,
+    # not くださり), keyed by that stem.
+    HONORIFIC_STEMS = {
+      "ください" => "くださる", "下さい" => "下さる", "なさい" => "なさる", "為さい" => "為さる",
+      "いらっしゃい" => "いらっしゃる", "らっしゃい" => "らっしゃる", "おっしゃい" => "おっしゃる", "仰い" => "仰る",
+      "仰有い" => "仰有る", "ござい" => "ござる", "御座い" => "御座る"
+    }.freeze
+
     CONDITIONS = {
       # Nominal predicates (0.3.0). Yomitan leaves nouns to its dictionary;
       # daidai names the class so 勉強しました reaches 勉強 and 静かだった 静か.
@@ -308,6 +316,29 @@ module Daidai
         description: "Done for me, honorific.\nUsage: attach くださる to the て-form of a verb.",
         rules: te("くださる", %w[v5])
       },
+      # The honorific ている, also of ていく and てくる (待っていらっしゃる),
+      # and its spoken てらっしゃる.
+      "-ていらっしゃる" => {
+        at: :end,
+        description: "Honorific state or motion.\nUsage: attach いらっしゃる to the て-form of a verb.",
+        rules: te("いらっしゃる", %w[v5]) + te("らっしゃる", %w[v5])
+      },
+      # いらっしゃって and いらっしゃった shorten to いらして and いらした
+      # (Wikipedia, Japanese irregular verbs). The rule restores the long form,
+      # which the conjugation table has, so -て and -た check it as usual.
+      "contracted いらっしゃる" => {
+        at: :end,
+        description: "Spoken contraction of いらっしゃって and いらっしゃった to いらして and いらした.",
+        rules: [ [ "いらして", "いらっしゃって", %w[-て], %w[-て] ], [ "いらした", "いらっしゃった", %w[-た], %w[-た] ] ]
+      },
+      # なさる after a verb's continuative or a suru noun, the honorific of
+      # する (帰りなさる, 仕事なさる). -なさい is its imperative alone.
+      "-なさる" => {
+        at: :end,
+        description:
+          "Honorific.\nUsage: attach なさる to the continuative form (連用形) of a verb, or to a noun that takes する.",
+        rules: continuative("なさる", %w[v5]) + [ [ "なさる", "", %w[v5], %w[vs-noun] ] ]
+      },
       "-てもらう" => {
         at: :end,
         description: "Having someone do.\nUsage: attach もらう to the て-form of a verb.",
@@ -358,13 +389,19 @@ module Daidai
       "-た" => [ { at: :start, rules: [ [ "だった", "だ", %w[-た], %w[copula] ], [ "でした", "です", %w[-た], %w[copula] ] ] } ],
       # です after an i-adjective (高いです), so also after ない and たい, and
       # after its past (高かったです). Yomitan's です is the copula's alone.
-      "-ます" => [ { at: :start, rules: [
-        [ "です", "だ", %w[copula], %w[copula] ],
-        [ "いです", "い", [], %w[adj-i] ],
-        [ "かったです", "かった", [], %w[-た] ],
-        # でしょう is だろう made polite.
-        [ "でしょう", "だろう", [], %w[-だろう] ]
-      ] } ],
+      "-ます" => [
+        { at: :start, rules: [
+          [ "です", "だ", %w[copula], %w[copula] ],
+          [ "いです", "い", [], %w[adj-i] ],
+          [ "かったです", "かった", [], %w[-た] ],
+          # でしょう is だろう made polite.
+          [ "でしょう", "だろう", [], %w[-だろう] ]
+        ] },
+        # The honorific verbs' ます forms as suffixes, so they also follow a
+        # word (読んでくださいます, でございます). Upstream's match the bare verb
+        # only (WITHDRAWN).
+        { after: %w[ます る], rules: HONORIFIC_STEMS.map { |stem, verb| [ "#{stem}ます", verb, %w[-ます], %w[v5d] ] } }
+      ],
       "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ] ] } ],
       # しましたり (0.3.0).
       "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ], [ "だったり", "だ", [], %w[copula] ] ] } ],
@@ -399,17 +436,11 @@ module Daidai
       "-すぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さすぎる", "#{_1}い", %w[v1], %w[adj-i] ] } } ],
       "-過ぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さ過ぎる", "#{_1}い", %w[v1], %w[adj-i] ] } } ],
       # The honorific verbs' irregular imperatives (0.4.0): ください, not くだされ.
+      # The ませ imperative of their ます forms (いらっしゃいませ), which only
+      # the honorific verbs take, so it needs their い stem.
       "imperative" => [ { at: :start, rules: [
-        [ "ください", "くださる", [], %w[v5] ],
-        [ "下さい", "下さる", [], %w[v5] ],
-        [ "なさい", "なさる", [], %w[v5] ],
-        [ "為さい", "為さる", [], %w[v5] ],
-        [ "いらっしゃい", "いらっしゃる", [], %w[v5] ],
-        [ "おっしゃい", "おっしゃる", [], %w[v5] ],
-        [ "仰い", "仰る", [], %w[v5] ],
-        [ "仰有い", "仰有る", [], %w[v5] ],
-        [ "ござい", "ござる", [], %w[v5] ],
-        [ "御座い", "御座る", [], %w[v5] ]
+        *HONORIFIC_STEMS.map { |stem, verb| [ stem, verb, [], %w[v5] ] },
+        [ "いませ", "います", [], %w[-ます] ]
       ] } ]
     }.freeze
 
@@ -425,7 +456,10 @@ module Daidai
       "volitional" => [ %w[かう く], %w[がう ぐ], %w[さう す], %w[たう つ], %w[なう ぬ], %w[ばう ぶ], %w[まう む], %w[らう る],
                         # 高かろう guesses; an adjective has no will. They move to
                         # daidai's presumptive.
-                        %w[かろう い], %w[からう い] ]
+                        %w[かろう い], %w[からう い] ],
+      # Replaced by suffix rules in RULES, so the honorific verbs' ます forms
+      # also follow a word.
+      "-ます" => HONORIFIC_STEMS.except("らっしゃい", "為さい", "御座い").map { |stem, verb| [ "#{stem}ます", verb ] }
     }.freeze
 
     class << self
@@ -455,8 +489,8 @@ module Daidai
       def merge_transforms(upstream)
         transforms = upstream.map do |id, transform|
           added = RULES.fetch(id, []).flat_map { |insertion| suffix_rules(insertion[:rules]).map { [ _1, insertion ] } }
-          rules = place(transform.fetch("rules"), added) { _1.values_at("inflected", "deinflected") }
-          [ id, transform.merge("rules" => withdraw(rules, WITHDRAWN.fetch(id, []))) ]
+          rules = withdraw(transform.fetch("rules"), WITHDRAWN.fetch(id, []))
+          [ id, transform.merge("rules" => place(rules, added) { _1.values_at("inflected", "deinflected") }) ]
         end
         added = TRANSFORMS.map do |id, transform|
           rules = suffix_rules(transform[:rules])

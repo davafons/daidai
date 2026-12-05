@@ -170,6 +170,8 @@ module Daidai
       "-てあげる" => "doing for someone (-teageru)", "-てやる" => "doing for someone, plain (-teyaru)",
       "-てさしあげる" => "doing for someone, humble (-tesashiageru)",
       "-てくれる" => "done for me (-tekureru)", "-てくださる" => "done for me, honorific (-tekudasaru)",
+      "-ていらっしゃる" => "honorific state (-teirassharu)", "-なさる" => "honorific (-nasaru)",
+      "contracted いらっしゃる" => "contracted (irassharu)",
       "-てもらう" => "having someone do (-temorau)", "-ていただく" => "having someone do, humble (-teitadaku)",
       "-てください" => "polite request (-tekudasai)",
       "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "cannot (-kaneru)",
