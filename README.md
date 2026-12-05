@@ -260,6 +260,8 @@ bundle exec rake lint    # RuboCop
 bundle exec rake         # lint + test (default)
 ```
 
+A change to the tables, the rules or the code that applies them is checked against the sources in [docs/verifying-rules.md](docs/verifying-rules.md).
+
 ### Signing off
 
 This project uses [gh-signoff](https://github.com/basecamp/gh-signoff) instead of cloud CI: you run the checks locally and sign off on the commit, which sets a `signoff` status check that branch protection requires.
