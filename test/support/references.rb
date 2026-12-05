@@ -8,7 +8,7 @@ require "json"
 module References
   DIR = File.expand_path("../references", __dir__)
   DICTIONARY_CLASSES = %w[v1 v5 vk vs vz adj-i].freeze
-  TRANSFORM_NAMES = JSON.parse(File.read(Daidai::Deinflector::DATA_FILE))["transforms"].transform_values { _1["name"] }
+  TRANSFORM_NAMES = Daidai::Transforms::RULE_SET["transforms"].transform_values { _1["name"] }
 
   module_function
 

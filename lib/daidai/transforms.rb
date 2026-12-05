@@ -1,0 +1,404 @@
+# frozen_string_literal: true
+
+require "json"
+
+module Daidai
+  # The deinflection rules: Yomitan's Japanese transforms with daidai's own
+  # merged in when daidai is required.
+  #
+  # resources/japanese-transforms.json is Yomitan's
+  # ext/js/language/ja/japanese-transforms.js as `rake daidai:sync_transforms`
+  # generates it from the commit the Rakefile pins. It is never edited by hand,
+  # so an upstream fix arrives by moving the pin. What daidai adds lives here,
+  # and each entry says where it goes: `at: :start` or `at: :end` of upstream's
+  # list, or `after:` a named upstream entry. Order is behaviour: the
+  # deinflector tries transforms, and the rules inside each, in this order.
+  # An anchor that a new upstream commit no longer has fails at load.
+  #
+  # A rule is [inflected, deinflected, conditions in, conditions out], a suffix
+  # rule as Yomitan's suffixInflection takes it.
+  module Transforms
+    FILE = File.expand_path("resources/japanese-transforms.json", __dir__)
+
+    # The continuative (連用形) of every verb class followed by `suffix`, as
+    # Yomitan writes the rules for its own 連用形 suffixes.
+    def self.continuative(suffix, conditions_in = [])
+      [ [ "", "る", "v1" ], [ "い", "う", "v5" ], [ "き", "く", "v5" ], [ "ぎ", "ぐ", "v5" ], [ "し", "す", "v5" ],
+        [ "ち", "つ", "v5" ], [ "に", "ぬ", "v5" ], [ "び", "ぶ", "v5" ], [ "み", "む", "v5" ], [ "り", "る", "v5" ],
+        [ "じ", "ずる", "vz" ], [ "し", "する", "vs" ], [ "為", "為る", "vs" ], [ "き", "くる", "vk" ],
+        [ "来", "来る", "vk" ], [ "來", "來る", "vk" ] ].map do |stem, ending, condition|
+        [ "#{stem}#{suffix}", ending, conditions_in, [ condition ] ]
+      end
+    end
+
+    # `auxiliary` after the て-form, in both its て and で shapes (読んでみる).
+    def self.te(auxiliary, conditions_in)
+      [ [ "て#{auxiliary}", "て", conditions_in, %w[-て] ], [ "で#{auxiliary}", "で", conditions_in, %w[-て] ] ]
+    end
+
+    CONDITIONS = {
+      # Nominal predicates (0.3.0). Yomitan leaves nouns to its dictionary;
+      # daidai names the class so 勉強しました reaches 勉強 and 静かだった 静か.
+      "vs-noun" => { name: "Suru verbal noun", at: :start },
+      "adj-na" => { name: "Na adjective", at: :start },
+      "n" => { name: "Noun", at: :start },
+      "copula" => { name: "Copula attached to a nominal predicate", at: :start },
+      # 愛する and the other vs-s verbs also take the godan negative (0.4.1).
+      # A kind of `v`, so every rule that takes a verb takes it too.
+      "vs-s" => { name: "Suru verb, special class, by its godan negative (愛さない)", after: "vs", sub_condition_of: "v" }
+    }.freeze
+
+    TRANSFORMS = {
+      # 静かに (0.4.0).
+      "adverbial" => { at: :start, rules: [ [ "に", "", [], %w[adj-na] ] ] },
+      # 静かなら: the copula's conditional.
+      "-なら" => { at: :start, rules: [ [ "なら", "だ", [], %w[copula] ] ] },
+      # 勉強する reaches its noun 勉強 (0.3.0).
+      "suru" => { at: :start, rules: [ [ "する", "", %w[vs], %w[vs-noun] ] ] },
+      # 静かだ reaches 静か (0.3.0).
+      "copula" => { at: :start, rules: [ [ "だ", "", %w[copula], %w[adj-na n] ] ] },
+      # 食べないで (0.2.2): Yomitan has no negative te-form in で.
+      "-ないで" => {
+        after: "negative",
+        description:
+          "Negative te-form: で attached to the plain negative (〜ない) of a verb, for a " \
+          "negative request or manner (食べないで, 行かないで). Yomitan has no rule for this; " \
+          "daidai adds it. Deinflects 〜ないで to the negative 〜ない, which the `negative` " \
+          "transform then resolves to the dictionary form.",
+        rules: [ [ "ないで", "ない", %w[-て], %w[adj-i] ] ]
+      },
+      # Must, must not, may, need not (0.2.3, 0.2.4). Yomitan reads them as
+      # grammar, not inflection. Each strips only its helper and hands the rest
+      # to a rule that already exists, so the chain shows the derivation. The
+      # helper is gated on adj-i so it may inflect first (ならなかった), and the
+      # negated forms land on ない so 〜てはいけない inside 〜なくてはいけない
+      # cannot win as prohibition.
+      "obligation" => {
+        at: :end,
+        description:
+          "Expresses that something must be done.\n" \
+          "Usage: a negated verb closed by a negated ならない/いけない/だめ. The double negative " \
+          "is the obligation: 行かなければならない = there is no not-going.",
+        rules: [
+          [ "なければならない", "なければ", %w[adj-i], %w[-ば] ],
+          [ "なければなりません", "なければ", %w[adj-i], %w[-ば] ],
+          [ "なければいけない", "なければ", %w[adj-i], %w[-ば] ],
+          [ "なければいけません", "なければ", %w[adj-i], %w[-ば] ],
+          [ "ねばならない", "ねば", %w[adj-i], %w[-ば] ],
+          [ "ねばなりません", "ねば", %w[adj-i], %w[-ば] ],
+          [ "なくてはならない", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてはいけない", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてはなりません", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてはいけません", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくちゃならない", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくちゃいけない", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくちゃだめ", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくちゃ", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なきゃならない", "なきゃ", %w[adj-i], %w[-ゃ] ],
+          [ "なきゃいけない", "なきゃ", %w[adj-i], %w[-ゃ] ],
+          [ "なきゃだめ", "なきゃ", %w[adj-i], %w[-ゃ] ],
+          [ "ないといけない", "ない", %w[adj-i], %w[adj-i] ],
+          [ "ないとならない", "ない", %w[adj-i], %w[adj-i] ],
+          [ "ないとだめ", "ない", %w[adj-i], %w[adj-i] ]
+        ]
+      },
+      "prohibition" => {
+        at: :end,
+        description:
+          "Expresses that something must not be done.\n" \
+          "Usage: the て-form of a verb closed by a negated いけない/ならない/だめ. Unlike " \
+          "obligation the verb itself is not negated, which is what makes it the " \
+          "opposite.",
+        rules: [
+          [ "てはいけない", "て", %w[adj-i], %w[-て] ],
+          [ "てはならない", "て", %w[adj-i], %w[-て] ],
+          [ "てはいけません", "て", %w[adj-i], %w[-て] ],
+          [ "てはなりません", "て", %w[adj-i], %w[-て] ],
+          [ "てはだめ", "て", %w[adj-i], %w[-て] ],
+          [ "ちゃいけない", "て", %w[adj-i], %w[-て] ],
+          [ "ちゃならない", "て", %w[adj-i], %w[-て] ],
+          [ "ちゃだめ", "て", %w[adj-i], %w[-て] ],
+          [ "ではいけない", "で", %w[adj-i], %w[-て] ],
+          [ "ではならない", "で", %w[adj-i], %w[-て] ],
+          [ "ではいけません", "で", %w[adj-i], %w[-て] ],
+          [ "ではなりません", "で", %w[adj-i], %w[-て] ],
+          [ "ではだめ", "で", %w[adj-i], %w[-て] ],
+          [ "じゃいけない", "で", %w[adj-i], %w[-て] ],
+          [ "じゃならない", "で", %w[adj-i], %w[-て] ],
+          [ "じゃだめ", "で", %w[adj-i], %w[-て] ]
+        ]
+      },
+      "permission" => {
+        at: :end,
+        description:
+          "Expresses that something is allowed.\n" \
+          "Usage: the て-form of a verb closed by いい/よい/かまわない. The counterpart of " \
+          "prohibition, which closes the same て-form with a negated helper instead.",
+        rules: [
+          [ "てもいい", "て", %w[adj-i], %w[-て] ],
+          [ "でもいい", "で", %w[adj-i], %w[-て] ],
+          [ "てもよい", "て", %w[adj-i], %w[-て] ],
+          [ "でもよい", "で", %w[adj-i], %w[-て] ],
+          [ "てもかまわない", "て", %w[adj-i], %w[-て] ],
+          [ "でもかまわない", "で", %w[adj-i], %w[-て] ],
+          [ "てもかまいません", "て", %w[adj-i], %w[-て] ],
+          [ "でもかまいません", "で", %w[adj-i], %w[-て] ],
+          [ "てもだいじょうぶ", "て", %w[adj-i], %w[-て] ],
+          [ "でもだいじょうぶ", "で", %w[adj-i], %w[-て] ]
+        ]
+      },
+      "exemption" => {
+        at: :end,
+        description:
+          "Expresses that something need not be done.\n" \
+          "Usage: a negated verb closed by いい/よい/かまわない. The counterpart of obligation: " \
+          "行かなくてもいい = not going is also fine.",
+        rules: [
+          [ "なくてもいい", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてもよい", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてもかまわない", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてもかまいません", "ない", %w[adj-i], %w[adj-i] ]
+        ]
+      },
+      # The て-auxiliaries beside Yomitan's -おく and -しまう (0.2.4). The
+      # conditions in are the auxiliary's own class, so it may conjugate and the
+      # verb is still reached (読んでみた).
+      "-てみる" => {
+        at: :end,
+        description: "Attempt.\nUsage: attach みる to the て-form of a verb.",
+        rules: te("みる", %w[v1])
+      },
+      "-てある" => {
+        at: :end,
+        description: "Resultant state.\nUsage: attach ある to the て-form of a verb.",
+        rules: te("ある", %w[v5])
+      },
+      "-ていく" => {
+        at: :end,
+        description: "Progression away.\nUsage: attach いく to the て-form of a verb.",
+        rules: te("いく", %w[v5])
+      },
+      "-てくる" => {
+        at: :end,
+        description: "Progression toward.\nUsage: attach くる to the て-form of a verb.",
+        rules: te("くる", %w[vk])
+      },
+      "-べき" => {
+        at: :end,
+        description:
+          "Expresses that something should be done.\n" \
+          "Usage: attach べき to the dictionary form (終止形) of verbs. する takes すべき.",
+        rules: [ [ "べき", "", [], %w[v1 v5 vk vs vz] ], [ "すべき", "する", [], %w[vs] ] ]
+      },
+      # 連用形 suffixes and aspectual compounds (0.2.4). -やすい and -にくい are
+      # i-adjectives, so 読みやすかった resolves too. 〜だす, 〜なおす, 〜きる
+      # and 〜かける are left out: they lexicalise, or strip to a real word
+      # (気にかける to 煮る).
+      "-ながら" => {
+        at: :end,
+        description: "Simultaneous action.\nUsage: attach ながら to the continuative form (連用形).",
+        rules: continuative("ながら")
+      },
+      "-つつ" => {
+        at: :end,
+        description: "Simultaneous action (literary).\nUsage: attach つつ to the continuative form (連用形).",
+        rules: continuative("つつ")
+      },
+      "-やすい" => {
+        at: :end,
+        description: "Easy to do.\nUsage: attach やすい to the continuative form (連用形). It conjugates as an i-adjective.",
+        rules: continuative("やすい", %w[adj-i])
+      },
+      "-にくい" => {
+        at: :end,
+        description: "Hard to do.\nUsage: attach にくい to the continuative form (連用形). It conjugates as an i-adjective.",
+        rules: continuative("にくい", %w[adj-i])
+      },
+      "-はじめる" => {
+        at: :end,
+        description: "Begin doing.\nUsage: attach はじめる to the continuative form (連用形).",
+        rules: continuative("はじめる", %w[v1])
+      },
+      "-始める" => {
+        at: :end,
+        description: "Begin doing.\nUsage: attach 始める to the continuative form (連用形).",
+        rules: continuative("始める", %w[v1])
+      },
+      "-つづける" => {
+        at: :end,
+        description: "Continue doing.\nUsage: attach つづける to the continuative form (連用形).",
+        rules: continuative("つづける", %w[v1])
+      },
+      "-続ける" => {
+        at: :end,
+        description: "Continue doing.\nUsage: attach 続ける to the continuative form (連用形).",
+        rules: continuative("続ける", %w[v1])
+      },
+      "-おわる" => {
+        at: :end,
+        description: "Finish doing.\nUsage: attach おわる to the continuative form (連用形).",
+        rules: continuative("おわる", %w[v5])
+      },
+      "-終わる" => {
+        at: :end,
+        description: "Finish doing.\nUsage: attach 終わる to the continuative form (連用形).",
+        rules: continuative("終わる", %w[v5])
+      },
+      # The benefactives (0.2.4), and ください, くださる's imperative, which does
+      # not conjugate further, so -てくださる never reached a polite request.
+      "-てあげる" => {
+        at: :end,
+        description: "Doing for someone.\nUsage: attach あげる to the て-form of a verb.",
+        rules: te("あげる", %w[v1])
+      },
+      "-てやる" => {
+        at: :end,
+        description: "Doing for someone, plain.\nUsage: attach やる to the て-form of a verb.",
+        rules: te("やる", %w[v5])
+      },
+      "-てさしあげる" => {
+        at: :end,
+        description: "Doing for someone, humble.\nUsage: attach さしあげる to the て-form of a verb.",
+        rules: te("さしあげる", %w[v1]) + te("差し上げる", %w[v1])
+      },
+      "-てくれる" => {
+        at: :end,
+        description: "Done for me.\nUsage: attach くれる to the て-form of a verb.",
+        rules: te("くれる", %w[v1])
+      },
+      "-てくださる" => {
+        at: :end,
+        description: "Done for me, honorific.\nUsage: attach くださる to the て-form of a verb.",
+        rules: te("くださる", %w[v5])
+      },
+      "-てもらう" => {
+        at: :end,
+        description: "Having someone do.\nUsage: attach もらう to the て-form of a verb.",
+        rules: te("もらう", %w[v5])
+      },
+      "-ていただく" => {
+        at: :end,
+        description: "Having someone do, humble.\nUsage: attach いただく to the て-form of a verb.",
+        rules: te("いただく", %w[v5])
+      },
+      "-てください" => {
+        at: :end,
+        description: "Polite request.\nUsage: attach ください (the irregular imperative of くださる) to the て-form.",
+        rules: te("ください", []) + te("ちょうだい", [])
+      },
+      "-がち" => {
+        at: :end,
+        description: "Tends to.\nUsage: attach がち to the continuative form (連用形).",
+        rules: continuative("がち")
+      },
+      "-っぱなし" => {
+        at: :end,
+        description: "Left as it is.\nUsage: attach っぱなし to the continuative form (連用形).",
+        rules: continuative("っぱなし")
+      },
+      "-かねる" => {
+        at: :end,
+        description: "Cannot bring oneself to.\nUsage: attach かねる to the continuative form (連用形).",
+        rules: continuative("かねる")
+      }
+    }.freeze
+
+    # Rules added inside upstream transforms, keyed by the transform. An
+    # `after:` anchor is an upstream rule's [inflected, deinflected].
+    RULES = {
+      # The copula's past, conditional, te-form and negatives (0.3.0, 0.4.0).
+      "-たら" => [ { at: :start, rules: [ [ "だったら", "だ", [], %w[copula] ], [ "でしたら", "です", [], %w[copula] ] ] } ],
+      "-た" => [ { at: :start, rules: [ [ "だった", "だ", [], %w[copula] ], [ "でした", "です", [], %w[copula] ] ] } ],
+      "-ます" => [ { at: :start, rules: [ [ "です", "だ", %w[copula], %w[copula] ] ] } ],
+      "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ] ] } ],
+      # しましたり (0.3.0).
+      "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ] ] } ],
+      # The godan negatives of the vs-s verbs (0.4.1), beside the godan さ row.
+      "-ず" => [ { after: %w[さず す], rules: [ [ "さず", "する", [], %w[vs-s] ] ] } ],
+      "-ぬ" => [ { after: %w[さぬ す], rules: [ [ "さぬ", "する", [], %w[vs-s] ] ] } ],
+      "negative" => [
+        { at: :start, rules: [
+          [ "ではない", "だ", %w[adj-i copula], %w[copula] ],
+          [ "じゃない", "だ", %w[adj-i copula], %w[copula] ],
+          [ "ではありません", "です", %w[copula -ません], %w[copula] ],
+          [ "じゃありません", "です", %w[copula -ません], %w[copula] ],
+          # 死になさるな (0.3.0).
+          [ "なさるな", "なさい", [], %w[-なさい] ]
+        ] },
+        { after: %w[さない す], rules: [ [ "さない", "する", %w[adj-i], %w[vs-s] ] ] }
+      ],
+      # The honorific verbs' irregular imperatives (0.4.0): ください, not くだされ.
+      "imperative" => [ { at: :start, rules: [
+        [ "ください", "くださる", [], %w[v5] ],
+        [ "下さい", "下さる", [], %w[v5] ],
+        [ "なさい", "なさる", [], %w[v5] ],
+        [ "為さい", "為さる", [], %w[v5] ],
+        [ "いらっしゃい", "いらっしゃる", [], %w[v5] ],
+        [ "おっしゃい", "おっしゃる", [], %w[v5] ],
+        [ "仰い", "仰る", [], %w[v5] ],
+        [ "仰有い", "仰有る", [], %w[v5] ],
+        [ "ござい", "ござる", [], %w[v5] ],
+        [ "御座い", "御座る", [], %w[v5] ]
+      ] } ]
+    }.freeze
+
+    class << self
+      # Yomitan's conditions and transforms with daidai's merged in, in
+      # Yomitan's JSON shape: { "conditions" => …, "transforms" => … }.
+      def merge(upstream)
+        { "conditions" => merge_conditions(upstream.fetch("conditions")),
+          "transforms" => merge_transforms(upstream.fetch("transforms")) }
+      end
+
+      private
+
+      def merge_conditions(upstream)
+        conditions = upstream.map do |id, condition|
+          children = CONDITIONS.select { |_, added| added[:sub_condition_of] == id }
+          next [ id, condition ] if children.empty?
+
+          [ id, condition.merge("subConditions" => place(condition.fetch("subConditions"), children.to_a) { _1 }) ]
+        end
+        added = CONDITIONS.map do |id, condition|
+          [ [ id, { "name" => condition[:name], "isDictionaryForm" => true, "subConditions" => nil } ], condition ]
+        end
+        place(conditions, added, &:first).to_h
+      end
+
+      def merge_transforms(upstream)
+        transforms = upstream.map do |id, transform|
+          added = RULES.fetch(id, []).flat_map { |insertion| suffix_rules(insertion[:rules]).map { [ _1, insertion ] } }
+          rules = place(transform.fetch("rules"), added) { _1.values_at("inflected", "deinflected") }
+          [ id, transform.merge("rules" => rules) ]
+        end
+        added = TRANSFORMS.map do |id, transform|
+          rules = suffix_rules(transform[:rules])
+          [ [ id, { "name" => id, "description" => transform[:description], "rules" => rules }.compact ], transform ]
+        end
+        place(transforms, added, &:first).to_h
+      end
+
+      def suffix_rules(rows)
+        rows.map do |inflected, deinflected, conditions_in, conditions_out|
+          { "type" => "suffix", "conditionsIn" => conditions_in, "conditionsOut" => conditions_out,
+            "inflected" => inflected, "deinflected" => deinflected }
+        end
+      end
+
+      # `list` with each addition ([entry, where]) put where it says: at the
+      # start or end, or after the one entry whose anchor (the block's answer
+      # for it) is `where[:after]`. Additions to one place keep their order.
+      def place(list, additions)
+        start, finish = %i[start end].map { |at| additions.filter_map { |entry, where| entry if where[:at] == at } }
+        after = additions.select { |_, where| where[:after] }.group_by { |_, where| where[:after] }
+        after.each_key do |anchor|
+          count = list.count { yield(_1) == anchor }
+          raise Error, "Deinflection overlay anchor #{anchor.inspect} matches #{count} upstream entries" if count != 1
+        end
+        start + list.flat_map { |entry| [ entry, *after.fetch(yield(entry), []).map(&:first) ] } + finish
+      end
+    end
+
+    RULE_SET = Ractor.make_shareable(merge(JSON.parse(File.read(FILE))))
+  end
+end

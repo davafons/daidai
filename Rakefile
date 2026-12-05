@@ -48,6 +48,40 @@ namespace :daidai do
   desc "Alias for daidai:sync_resources"
   task sync: :sync_resources
 
+  # Yomitan's Japanese transforms, which Daidai::Transforms merges daidai's own
+  # rules onto. Move the pin, run sync_transforms, then review the diff and the
+  # ledgers UPDATE_REFERENCES=1 rake test rewrites.
+  YOMITAN_TRANSFORMS_COMMIT = "3af775bda1df7580f39f9e2348ddddf09a232968"
+  TRANSFORMS_FILE = "#{RESOURCES_DIR}/japanese-transforms.json".freeze
+
+  # Yomitan's japanese-transforms.js at `commit` as the JSON daidai vendors,
+  # converted by evaluating the module in node.
+  def yomitan_transforms(commit)
+    require "open-uri"
+    require "open3"
+
+    url = "https://raw.githubusercontent.com/yomidevs/yomitan/#{commit}/ext/js/language/ja/japanese-transforms.js"
+    json, status = Open3.capture2("node", "script/yomitan_transforms.mjs", stdin_data: URI.parse(url).open(&:read))
+    abort "script/yomitan_transforms.mjs failed on Yomitan #{commit}" unless status.success?
+    json
+  end
+
+  desc "Generate resources/japanese-transforms.json from Yomitan at the pinned commit"
+  task :sync_transforms do
+    File.write(TRANSFORMS_FILE, yomitan_transforms(YOMITAN_TRANSFORMS_COMMIT))
+    puts "Wrote #{TRANSFORMS_FILE} from Yomitan #{YOMITAN_TRANSFORMS_COMMIT}. Review the diff before committing."
+  end
+
+  desc "Fail if the vendored Yomitan transforms are not the pinned commit's, or Yomitan has changed them since"
+  task :check_transforms do
+    pinned = yomitan_transforms(YOMITAN_TRANSFORMS_COMMIT)
+    abort "#{TRANSFORMS_FILE} is not Yomitan #{YOMITAN_TRANSFORMS_COMMIT}'s: run `rake daidai:sync_transforms`." \
+      unless File.read(TRANSFORMS_FILE) == pinned
+    abort "Yomitan's master changes the Japanese transforms since #{YOMITAN_TRANSFORMS_COMMIT}: move the pin." \
+      unless yomitan_transforms("master") == pinned
+    puts "Vendored Yomitan transforms match #{YOMITAN_TRANSFORMS_COMMIT} and Yomitan's master."
+  end
+
   desc "Fail if the bundled JMdictDB tables have drifted from upstream"
   task :check_resources do
     Rake::Task["daidai:sync_resources"].invoke

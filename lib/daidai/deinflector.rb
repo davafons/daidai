@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "json"
+require_relative "transforms"
 
 module Daidai
   # A single deinflection candidate: a base-form `term` reached from the input by
@@ -66,13 +66,12 @@ module Daidai
   # dictionary form(s), naming each inflection along the way ("食べてる" is the
   # progressive of "食べる"). This is the inverse of Daidai's forward conjugation.
   #
-  # The rule set is ported from Yomitan's Japanese language transforms
-  # (ext/js/language/ja/japanese-transforms.js), vendored as JSON under
-  # resources/; the algorithm is a port of Yomitan's LanguageTransformer. Both are
-  # GPL-3.0 — see NOTICE. Unlike Daidai's forward tables, these rules also cover
-  # colloquial contractions (てる, ちゃう, とく, …).
+  # The rule set is Yomitan's Japanese language transforms
+  # (ext/js/language/ja/japanese-transforms.js) with daidai's own merged in (see
+  # Daidai::Transforms); the algorithm is a port of Yomitan's LanguageTransformer.
+  # Both are GPL-3.0; see NOTICE. Unlike Daidai's forward tables, these rules also
+  # cover colloquial contractions (てる, ちゃう, とく, …).
   module Deinflector
-    DATA_FILE = File.expand_path("resources/japanese-transforms.json", __dir__)
     IRREGULAR_POS = %w[v5k-s v5u-s v5r-i v5aru v1-s adj-ix vs-s].freeze
     GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ば", "-たら", "-たり", "potential", "passive",
                         "causative", "short causative", "volitional", "imperative" ].freeze
@@ -149,7 +148,7 @@ module Daidai
     # A form reached during the search, with the steps that led to it, newest first.
     Reached = Data.define(:text, :conditions, :trace)
 
-    DATA = JSON.parse(File.read(DATA_FILE)).freeze
+    DATA = Transforms::RULE_SET
 
     class << self
       # Every deinflection candidate for `text`: each term the rules can reach,
