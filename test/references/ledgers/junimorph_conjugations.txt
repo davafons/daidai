@@ -1,0 +1,15 @@
+# Known disagreements: J-UniMorph forms of regular verbs daidai's conjugator does not produce.
+# Written by UPDATE_REFERENCES=1 rake test, one disagreement a line. A disagreement is not a
+# finding until it has a verdict: append "\t# verdict: <who is wrong, and the source>" by hand.
+v5r-i causative  1/2	# e.g. 有らす	# verdict: disputed: en.wiktionary ある and Wikipedia (Japanese causative form conjugation) list 有らす; daidai removed it (CONJO_REMOVED) because あらす is mostly 荒らす
+v5r-i causative negative polite  1/1	# e.g. 有らしません	# verdict: disputed: en.wiktionary ある and Wikipedia (Japanese causative form conjugation) list 有らす; daidai removed it (CONJO_REMOVED) because あらす is mostly 荒らす
+v5r-i causative_passive  1/2	# e.g. 有らされる	# verdict: disputed: en.wiktionary ある and Wikipedia (Japanese causative form conjugation) list 有らす; daidai removed it (CONJO_REMOVED) because あらす is mostly 荒らす
+v5r-i non_past negative  1/1	# e.g. 有らない	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
+v5r-i past negative  1/1	# e.g. 有らなかった	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
+v5r-i potential  2/2	# e.g. 有れる, あれる	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
+v5r-i potential negative  2/2	# e.g. 有れない, あれない	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
+v5r-i potential negative polite  2/2	# e.g. 有れません, あれません	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
+v5r-i potential polite  2/2	# e.g. 有れます, あれます	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
+v5s causative_passive  7/15	# e.g. 押さされる, 返さされる, 消さされる	# verdict: disputed: Yomitan's tests reject 話さされる (incorrect short causative -> passive chains), Wikipedia's causative article derives さされる regularly; no textbook checked
+v5s causative_passive negative  3/9	# e.g. 押さされない, ささされない, 出さされない	# verdict: disputed: Yomitan's tests reject 話さされる (incorrect short causative -> passive chains), Wikipedia's causative article derives さされる regularly; no textbook checked
+v5s causative_passive polite  3/9	# e.g. 押さされます, 出さされます, 話さされます	# verdict: disputed: Yomitan's tests reject 話さされる (incorrect short causative -> passive chains), Wikipedia's causative article derives さされる regularly; no textbook checked

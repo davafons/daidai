@@ -63,6 +63,7 @@ namespace :daidai do
 end
 
 load File.expand_path("lib/daidai/release.rake", __dir__)
+load File.expand_path("tasks/references.rake", __dir__)
 
 task default: %i[lint test]
 

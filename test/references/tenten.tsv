@@ -1,0 +1,236 @@
+# 10ten Japanese Reader src/background/deinflect.test.ts at 0a8ab6b38262f9c3cc1bf30c28b094cf499c46f5 (GPL-3.0)
+# test	source	term	must_not_reach
+performs de-inflection	走ります	走る	false
+performs de-inflection recursively	踊りたくなかった	踊る	false
+does NOT allow duplicates in the reason chain	見させさせる	見る	true
+does NOT allow duplicates in the reason chain	見させてさせる	見る	true
+does NOT allow duplicates in the reason chain	見ていている	見る	true
+does NOT allow duplicates in the reason chain	見てさせている	見る	true
+does NOT allow duplicates in the reason chain	見とけとく	見る	true
+deinflects kana variations	走ります	走る	false
+deinflects kana variations	走りまス	走る	false
+deinflects kana variations	走りマス	走る	false
+deinflects kana variations	走リマス	走る	false
+deinflects kana variations	走リマす	走る	false
+deinflects kana variations	走った	走る	false
+deinflects kana variations	走っタ	走る	false
+deinflects kana variations	走ッタ	走る	false
+deinflects kana variations	走ッた	走る	false
+deinflects -masu stem forms	食べ	食べる	false
+deinflects -nu	思わぬ	思う	false
+deinflects -nu	行かぬ	行く	false
+deinflects -nu	話さぬ	話す	false
+deinflects -nu	経たぬ	経つ	false
+deinflects -nu	死なぬ	死ぬ	false
+deinflects -nu	遊ばぬ	遊ぶ	false
+deinflects -nu	止まぬ	止む	false
+deinflects -nu	切らぬ	切る	false
+deinflects -nu	見ぬ	見る	false
+deinflects -nu	こぬ	くる	false
+deinflects -nu	せぬ	する	false
+recursively deinflects -nu	食べられぬ	食べる	false
+deinflects ki to kuru	き	くる	false
+deinflects ki ending for i-adj	美しき	美しい	false
+deinflects all forms of する	した	する	false
+deinflects all forms of する	しよう	する	false
+deinflects all forms of する	しない	する	false
+deinflects all forms of する	せぬ	する	false
+deinflects all forms of する	せん	する	false
+deinflects all forms of する	せず	する	false
+deinflects all forms of する	される	する	false
+deinflects all forms of する	させる	する	false
+deinflects all forms of する	しろ	する	false
+deinflects all forms of する	せよ	する	false
+deinflects all forms of する	すれば	する	false
+deinflects all forms of する	できる	する	false
+deinflects additional forms of special class suru-verbs	発せさせる	発する	false
+deinflects additional forms of special class suru-verbs	発せられる	発する	false
+deinflects additional forms of special class suru-verbs	発しさせる	発する	false
+deinflects additional forms of special class suru-verbs	発しられる	発する	false
+deinflects additional forms of special class suru-verbs	発さない	発する	false
+deinflects additional forms of special class suru-verbs	発さないで	発する	false
+deinflects additional forms of special class suru-verbs	発さず	発する	false
+deinflects additional forms of special class suru-verbs	発そう	発する	false
+deinflects additional forms of special class suru-verbs	愛せば	愛する	false
+deinflects additional forms of special class suru-verbs	愛せ	愛する	false
+deinflects additional forms of special class suru-verbs	信ぜぬ	信ずる	false
+deinflects additional forms of special class suru-verbs	信ぜず	信ずる	false
+deinflects additional forms of special class suru-verbs	信ぜさせる	信ずる	false
+deinflects additional forms of special class suru-verbs	信ぜられる	信ずる	false
+deinflects additional forms of special class suru-verbs	信ずれば	信ずる	false
+deinflects additional forms of special class suru-verbs	信ぜよ	信ずる	false
+deinflects irregular forms of 行く	行った	行く	false
+deinflects irregular forms of 行く	行って	行く	false
+deinflects irregular forms of 行く	行ったり	行く	false
+deinflects irregular forms of 行く	行ったら	行く	false
+deinflects irregular forms of 行く	いった	いく	false
+deinflects irregular forms of 行く	いって	いく	false
+deinflects irregular forms of 行く	いったり	いく	false
+deinflects irregular forms of 行く	いったら	いく	false
+deinflects irregular forms of 行く	逝った	逝く	false
+deinflects irregular forms of 行く	往った	往く	false
+does NOT deinflect other verbs ending in く like 行く	もどって	もどく	true
+deinflects other irregular verbs	請うた	請う	false
+deinflects other irregular verbs	乞うた	乞う	false
+deinflects other irregular verbs	恋うた	恋う	false
+deinflects other irregular verbs	こうた	こう	false
+deinflects other irregular verbs	問うた	問う	false
+deinflects other irregular verbs	とうた	とう	false
+deinflects other irregular verbs	負うた	負う	false
+deinflects other irregular verbs	おうた	おう	false
+deinflects other irregular verbs	沿うた	沿う	false
+deinflects other irregular verbs	添うた	添う	false
+deinflects other irregular verbs	副うた	副う	false
+deinflects other irregular verbs	そうた	そう	false
+deinflects other irregular verbs	厭うた	厭う	false
+deinflects other irregular verbs	いとうた	いとう	false
+deinflects other irregular verbs	のたまうた	のたまう	false
+deinflects other irregular verbs	のたもうた	のたもう	false
+deinflects other irregular verbs	宣うた	宣う	false
+deinflects other irregular verbs	曰うた	曰う	false
+deinflects other irregular verbs	たまうた	たまう	false
+deinflects other irregular verbs	たもうた	たもう	false
+deinflects other irregular verbs	給うた	給う	false
+deinflects other irregular verbs	賜うた	賜う	false
+deinflects other irregular verbs	たゆたうた	たゆたう	false
+deinflects other irregular verbs	たゆとうた	たゆとう	false
+deinflects other irregular verbs	揺蕩うた	揺蕩う	false
+deinflects continuous forms of other irregular verbs	請うている	請う	false
+deinflects continuous forms of other irregular verbs	乞うている	乞う	false
+deinflects continuous forms of other irregular verbs	恋うている	恋う	false
+deinflects continuous forms of other irregular verbs	こうてる	こう	false
+deinflects continuous forms of other irregular verbs	問うてる	問う	false
+deinflects continuous forms of other irregular verbs	とうてる	とう	false
+deinflects continuous forms of other irregular verbs	負うていた	負う	false
+deinflects continuous forms of other irregular verbs	おうていた	おう	false
+deinflects continuous forms of other irregular verbs	沿うていた	沿う	false
+deinflects continuous forms of other irregular verbs	添うてた	添う	false
+deinflects continuous forms of other irregular verbs	副うてた	副う	false
+deinflects continuous forms of other irregular verbs	そうてた	そう	false
+deinflects continuous forms of other irregular verbs	厭うていて	厭う	false
+deinflects continuous forms of other irregular verbs	いとうていて	いとう	false
+deinflects continuous forms of other irregular verbs	のたまうている	のたまう	false
+deinflects continuous forms of other irregular verbs	のたもうていた	のたもう	false
+deinflects continuous forms of other irregular verbs	宣うてた	宣う	false
+deinflects continuous forms of other irregular verbs	曰うてて	曰う	false
+deinflects continuous forms of other irregular verbs	たまうている	たまう	false
+deinflects continuous forms of other irregular verbs	たもうていた	たもう	false
+deinflects continuous forms of other irregular verbs	給うてた	給う	false
+deinflects continuous forms of other irregular verbs	賜うてて	賜う	false
+deinflects continuous forms of other irregular verbs	たゆたうている	たゆたう	false
+deinflects continuous forms of other irregular verbs	たゆとうていた	たゆとう	false
+deinflects continuous forms of other irregular verbs	揺蕩うてて	揺蕩う	false
+deinflects ござる	ございます	ござる	false
+deinflects ござる	ご座います	ご座る	false
+deinflects ござる	御座います	御座る	false
+deinflects ござる	ございません	ござる	false
+deinflects ござる	ご座いません	ご座る	false
+deinflects ござる	御座いません	御座る	false
+deinflects ござる	ございませんでした	ござる	false
+deinflects ござる	ご座いませんでした	ご座る	false
+deinflects ござる	御座いませんでした	御座る	false
+deinflects くださる	くださいます	くださる	false
+deinflects くださる	下さいます	下さる	false
+deinflects くださる	くださいません	くださる	false
+deinflects くださる	下さいません	下さる	false
+deinflects くださる	くださいませんでした	くださる	false
+deinflects くださる	下さいませんでした	下さる	false
+deinflects いらっしゃる	いらっしゃいます	いらっしゃる	false
+deinflects いらっしゃる	いらっしゃい	いらっしゃる	false
+deinflects いらっしゃる	いらっしゃって	いらっしゃる	false
+deinflects the continuous form	戻っている	戻る	false
+deinflects the continuous form	戻ってる	戻る	false
+deinflects the continuous form	歩いている	歩く	false
+deinflects the continuous form	歩いてる	歩く	false
+deinflects the continuous form	泳いでいる	泳ぐ	false
+deinflects the continuous form	泳いでる	泳ぐ	false
+deinflects the continuous form	話している	話す	false
+deinflects the continuous form	話してる	話す	false
+deinflects the continuous form	死んでいる	死ぬ	false
+deinflects the continuous form	死んでる	死ぬ	false
+deinflects the continuous form	飼っている	飼う	false
+deinflects the continuous form	飼ってる	飼う	false
+deinflects the continuous form	放っている	放つ	false
+deinflects the continuous form	放ってる	放つ	false
+deinflects the continuous form	遊んでいる	遊ぶ	false
+deinflects the continuous form	遊んでる	遊ぶ	false
+deinflects the continuous form	歩んでいる	歩む	false
+deinflects the continuous form	歩んでる	歩む	false
+deinflects the continuous form	食べている	食べる	false
+deinflects the continuous form	食べてる	食べる	false
+deinflects the continuous form	している	する	false
+deinflects the continuous form	してる	する	false
+deinflects the continuous form	来ている	来る	false
+deinflects the continuous form	来てる	来る	false
+deinflects the continuous form	きている	くる	false
+deinflects the continuous form	きてる	くる	false
+deinflects the continuous form	戻っています	戻る	false
+deinflects the continuous form	戻ってます	戻る	false
+deinflects the continuous form	戻っていない	戻る	false
+deinflects the continuous form	戻ってない	戻る	false
+deinflects the continuous form	戻っていた	戻る	false
+deinflects the continuous form	戻ってた	戻る	false
+deinflects the continuous form	食べて	食べる	false
+deinflects respectful continuous forms	分かっていらっしゃる	分かる	false
+deinflects respectful continuous forms	分かっていらっしゃい	分かる	false
+deinflects respectful continuous forms	分かってらっしゃる	分かる	false
+deinflects respectful continuous forms	分かってらっしゃい	分かる	false
+deinflects respectful continuous forms	読んでいらっしゃる	読む	false
+deinflects respectful continuous forms	読んでいらっしゃい	読む	false
+deinflects respectful continuous forms	読んでらっしゃる	読む	false
+deinflects respectful continuous forms	読んでらっしゃい	読む	false
+deinflects respectful continuous forms	起きていらっしゃる	起きる	false
+deinflects respectful continuous forms	起きていらっしゃい	起きる	false
+deinflects respectful continuous forms	起きてらっしゃる	起きる	false
+deinflects respectful continuous forms	起きてらっしゃい	起きる	false
+deinflects respectful continuous forms	分かっていらっしゃいます	分かる	false
+deinflects respectful continuous forms	分かってらっしゃいます	分かる	false
+deinflects respectful continuous forms	分かっていらっしゃって	分かる	false
+deinflects respectful continuous forms	分かってらっしゃって	分かる	false
+deinflects なさる as respectful speech for する	なさい	なさる	false
+deinflects なさる as respectful speech for する	食べなさい	食べる	false
+deinflects なさる as respectful speech for する	帰りなさいませ	帰る	false
+deinflects なさる as respectful speech for する	仕事なさる	仕事	false
+deinflects なさる as respectful speech for する	エンジョイなさって	エンジョイ	false
+deinflects なさる as respectful speech for する	喜びなさった	喜ぶ	false
+deinflects になる as respectful speech	到着になります	到着	false
+deinflects になる as respectful speech	読みになります	読む	false
+deinflects になる as respectful speech	見えになります	見える	false
+deinflects humble or Kansai dialect continuous forms	行っておる	行く	false
+deinflects humble or Kansai dialect continuous forms	行っており	行く	false
+deinflects humble or Kansai dialect continuous forms	行っとる	行く	false
+deinflects humble or Kansai dialect continuous forms	行っとり	行く	false
+deinflects humble or Kansai dialect continuous forms	読んでおる	読む	false
+deinflects humble or Kansai dialect continuous forms	読んでおり	読む	false
+deinflects humble or Kansai dialect continuous forms	読んどる	読む	false
+deinflects humble or Kansai dialect continuous forms	読んどり	読む	false
+deinflects humble or Kansai dialect continuous forms	起きておる	起きる	false
+deinflects humble or Kansai dialect continuous forms	起きており	起きる	false
+deinflects humble or Kansai dialect continuous forms	起きとる	起きる	false
+deinflects humble or Kansai dialect continuous forms	起きとり	起きる	false
+deinflects 致す as humble speech for する	お願いいたします	お願い	false
+deinflects 致す as humble speech for する	お願い致します	お願い	false
+deinflects 致す as humble speech for する	待ちいたします	待つ	false
+deinflects 致す as humble speech for する	待ち致します	待つ	false
+deinflects 致す as humble speech for する	食べいたします	食べる	false
+deinflects 致す as humble speech for する	食べ致します	食べる	false
+deinflects ざるを得ない	闘わざるを得なかった	闘う	false
+deinflects ざるを得ない	闘わざるをえなかった	闘う	false
+deinflects ざるを得ない	やらざるを得ぬ	やる	false
+deinflects ざるを得ない	やらざるをえぬ	やる	false
+deinflects ざるを得ない	闘わざる得なかった	闘う	false
+deinflects ざるを得ない	闘わざるえなかった	闘う	false
+deinflects ざるを得ない	やらざる得ぬ	やる	false
+deinflects ざるを得ない	やらざるえぬ	やる	false
+deinflects ないで	遊ばないで	遊ぶ	false
+deinflects ないで	やらないで	やる	false
+deinflects ないで	食べないで	食べる	false
+deinflects ないで	しないで	する	false
+deinflects ないで	こないで	くる	false
+deinflects ないで	来ないで	来る	false
+deinflects -得る	し得る	する	false
+deinflects -得る	しえる	する	false
+deinflects -得る	しうる	する	false
+deinflects -得る	来得る	来る	false
+deinflects -得る	あり得る	ある	false
+deinflects -得る	考え得る	考える	false

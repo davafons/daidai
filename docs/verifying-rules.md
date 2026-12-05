@@ -5,16 +5,32 @@ code that applies them, is checked against the sources below before it ships.
 Reasoning about Japanese is not enough on its own: each check here compares
 daidai with something it does not control.
 
+The checks that run offline live in `test/references_test.rb`, over the words
+and outside cases under `test/references/`. Each holds daidai to a ledger in
+`test/references/ledgers/`, the disagreements it has today, so a new
+disagreement fails the suite and so does one a fix removed. After a change that
+should move them, run `UPDATE_REFERENCES=1 rake test` and review the ledger
+diff: it is the change's effect on every reference at once.
+
+A ledger records disagreements; it does not say who is right. A line becomes a
+finding only once it carries a verdict (`# verdict: ...` after the line, kept
+across updates) naming the wrong side and the source that says so, and
+"disputed" when the sources disagree. Agreement proves only as much as the
+reference is independent: the round trip and `conjugations.txt` compare daidai
+with itself, so they catch a change, not an error, and the snapshot against
+another checkout proves only that nothing changed.
+
 ## The checks
 
 | Check | What it catches | Status |
 |---|---|---|
-| Round trip: conjugate every form of real words in every class, then deinflect each back | a form daidai generates but cannot read back; a wrong `matches_pos?` | Partly in `test/deinflector_test.rb`; a full sweep over every class is still to build |
-| Snapshot: run deinflect and conjugate over a fixed word list before and after a change, and diff | any output a refactor changes by accident | Done by hand for 0.5.0 (64,787 surfaces, 3,017 words); to become a rake task |
+| Round trip: conjugate every form of 1,915 JMdict words across every class (`words.tsv`), then deinflect each back | a form daidai generates but cannot read back; a wrong `matches_pos?` | Ledger `round_trip.txt`, counted per class and form |
+| Snapshot: every deinflection and conjugation of the words and cases, against another checkout | any output a refactor changes by accident | `rake snapshot BASE=../daidai`; `conjugations.txt` holds every form of one word per class |
 | JMdictDB drift: `rake daidai:check_resources` | upstream fixes to the conjugation tables | Automated |
 | Yomitan drift: compare the rules with a pinned upstream commit | upstream rule fixes and additions daidai lacks | Not possible yet: daidai's own rules are edited into the vendored JSON and the upstream commit is not recorded. Split them first (see below) |
-| Peer test suites: run Yomitan's and 10ten's deinflection test cases through daidai | cases other deinflectors already know to get right | To build |
-| Oracle agreement: deinflect forms from J-UniMorph or Wiktionary and compare lemma and features | wrong lemma or wrong label on forms written by someone else | To build |
+| Peer test suites: Yomitan's and 10ten's deinflection cases (`yomitan.tsv`, `tenten.tsv`) | cases other deinflectors already know to get right | Ledgers `yomitan.txt`, `tenten.txt`; `rake references:refresh` fetches the pinned commits |
+| Oracle agreement: deinflect J-UniMorph's forms (`junimorph.tsv`) and compare lemma and features | wrong lemma or wrong label on forms written by someone else | Ledger `junimorph.txt`, per feature bundle |
+| Conjugator against J-UniMorph: its forms of 107 regular verbs must be in daidai's paradigm, in the cell their features name | a wrong conjugated form, for the classes J-UniMorph covers | Ledger `junimorph_conjugations.txt`; Wiktionary tables, for the irregular classes, still to build |
 | Analyzer agreement: compare with Sudachi's and UniDic's lemma and 活用形 for the same surface | disagreements worth a look; neither analyzer is ground truth | To build |
 | Labels against grammar references | an English label that misnames the grammar | By hand, per release |
 | Corpus recall: real sentences whose inflected words daidai cannot reach | gaps that matter in real text | In Shirabe (`tokenizer_eval:deinflection`, Tatoeba corpus) |

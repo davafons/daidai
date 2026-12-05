@@ -260,7 +260,7 @@ bundle exec rake lint    # RuboCop
 bundle exec rake         # lint + test (default)
 ```
 
-A change to the tables, the rules or the code that applies them is checked against the sources in [docs/verifying-rules.md](docs/verifying-rules.md).
+A change to the tables, the rules or the code that applies them is checked against the sources in [docs/verifying-rules.md](docs/verifying-rules.md). `rake test` holds daidai to its ledgers of known disagreements with them; `UPDATE_REFERENCES=1 rake test` records a change's effect, and `rake snapshot BASE=../daidai` diffs every output against another checkout.
 
 ### Signing off
 

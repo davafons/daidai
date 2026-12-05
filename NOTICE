@@ -40,3 +40,18 @@ Research and Development Group (EDRDG).
     Used under the EDRDG Licence.
 
 Please retain this NOTICE file and the attributions above in any redistribution.
+
+Test references (test/references/, not shipped in the gem)
+
+    words.tsv and junimorph_pos.tsv are drawn from JMdict, by the Electronic
+    Dictionary Research and Development Group, CC BY-SA 4.0.
+    https://www.edrdg.org/edrdg/licence.html
+
+    yomitan.tsv is extracted from Yomitan's test/language/japanese-transforms.test.js,
+    GPL-3.0. https://github.com/yomidevs/yomitan
+
+    tenten.tsv is extracted from 10ten Japanese Reader's src/background/deinflect.test.ts,
+    GPL-3.0. https://github.com/birchill/10ten-ja-reader
+
+    junimorph.tsv is J-UniMorph's jpn file, by Matsuzaki et al., CC BY 4.0.
+    https://github.com/cl-tohoku/J-UniMorph
