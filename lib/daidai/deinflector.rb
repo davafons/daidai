@@ -73,6 +73,10 @@ module Daidai
         return word.any? { |form| bases.include?(form.text) }
       end
 
+      # A base that starts with the whole word (いいだろう) uses no stem of the
+      # regular class's, though it starts with one (い, from いかった).
+      return true if base_surface.start_with?(term)
+
       regular_stems(word, regular).none? { |stem| base_surface.start_with?(stem) }
     end
 

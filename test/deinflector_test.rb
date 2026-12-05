@@ -333,7 +333,8 @@ class DeinflectorTest < Minitest::Test
     ].each { |surface, base, pos| refute accepted?(surface, base, pos), surface }
     [
       %w[行っちゃう 行く v5k-s], %w[行っちゃった 行く v5k-s], %w[行きそう 行く v5k-s], %w[おっしゃりたい おっしゃる v5aru],
-      %w[良さ 良い adj-ix], %w[良く 良い adj-ix], %w[かっこよく かっこよい adj-ix], %w[あらず ある v5r-i]
+      %w[良さ 良い adj-ix], %w[良く 良い adj-ix], %w[かっこよく かっこよい adj-ix], %w[あらず ある v5r-i],
+      %w[いいでしょう いい adj-ix], %w[いいだろう いい adj-ix], %w[方がいいでしょう 方がいい adj-ix]
     ].each { |surface, base, pos| assert accepted?(surface, base, pos), surface }
   end
 

@@ -148,6 +148,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- いいでしょう, いいだろう and 方がいいでしょう reach いい: the irregular-form
+  check took the い of the regular いかった for a stem only the regular class
+  writes, though the base starts with the whole word.
 - An irregular word's form must start with a stem its own class writes:
   いく, いさ and いそう no longer read as いい, nor 行いちゃった as 行く.
 - 良くありません and 良くありませんでした are forms of adj-ix 良い, so they
