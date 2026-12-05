@@ -533,4 +533,16 @@ class DeinflectorTest < Minitest::Test
     assert_nil chain("気にかける", "にる")
     assert_nil chain("読みかける", "読む")
   end
+
+  # ない and よい keep さ before そう and すぎる (Wiktionary, そう: "ない + -そう
+  # becomes なさそう"), so the plain そう → い reading made なさい of them.
+  def test_nai_and_yoi_take_sa_before_sou_and_sugiru
+    { "なさそう" => %w[ない adj-i], "よさそう" => %w[よい adj-i], "良さそう" => %w[良い adj-i],
+      "知らなさそう" => %w[知る v5r], "食べなさそう" => %w[食べる v1], "高くなさそう" => %w[高い adj-i],
+      "なさすぎる" => %w[ない adj-i], "食べなさすぎる" => %w[食べる v1], "良さすぎる" => %w[良い adj-i] }.each do |surface, (base, pos)|
+      assert accepted?(surface, base, pos), surface
+    end
+    assert_equal %w[-そう], shortest("よさそう", "よい").inflections
+    assert_equal %w[-そう negative], shortest("知らなさそう", "知る").inflections
+  end
 end

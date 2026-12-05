@@ -18,6 +18,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   ending is the dictionary form of every godan-u verb whose stem ends in that
   kana, so もらう read as the volitional of 盛る and 向かう of 向く.
 
+### Fixed
+
+- なさそう, よさそう and なさすぎる deinflect to ない and よい, and so do
+  知らなさそう and 食べなさすぎる to their verbs. ない and よい keep a さ
+  before そう and すぎる, which Yomitan's rules miss, so なさそう read as なさい
+  and offered なす.
+
 ### Changed
 
 - `Daidai.conjugate` always takes a part of speech. To conjugate a word

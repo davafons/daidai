@@ -327,6 +327,11 @@ module Daidai
         ] },
         { after: %w[さない す], rules: [ [ "さない", "する", %w[adj-i], %w[vs-s] ] ] }
       ],
+      # ない and よい keep a さ before そう and すぎる (なさそう, よさすぎる), so
+      # upstream's そう → い read なさそう as なさい and offered なす.
+      "-そう" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さそう", "#{_1}い", [], %w[adj-i] ] } } ],
+      "-すぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さすぎる", "#{_1}い", %w[v1], %w[adj-i] ] } } ],
+      "-過ぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さ過ぎる", "#{_1}い", %w[v1], %w[adj-i] ] } } ],
       # The honorific verbs' irregular imperatives (0.4.0): ください, not くだされ.
       "imperative" => [ { at: :start, rules: [
         [ "ください", "くださる", [], %w[v5] ],
