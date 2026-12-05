@@ -61,7 +61,11 @@ module Daidai
       return true unless base_surface && regular
 
       word = Daidai.conjugate(term, code) or return false
-      return word.any? { |form| form.text == base_surface } if Deinflector::GENERATED_RULES.include?(inflections.last)
+      if Deinflector::GENERATED_RULES.include?(inflections.last)
+        # The paradigm lists 良くありません, not the 良くあります the rules reach it through.
+        bases = [ base_surface, base_surface.sub(/ます\z/, "ません") ]
+        return word.any? { |form| bases.include?(form.text) }
+      end
 
       regular_stems(word, regular).none? { |stem| base_surface.start_with?(stem) }
     end

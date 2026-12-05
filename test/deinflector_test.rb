@@ -213,6 +213,13 @@ class DeinflectorTest < Minitest::Test
     ].each { |surface, base, pos| assert accepted?(surface, base, pos), surface }
   end
 
+  # The paradigm lists an adjective's polite negative (良くありません) but not
+  # the 良くあります the rules pass through to reach it.
+  def test_ii_adjectives_accept_the_polite_negative
+    %w[良くありません 良くありませんでした].each { |surface| assert accepted?(surface, "良い", "adj-ix"), surface }
+    %w[いくありません いくありませんでした].each { |surface| refute accepted?(surface, "いい", "adj-ix"), surface }
+  end
+
   # ある has no potential: あれる is 荒れる. The short causative the tables
   # also gave it, あらす, is 荒らす.
   def test_aru_rejects_the_forms_of_areru_and_arasu

@@ -28,12 +28,12 @@ adj-ix conditional negative 1  46/100	# e.g. よくなかったら, 方がよく
 adj-ix non_past 1  1/1	# e.g. カッコイい
 adj-ix non_past negative 1  46/100	# e.g. よくない, 方がよくない, ほうがよくない
 adj-ix non_past negative polite 1  100/100	# e.g. よくないです, 方がよくないです, ほうが良くないです
-adj-ix non_past negative polite 2  100/100	# e.g. よくありません, 方がよくありません, ほうが良くありません
+adj-ix non_past negative polite 2  46/100	# e.g. よくありません, 方がよくありません, ほうがよくありません
 adj-ix non_past polite 1  100/100	# e.g. いいです, 方がよいです, ほうが良いです
 adj-ix past 1  46/100	# e.g. よかった, 方がよかった, ほうがよかった
 adj-ix past negative 1  46/100	# e.g. よくなかった, 方がよくなかった, ほうがよくなかった
 adj-ix past negative polite 1  100/100	# e.g. よくなかったです, 方がよくなかったです, ほうが良くなかったです
-adj-ix past negative polite 2  100/100	# e.g. よくありませんでした, 方がよくありませんでした, ほうが良くありませんでした
+adj-ix past negative polite 2  46/100	# e.g. よくありませんでした, 方がよくありませんでした, ほうがよくありませんでした
 adj-ix past polite 1  100/100	# e.g. よかったです, 方がよかったです, ほうが良かったです
 adj-ix provisional 1  46/100	# e.g. よければ, 方がよければ, ほうがよければ
 adj-ix provisional negative 1  46/100	# e.g. よくなければ, 方がよくなければ, ほうがよくなければ
