@@ -87,13 +87,21 @@ module Daidai
     def regular_stems(word, regular)
       irregular = word.group_by { |form| [ form.name, form.negative, form.polite ] }
       texts = word.map(&:text)
-      stems = Daidai.conjugate(term, regular).to_a.filter_map do |form|
+      stems = Daidai.conjugate(term, regular).to_a.flat_map do |form|
         cell = irregular.fetch([ form.name, form.negative, form.polite ], []).map(&:text)
-        next if cell.include?(form.text)
+        next [] if cell.include?(form.text)
+        # A cell the irregular class leaves empty (ゆく has no ゆった or ゆいた,
+        # デジタル大辞泉「行く」) rules out the regular form's stem, cut where
+        # it leaves the word (ゆい), and the 促音便 its class writes elsewhere (ゆっ).
+        next [ form.text[0, shared_start(form.text, term) + 1], "#{term[0...-1]}っ" ] if cell.empty?
 
-        form.text[0, form.text.length - cell.map { |text| shared_ending(form.text, text) }.max.to_i]
+        [ form.text[0, form.text.length - cell.map { |text| shared_ending(form.text, text) }.max.to_i] ]
       end
       stems.uniq.reject { |stem| stem.empty? || texts.any? { |t| !t.start_with?(term) && t.start_with?(stem) } }
+    end
+
+    def shared_start(one, other)
+      (0...[ one.length, other.length ].min).take_while { |n| one[n] == other[n] }.size
     end
 
     def shared_ending(one, other)

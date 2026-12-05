@@ -166,7 +166,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   くださいませ and なさいませ, not くださいなさい, and the polite negative
   imperative, which no source attests, is gone.
 - 行く read ゆく no longer conjugates to ゆった, ゆって, ゆったら or
-  ゆったり: デジタル大辞泉 says ゆく takes no 促音便.
+  ゆったり: デジタル大辞泉 says ゆく takes no 促音便. ゆいちゃう and
+  ゆっちゃう no longer deinflect to ゆく either.
 - する's second polite provisional is ますならば, as in every other class,
   not the archaic ますなれば.
 - The copula's negatives take じゃ beside では (静かじゃない,
