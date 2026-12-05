@@ -572,4 +572,14 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -かねる], chain("分かりかねた", "分かる")
     assert accepted?("いたしかねます", "いたす", "v5s")
   end
+
+  # かねない is not the negative of "cannot": it says something unwelcome may
+  # well happen (Wiktionary, 兼ねる: "Similar to かもしれない"), so it reads as
+  # its own suffix, in its polite かねません too.
+  def test_kanenai_is_might_well_not_the_negative_of_kaneru
+    assert_equal %w[-かねない], shortest("言いかねない", "言う").inflections
+    assert_equal %w[-た -かねない], shortest("起こりかねなかった", "起こる").inflections
+    assert_equal %w[-かねない], shortest("なりかねません", "なる").inflections
+    assert_equal [ "might well (-kanenai)" ], shortest("言いかねない", "言う").labels
+  end
 end

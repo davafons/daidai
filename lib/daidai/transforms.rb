@@ -315,6 +315,16 @@ module Daidai
         at: :end,
         description: "Cannot bring oneself to.\nUsage: attach かねる to the continuative form (連用形).",
         rules: continuative("かねる", %w[v1])
+      },
+      # Not the negative of -かねる, which would read "cannot not". Its own
+      # rule is one step, so it outranks [negative, -かねる] on chain length.
+      "-かねない" => {
+        at: :end,
+        description:
+          "Might well: something unwelcome could happen.\n" \
+          "Usage: attach かねない to the continuative form (連用形). It conjugates as an i-adjective; " \
+          "its polite form is かねません.",
+        rules: continuative("かねない", %w[adj-i]) + continuative("かねません", %w[-ません])
       }
     }.freeze
 

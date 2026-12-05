@@ -8,6 +8,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- 〜かねない, labelled `might well (-kanenai)`: 起こりかねない and
+  なりかねません read as their own suffix instead of the negative of 〜かねる
+  ("cannot"), which said the opposite of what they mean.
 - `Daidai::Deinflector.rules`: the merged deinflection rules as a frozen Hash
   in the shape of Yomitan's `japanese-transforms`, to hand to a Yomitan-style
   transformer elsewhere.
