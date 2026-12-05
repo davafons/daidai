@@ -218,9 +218,15 @@ class DeinflectorTest < Minitest::Test
 
   # ある's negative is ない, an adjective of its own, so its forms reach both.
   def test_aru_takes_nai_as_its_negative
-    %w[ない なかった なければ なくて].each { assert accepted?(_1, "ある", "v5r-i"), _1 }
+    %w[ない なかった なければ なくて なく なかったら なかったり ないです なければならない].each do |surface|
+      assert accepted?(surface, "ある", "v5r-i"), surface
+    end
     assert_equal %w[negative], chain("ことがない", "ことがある")
     assert_equal %w[-た], shortest("なかった", "ない").inflections
+    # ない's adjective forms that are not ある's stop at ない.
+    %w[なき なげ なさ へん ひん のう ながれる].each do |surface|
+      refute(Daidai.deinflect(surface).any? { _1.term == "ある" }, surface)
+    end
   end
 
   # Rare but attested: ますなら stands in for the ば form ますれ, and ません

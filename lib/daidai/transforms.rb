@@ -80,7 +80,11 @@ module Daidai
       # A kind of `v`, so every rule that takes a verb takes it too.
       "vs-s" => { name: "Suru verb, special class, by its godan negative (愛さない)", after: "vs", sub_condition_of: "v" },
       # What でしょう leaves for the presumptive rules: だろう, its plain form.
-      "-だろう" => { name: "Presumptive だろう", at: :end, dictionary_form: false }
+      "-だろう" => { name: "Presumptive だろう", at: :end, dictionary_form: false },
+      # ない as ある's negative, left by the forms of it that are ある's
+      # (なかった, なくて, なければ), so ない reaches ある only from them: an
+      # adjective's なき, なげ or なさ, or kansai へん, stops at ない.
+      "-ない" => { name: "Negative ない of ある", at: :end, dictionary_form: false }
     }.freeze
 
     TRANSFORMS = {
@@ -181,20 +185,20 @@ module Daidai
           [ "なければいけません", "なければ", %w[-ません], %w[-ば] ],
           [ "ねばならない", "ねば", %w[adj-i], %w[-ば] ],
           [ "ねばなりません", "ねば", %w[-ません], %w[-ば] ],
-          [ "なくてはならない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくてはいけない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくてはなりません", "ない", %w[-ません], %w[adj-i] ],
-          [ "なくてはいけません", "ない", %w[-ません], %w[adj-i] ],
-          [ "なくちゃならない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくちゃいけない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくちゃだめ", "ない", %w[adj-i], %w[adj-i] ],
-          [ "なくちゃ", "ない", %w[adj-i], %w[adj-i] ],
+          [ "なくてはならない", "ない", %w[adj-i], %w[adj-i -ない] ],
+          [ "なくてはいけない", "ない", %w[adj-i], %w[adj-i -ない] ],
+          [ "なくてはなりません", "ない", %w[-ません], %w[adj-i -ない] ],
+          [ "なくてはいけません", "ない", %w[-ません], %w[adj-i -ない] ],
+          [ "なくちゃならない", "ない", %w[adj-i], %w[adj-i -ない] ],
+          [ "なくちゃいけない", "ない", %w[adj-i], %w[adj-i -ない] ],
+          [ "なくちゃだめ", "ない", %w[adj-i], %w[adj-i -ない] ],
+          [ "なくちゃ", "ない", %w[adj-i], %w[adj-i -ない] ],
           [ "なきゃならない", "なきゃ", %w[adj-i], %w[-ゃ] ],
           [ "なきゃいけない", "なきゃ", %w[adj-i], %w[-ゃ] ],
           [ "なきゃだめ", "なきゃ", %w[adj-i], %w[-ゃ] ],
-          [ "ないといけない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "ないとならない", "ない", %w[adj-i], %w[adj-i] ],
-          [ "ないとだめ", "ない", %w[adj-i], %w[adj-i] ]
+          [ "ないといけない", "ない", %w[adj-i], %w[adj-i -ない] ],
+          [ "ないとならない", "ない", %w[adj-i], %w[adj-i -ない] ],
+          [ "ないとだめ", "ない", %w[adj-i], %w[adj-i -ない] ]
         ]
       },
       "prohibition" => {
@@ -480,9 +484,11 @@ module Daidai
       # The copula's past, conditional, te-form and negatives (0.3.0, 0.4.0).
       # ません takes the copula's endings too (行きませんでしたら).
       "-たら" => [ { at: :start, rules: [ [ "だったら", "だ", [], %w[copula] ], [ "でしたら", "です", [], %w[copula] ],
-                                          [ "ませんでしたら", "ません", [], %w[-ません] ] ] },
+                                          [ "ませんでしたら", "ません", [], %w[-ません] ],
+                                          [ "なかったら", "ない", [], %w[adj-i -ない] ] ] },
                    uta("たら", [], %w[訪うたら 訪う]) ],
-      "-た" => [ { at: :start, rules: [ [ "だった", "だ", %w[-た], %w[copula] ], [ "でした", "です", %w[-た], %w[copula] ] ] },
+      "-た" => [ { at: :start, rules: [ [ "だった", "だ", %w[-た], %w[copula] ], [ "でした", "です", %w[-た], %w[copula] ],
+                                        [ "なかった", "ない", %w[-た], %w[adj-i -ない] ] ] },
                  uta("た", %w[-た], %w[訪うた 訪う]) ],
       # です after an i-adjective (高いです), so also after ない and たい, and
       # after its past (高かったです). Yomitan's です is the copula's alone.
@@ -490,6 +496,7 @@ module Daidai
         { at: :start, rules: [
           [ "です", "だ", %w[copula], %w[copula] ],
           [ "いです", "い", [], %w[adj-i] ],
+          [ "ないです", "ない", [], %w[adj-i -ない] ],
           [ "かったです", "かった", [], %w[-た] ],
           # でしょう is だろう made polite.
           [ "でしょう", "だろう", [], %w[-だろう] ],
@@ -501,11 +508,17 @@ module Daidai
         # only (WITHDRAWN).
         { after: %w[ます る], rules: HONORIFIC_STEMS.map { |stem, verb| [ "#{stem}ます", verb, %w[-ます], %w[v5d] ] } }
       ],
-      "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ], [ "ませんで", "ません", [], %w[-ません] ] ] },
+      "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ], [ "ませんで", "ません", [], %w[-ません] ],
+                                        [ "なくて", "ない", %w[-て], %w[adj-i -ない] ] ] },
                  uta("て", %w[-て], %w[訪うて 訪う]) ],
+      "-ば" => [ { at: :start, rules: [ [ "なければ", "ない", %w[-ば], %w[adj-i -ない] ] ] } ],
+      # なく, ない's continuative, is ある's too (金がなく, 学生でなく), but not
+      # as kansai のう.
+      "-く" => [ { at: :start, rules: [ [ "なく", "ない", %w[-く], %w[adj-i -ない], { not_after: [ "kansai-ben -く" ] } ] ] } ],
       # しましたり (0.3.0).
       "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ], [ "だったり", "だ", [], %w[copula] ],
-                                          [ "ませんでしたり", "ません", [], %w[-ません] ] ] },
+                                          [ "ませんでしたり", "ません", [], %w[-ません] ],
+                                          [ "なかったり", "ない", [], %w[adj-i -ない] ] ] },
                    uta("たり", [], %w[訪うたり 訪う]) ],
       # どる for でいる (読んどる), the voiced twin of upstream's とる, as -おく
       # has どく beside とく. Only after the ん and い of a voiced て-form: a
@@ -536,9 +549,9 @@ module Daidai
           # 死になさるな (0.3.0).
           [ "なさるな", "なさい", [], %w[-なさい] ],
           # ある's negative is ない, which is also an adjective, so ことがない
-          # reaches ことがある. Every chain it adds to a common word extends one
-          # that already reaches ない, and the shorter chain still wins.
-          [ "ない", "ある", %w[adj-i], %w[v5] ]
+          # reaches ことがある. Only ない itself and the forms that leave -ない
+          # reach ある; the rest of ない's adjective forms stop at ない.
+          [ "ない", "ある", %w[-ない], %w[v5] ]
         ] },
         { after: %w[さない す], rules: [ [ "さない", "する", %w[adj-i], %w[vs-s] ] ] }
       ],
