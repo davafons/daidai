@@ -253,6 +253,12 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た negative], negative_past.inflections
   end
 
+  # A vs-c verb is the classical す form of a する verb (屈す beside 屈する).
+  # Written with す it conjugates as a godan verb in modern Japanese.
+  def test_classical_su_verbs_take_the_godan_forms
+    %w[屈さない 屈した 屈して 屈せば 屈します].each { |surface| assert accepted?(surface, "屈す", "vs-c"), surface }
+  end
+
   # The godan negative is read only after the kanji. In kana, ださない is 出す
   # and かさない is 貸す. する itself and the suru nouns never take it.
   def test_the_godan_negative_stays_with_special_suru_verbs_written_in_kanji

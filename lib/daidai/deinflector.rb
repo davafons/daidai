@@ -40,11 +40,13 @@ module Daidai
 
     # The deinflection classes a JMdict code accepts. A vs-s verb also takes the
     # godan negative (愛さない), but only after its kanji: in kana, ださない is
-    # 出す and かさない is 貸す.
+    # 出す and かさない is 貸す. A vs-c verb is the classical す form of a する
+    # verb (屈す), which modern Japanese conjugates as godan (屈さない, 屈した);
+    # its サ変 forms (屈しない) belong to the する entry.
     def classes_for(code)
       case code
       when /\Av1(?:-|\z)/ then %w[v1]
-      when /\Av5/ then %w[v5]
+      when /\Av5/, "vs-c" then %w[v5]
       when "vs-s" then term.match?(/\p{Han}する\z/) ? %w[vs vs-s] : %w[vs]
       when /\Avs(?:-|\z)/ then %w[vs]
       when "adj-ix" then %w[adj-i]
