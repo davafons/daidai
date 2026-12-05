@@ -433,10 +433,17 @@ module Daidai
         { after: %w[さない す], rules: [ [ "さない", "する", %w[adj-i], %w[vs-s] ] ] }
       ],
       # ない and よい keep a さ before そう and すぎる (なさそう, よさすぎる), so
-      # upstream's そう → い read なさそう as なさい and offered なす.
+      # upstream's そう → い read なさそう as なさい and offered なす. A
+      # na-adjective takes すぎる and さ on its bare stem (静かすぎる, 便利さ);
+      # upstream's rules take i-adjectives and verbs only. Its そう (元気そう) is
+      # left out: every common kana word ending in そう read as a one- or
+      # two-kana stem (かんそう as かん), and a prefix match reaches 元気.
       "-そう" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さそう", "#{_1}い", [], %w[adj-i] ] } } ],
-      "-すぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さすぎる", "#{_1}い", %w[v1], %w[adj-i] ] } } ],
-      "-過ぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さ過ぎる", "#{_1}い", %w[v1], %w[adj-i] ] } } ],
+      "-すぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さすぎる", "#{_1}い", %w[v1], %w[adj-i] ] } },
+                     { at: :end, rules: [ [ "すぎる", "", %w[v1], %w[adj-na] ] ] } ],
+      "-過ぎる" => [ { at: :start, rules: %w[な 無 よ 良].map { [ "#{_1}さ過ぎる", "#{_1}い", %w[v1], %w[adj-i] ] } },
+                     { at: :end, rules: [ [ "過ぎる", "", %w[v1], %w[adj-na] ] ] } ],
+      "-さ" => [ { at: :end, rules: [ [ "さ", "", [], %w[adj-na] ] ] } ],
       # The honorific verbs' irregular imperatives (0.4.0): ください, not くだされ.
       # The ませ imperative of their ます forms (いらっしゃいませ), which only
       # the honorific verbs take, so it needs their い stem.

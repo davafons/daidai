@@ -31,6 +31,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A na-adjective's すぎる and さ deinflect: 静かすぎる and 便利さ reach their
+  na-adjective.
 - 〜そう, 〜べき, 〜がち and 〜っぱなし deinflect before the copula:
   おいしそうです, 降りそうだった, 読むべきではない, 忘れがちだ and
   開けっぱなしだった reach their words, and so does おいしそうに.
