@@ -1,18 +1,18 @@
 # Known disagreements: Wiktionary's forms of the irregular classes (wiktionary.tsv) daidai's conjugator does not produce.
 # Written by UPDATE_REFERENCES=1 rake test, one disagreement a line. A disagreement is not a
 # finding until it has a verdict: append "\t# verdict: <who is wrong, and the source>" by hand.
-cop non_past  1/3	# e.g. や
-cop non_past negative  1/7	# e.g. やない
+cop non_past  1/3	# e.g. や	# verdict: daidai is wrong for や: ja.wiktionary や (助動詞, https://ja.wiktionary.org/wiki/や) conjugates it on its own stems やろ, やっ, や, where daidai conjugates every cop word as だ; じゃ is unchecked
+cop non_past negative  1/7	# e.g. やない	# verdict: daidai lacks じゃない: Tae Kim, state of being (https://guidetojapanese.org/learn/grammar/stateofbeing): "for the negative, attach 「じゃない」"; でない and や's やない are unchecked
 cop non_past polite  3/5	# e.g. です, だす, どす
-cop past  1/3	# e.g. やった
-cop provisional  3/6	# e.g. ならば, であれば, やったら
-cop te  2/4	# e.g. で, やって
+cop past  1/3	# e.g. やった	# verdict: daidai is wrong for や: ja.wiktionary や (助動詞, https://ja.wiktionary.org/wiki/や) conjugates it on its own stems やろ, やっ, や, where daidai conjugates every cop word as だ; じゃ is unchecked
+cop provisional  3/6	# e.g. ならば, であれば, やったら	# verdict: daidai is wrong: ja.wiktionary や (助動詞, https://ja.wiktionary.org/wiki/や) conjugates it on its own stems やろ, やっ, や, where daidai conjugates every cop word as だ
+cop te  2/4	# e.g. で, やって	# verdict: daidai is wrong: ja.wiktionary や (助動詞, https://ja.wiktionary.org/wiki/や) conjugates it on its own stems やろ, やっ, や, where daidai conjugates every cop word as だ
 cop te negative  1/5	# e.g. やなくて
-cop volitional  1/3	# e.g. やろう
+cop volitional  1/3	# e.g. やろう	# verdict: daidai is wrong for や: ja.wiktionary や (助動詞, https://ja.wiktionary.org/wiki/や) conjugates it on its own stems やろ, やっ, や, where daidai conjugates every cop word as だ; じゃ is unchecked
 v5k-s past  3/11	# e.g. 逝いた, ゆいた, めがゆいた
 v5k-s te  3/11	# e.g. 逝いて, ゆいて, めがゆいて
-v5r-i causative  1/2	# e.g. あらす
-v5r-i potential  1/1	# e.g. あれる
+v5r-i causative  1/2	# e.g. あらす	# verdict: disputed: en.wiktionary ある and Wikipedia (Japanese causative form conjugation) list 有らす; daidai removed it (CONJO_REMOVED) because あらす is mostly 荒らす
+v5r-i potential  1/1	# e.g. あれる	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
 v5u-s past  5/11	# e.g. 厭った, いとった, 揺蕩った
 v5u-s te  5/11	# e.g. 厭って, いとって, 揺蕩って
 vs-i imperative  16/106	# e.g. しようとせ, 恋せ, こいせ
@@ -20,6 +20,6 @@ vs-i non_past negative  16/57	# e.g. しようとさない, 恋さない, こい
 vs-i potential  16/41	# e.g. しようとせる, 恋せる, こいせる
 vs-i provisional  16/61	# e.g. しようとせば, 恋せば, こいせば
 vs-i volitional  16/61	# e.g. しようとそう, 恋そう, こいそう
-vs-s causative  22/152	# e.g. 察しさす, さっしさす, 接しさす
-vs-s passive  22/98	# e.g. 察しられる, さっしられる, 接しられる
-vs-s potential  22/98	# e.g. 察しられる, さっしられる, 接しられる
+vs-s causative  22/152	# e.g. 察しさす, さっしさす, 接しさす	# verdict: daidai lacks it: Wikipedia, Japanese conjugation (https://en.wikipedia.org/wiki/Japanese_conjugation) lists sassesaseru and sasshisaseru for 察する, where daidai writes 察させる and 察さす
+vs-s passive  22/98	# e.g. 察しられる, さっしられる, 接しられる	# verdict: daidai lacks 察せられる: ja.wiktionary 察する lists 察せられる (https://ja.wiktionary.org/wiki/察する) as 自発・受身・可能・尊敬; 察しられる has no second source
+vs-s potential  22/98	# e.g. 察しられる, さっしられる, 接しられる	# verdict: daidai lacks it: Wikipedia, Japanese conjugation (https://en.wikipedia.org/wiki/Japanese_conjugation) lists aiseru for 愛する and sasse(ra)reru, sasshi(ra)reru for 察する, and ja.wiktionary 察する lists 察せられる (https://ja.wiktionary.org/wiki/察する); the other verbs' godan forms (関そう, 要せば) rest on Wiktionary alone
