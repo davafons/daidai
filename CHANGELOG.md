@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `Daidai::Deinflector.rules`: the merged deinflection rules as a frozen Hash
+  in the shape of Yomitan's `japanese-transforms`, to hand to a Yomitan-style
+  transformer elsewhere.
+
 ### Changed
 
 - `Daidai.conjugate` always takes a part of speech. To conjugate a word
@@ -31,6 +37,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- `Daidai::Deinflector::DATA_FILE`: the JSON file under `resources/` is
+  now Yomitan's rules alone, and daidai's own are merged onto
+  them when daidai is required. To export the rules daidai applies, use
+  `JSON.generate(Daidai::Deinflector.rules)`.
 - The `csv` dependency: the vendored tables are read without it. Daidai has
   no dependencies, and requiring it is about 40 ms faster.
 

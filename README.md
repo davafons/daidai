@@ -216,8 +216,17 @@ inflection, without a morphological analyzer. (For a single authoritative lemma
 is still the tool; the two are complementary.)
 
 The rule set is ported from [Yomitan](https://github.com/yomidevs/yomitan)'s
-Japanese language transforms and is vendored as JSON under
-`lib/daidai/resources/`. Both Yomitan and Daidai are GPL-3.0; see `NOTICE`.
+Japanese language transforms, with daidai's own rules merged in. Both Yomitan
+and Daidai are GPL-3.0; see `NOTICE`.
+
+To run the same rules somewhere else, such as a browser extension with a
+Yomitan-style transformer, export them as JSON. `Daidai::Deinflector.rules` is
+the merged rule set as a frozen Hash in the shape of Yomitan's
+`japanese-transforms`:
+
+```ruby
+File.write("japanese-transforms.json", JSON.pretty_generate(Daidai::Deinflector.rules))
+```
 
 ## Data & tables
 

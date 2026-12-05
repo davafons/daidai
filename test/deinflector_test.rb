@@ -278,7 +278,7 @@ class DeinflectorTest < Minitest::Test
   end
 
   def test_every_emitted_rule_name_has_a_curated_label
-    names = Daidai::Transforms::RULE_SET["transforms"].values.map { |t| t["name"] }.uniq
+    names = Daidai::Deinflector.rules["transforms"].values.map { |t| t["name"] }.uniq
     uncurated = names.reject { |name| Daidai::Deinflector::LABELS.key?(name) }
 
     assert_empty uncurated, "rule names without a curated label: #{uncurated.inspect}"

@@ -170,6 +170,12 @@ module Daidai
         LABELS.fetch(name.to_s, name.to_s)
       end
 
+      # The rules #deinflect applies, Yomitan's and daidai's merged, as a frozen
+      # Hash in the shape of Yomitan's japanese-transforms: { "conditions" => …,
+      # "transforms" => … }. JSON.generate it to give a Yomitan-style
+      # transformer elsewhere the same rules.
+      def rules = DATA
+
       private
 
       # A port of Yomitan's LanguageTransformer#transform: a breadth-first walk
