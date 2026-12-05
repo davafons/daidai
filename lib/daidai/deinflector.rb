@@ -122,12 +122,14 @@ module Daidai
 
     # English labels for the rule names #deinflect emits. The names come from
     # the rules, Yomitan's and daidai's own, and often spell a suffix ("-いる",
-    # "-て", "-ます"); the labels name the grammar ("progressive", "te-form",
-    # "polite"). A test fails on an emitted name without one. The label text is
-    # an API: Shirabe builds its i18n and legend keys from it.
+    # "-て", "-ます"); the labels name the grammar ("ongoing or resulting state
+    # (-teiru)", "te-form", "polite"). A test fails on an emitted name without
+    # one, and Deinflector.label falls back to the name. The label text is an
+    # API: consumers key translations on it (Shirabe builds its i18n and legend
+    # keys from it), so renaming a label is a breaking change.
     LABELS = {
       "suru" => "suru verb", "copula" => "copula", "-である" => "formal copula (-dearu)", "-なら" => "conditional (-nara)",
-      "-いる" => "progressive", "-て" => "te-form", "-た" => "past",
+      "-いる" => "ongoing or resulting state (-teiru)", "-て" => "te-form", "-た" => "past",
       "-ます" => "polite", "negative" => "negative", "passive" => "passive",
       "potential" => "potential", "potential or passive" => "potential / passive",
       "causative" => "causative", "short causative" => "short causative",
@@ -135,22 +137,22 @@ module Daidai
       "presumptive" => "presumptive (-darou)",
       "imperative" => "imperative", "continuative" => "continuative", "adverbial" => "adverbial (-ni)",
       "-たい" => "desiderative (-tai)", "-たら" => "conditional (-tara)",
-      "-たり" => "representative (-tari)", "-ば" => "provisional (-ba)",
-      "-ゃ" => "conditional contraction (-ya)", "-ちゃ" => "contracted (-cha)",
+      "-たり" => "alternative (-tari)", "-ば" => "provisional (-ba)",
+      "-ゃ" => "provisional contraction (-ya)", "-ちゃ" => "te-form + wa (-cha)",
       "-ちゃう" => "completive (-chau)", "-ちまう" => "completive (-chimau)",
       "-しまう" => "completive (-shimau)", "-おく" => "preparatory (-oku)",
       "-そう" => "looks like (-sou)", "-すぎる" => "excessive (-sugiru)",
       "-過ぎる" => "excessive (-sugiru)", "-なさい" => "polite imperative (-nasai)",
       "-さ" => "nominalization (-sa)", "-げ" => "appearance (-ge)",
       "-がる" => "showing signs (-garu)", "-やがる" => "contemptuous (-yagaru)",
-      "-ないで" => "negative (-naide)", "-やしない" => "emphatic negative (-yashinai)",
+      "-ないで" => "te-form (-naide)", "-やしない" => "emphatic negative (-yashinai)",
       "-やしません" => "emphatic negative, polite (-yashimasen)", "-ふ" => "historical kana (-fu)",
       "-ず" => "negative (-zu)", "-ぬ" => "negative (-nu)", "-ん" => "negative (-n)",
-      "-ざる" => "negative (-zaru)", "-ねば" => "negative conditional (-neba)",
+      "-ざる" => "negative (-zaru)", "-ねば" => "negative provisional (-neba)",
       "-まい" => "negative volitional (-mai)", "-く" => "adverbial (-ku)",
       "-き" => "attributive (-ki)", "-む" => "archaic volitional (-mu)",
       "-んばかり" => "on the verge (-nbakari)", "-んとする" => "intentive (-ntosuru)",
-      "-え" => "slang (-e)", "n-slang" => "n-slang",
+      "-え" => "slang (-e)", "n-slang" => "contracted (-n)",
       "imperative negative slang" => "imperative negative (slang)",
       "imperative negative" => "negative imperative (-na)", "-な" => "imperative (-na)",
       "kansai-ben" => "kansai dialect",
@@ -161,7 +163,7 @@ module Daidai
       "permission" => "permission (may)", "exemption" => "exemption (need not)",
       "-てみる" => "attempt (-temiru)", "-てある" => "resultant state (-tearu)",
       "-ていく" => "progression away (-teiku)", "-てくる" => "progression toward (-tekuru)",
-      "-べき" => "obligation (-beki)",
+      "-べき" => "should (-beki)",
       "-ながら" => "simultaneous (-nagara)", "-つつ" => "simultaneous (-tsutsu)",
       "-やすい" => "easy to (-yasui)", "-にくい" => "hard to (-nikui)",
       "-はじめる" => "begin (-hajimeru)", "-始める" => "begin (-hajimeru)",

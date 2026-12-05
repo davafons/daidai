@@ -305,11 +305,11 @@ class DeinflectorTest < Minitest::Test
     d = Daidai.deinflect("食べてる").find { |x| x.term == "食べる" }
 
     assert_equal %w[-いる -て], d.inflections
-    assert_equal %w[progressive te-form], d.labels
+    assert_equal [ "ongoing or resulting state (-teiru)", "te-form" ], d.labels
   end
 
   def test_label_falls_back_to_the_name
-    assert_equal "progressive", Daidai::Deinflector.label("-いる")
+    assert_equal "te-form", Daidai::Deinflector.label("-て")
     assert_equal "negative", Daidai::Deinflector.label("negative")
     assert_equal "future-rule", Daidai::Deinflector.label("future-rule")
   end
@@ -725,5 +725,18 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[imperative -てくれる -て], shortest("読んでくれ", "読む").inflections
     assert_equal %w[imperative -てくれる -て], shortest("待ってくれ", "待つ").inflections
     refute(Daidai.deinflect("かくれ").any? { _1.term == "かくれる" && _1.inflections == %w[imperative] })
+  end
+
+  # Labels say what the grammar does. 食べないで is the て-form of 食べない, not a
+  # second negative; ている also names a state (知っている); ば is provisional
+  # wherever it appears; べき advises, which obligation (must) does not.
+  def test_labels_that_name_the_grammar_not_the_shape
+    assert_equal [ "te-form (-naide)", "negative" ], shortest("食べないで", "食べる").labels
+    assert_equal [ "provisional contraction (-ya)", "provisional (-ba)" ], shortest("行きゃ", "行く").labels
+    assert_equal [ "negative provisional (-neba)" ], shortest("行かねば", "行く").labels
+    assert_equal [ "should (-beki)" ], shortest("行くべき", "行く").labels
+    assert_equal [ "alternative (-tari)" ], shortest("食べたり", "食べる").labels
+    assert_equal [ "te-form + wa (-cha)" ], shortest("食べちゃ", "食べる").labels
+    assert_includes shortest("分かんない", "分かる").labels, "contracted (-n)"
   end
 end

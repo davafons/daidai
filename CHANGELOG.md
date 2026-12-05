@@ -72,6 +72,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Eight inflection labels name the grammar instead of the shape, with
+  provisional for ば and conditional for たら throughout:
+  `-いる` progressive → ongoing or resulting state (-teiru), since
+  知っている and 結婚している are states; `-ないで` negative (-naide) → te-form
+  (-naide), so 食べないで no longer reads as two negatives; `-べき` obligation
+  (-beki) → should (-beki); `-ゃ` conditional contraction (-ya) → provisional
+  contraction (-ya); `-ねば` negative conditional (-neba) → negative
+  provisional (-neba); `-たり` representative (-tari) → alternative (-tari), as
+  `Daidai::Word` names the form; `-ちゃ` contracted (-cha) → te-form + wa
+  (-cha); and `n-slang`, labelled by its id, → contracted (-n). A consumer
+  that keys translations on the label text needs the new keys.
 - `Daidai.conjugate` always takes a part of speech. To conjugate a word
   without one, or an inflected word, build a `Daidai::Sudachi` around a
   Sudachi tokenizer you already have and call its `conjugate` or `resolve`.
