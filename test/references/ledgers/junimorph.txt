@@ -28,6 +28,7 @@ regular FORM;HUMB;POL;FOREG;PERM  192/192	# e.g. 会わせていただきます 
 regular FORM;IMP;POL  1/1	# e.g. おおきください (misses)	# verdict: daidai lacks it: no rule for お〜になる, お〜する or お〜ください, which need a prefix rule daidai does not support
 regular FORM;IMP;POL;NEG  1/1	# e.g. されないでください (disagrees)	# verdict: tagging convention: honorific される is the passive form, which J-UniMorph tags FORM without PASS
 regular IMP;NEG;COL  1/106	# e.g. 有らないで (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
+regular IMP;OBLIG;COL  8/107	# e.g. あげな (misses), ありな (misses), おきな (misses)	# verdict: daidai leaves it out: the soft imperative -な needs a kanji stem on an ichidan or godan verb, because on kana it read みな as みる, おかしな as おかす and いな as いる (10 such readings over the common writings); J-UniMorph's kana lemmas (やりな, なりな, かけな) lose it with them
 regular IMP;POL;NEG  1/103	# e.g. 有らないでください (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
 regular NEG  2/212	# e.g. 有らない (misses), 有らなかった (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
 regular POL;NEG;COL  1/206	# e.g. 有らないです (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)

@@ -103,11 +103,13 @@ module Daidai
       # 静かだ reaches 静か (0.3.0).
       "copula" => { at: :start, rules: [ [ "だ", "", %w[copula], %w[adj-na n] ] ] },
       # The casual imperative, -なさい with なさい cut to な (食べな). Yomitan has
-      # no rule for it.
+      # no rule for it. An ichidan or godan verb needs a kanji stem: on kana
+      # the rule read みな as みる, おかしな as おかす and いな as いる. する and
+      # くる keep their kana (しな, きな).
       "-な" => {
         after: "-なさい",
         description: "Casual imperative.\nUsage: attach な to the continuative form (連用形) of verbs.",
-        rules: continuative("な")
+        rules: continuative("な").map { |row| %w[v1 v5].include?(row[3].first) ? [ *row, { stem: "kanji" } ] : row }
       },
       # The blunt negative imperative (行くな). Yomitan has only the slang んな.
       # Each rule needs the kana a dictionary form ends in, so the attributive な

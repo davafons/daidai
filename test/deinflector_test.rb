@@ -637,6 +637,10 @@ class DeinflectorTest < Minitest::Test
     end
     assert_equal [ "negative imperative (-na)" ], Daidai.deinflect("行くな").find { _1.term == "行く" }.labels
     assert_equal [ "soft imperative (-na)" ], Daidai.deinflect("食べな").find { _1.term == "食べる" }.labels
+    assert_equal %w[-な], shortest("見な", "見る")&.inflections
+    { "みな" => "みる", "おかしな" => "おかす", "いな" => "いる", "よびな" => "よぶ" }.each do |surface, base|
+      refute(Daidai.deinflect(surface).any? { _1.term == base && _1.inflections.include?("-な") }, surface)
+    end
   end
 
   # な follows only a verb's dictionary form, so an adjective's な is not read as one.

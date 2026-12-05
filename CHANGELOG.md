@@ -159,7 +159,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   分かりかねる resolved.
 - The negative imperative 行くな deinflects, labelled `negative imperative
   (-na)`, and so does the casual imperative 食べな, labelled `soft
-  imperative (-na)`. Every verb class's 〜な form now reads back to its verb.
+  imperative (-na)`. On an ichidan or godan verb the casual imperative needs
+  a kanji stem (見な, 行きな): on kana it read みな as みる, おかしな as おかす
+  and いな as いる, so a kana verb's (やりな) does not deinflect. しな and きな
+  still reach する and くる.
 - なさそう, よさそう and なさすぎる deinflect to ない and よい, and so do
   知らなさそう and 食べなさすぎる to their verbs. ない and よい keep a さ
   before そう and すぎる, which Yomitan's rules miss, so なさそう read as なさい
