@@ -19,7 +19,7 @@ adj-i provisional negative 1  2/100	# e.g. スゴくなければ, スッゴく�
 adj-i te 1  2/100	# e.g. スゴくて, スッゴくて
 adj-i te negative 1  2/100	# e.g. スゴくなくて, スッゴくなくて
 adj-i volitional 1  2/100	# e.g. スゴかろう, スッゴかろう
-adj-i volitional polite 1  100/100	# e.g. 好いでしょう, 良いでしょう, えいでしょう
+adj-i volitional polite 1  2/100	# e.g. スゴイでしょう, スッゴイでしょう
 adj-ix alternative 1  46/100	# e.g. よかったり, 方がよかったり, ほうがよかったり
 adj-ix causative 1  100/100	# e.g. よくさせる, 方がよくさせる, ほうが良くさせる
 adj-ix conditional 1  46/100	# e.g. よかったら, 方がよかったら, ほうがよかったら
@@ -38,14 +38,10 @@ adj-ix provisional negative 1  46/100	# e.g. よくなければ, 方がよくな
 adj-ix te 1  46/100	# e.g. よくて, 方がよくて, ほうがよくて
 adj-ix te negative 1  46/100	# e.g. よくなくて, 方がよくなくて, ほうがよくなくて
 adj-ix volitional 1  46/100	# e.g. よかろう, 方がよかろう, ほうがよかろう
-adj-ix volitional polite 1  100/100	# e.g. いいでしょう, 方がよいでしょう, ほうが良いでしょう
-adj-na alternative 1  100/100	# e.g. そうだったり, まだだったり, いまだだったり
+adj-ix volitional polite 1  46/100	# e.g. いいでしょう, 方がいいでしょう, ほうがいいでしょう
 adj-na conditional negative polite 1  100/100	# e.g. そうではありませんでしたら, まだではありませんでしたら, いまだではありませんでしたら
 adj-na conditional negative polite 2  100/100	# e.g. そうじゃありませんでしたら, まだじゃありませんでしたら, いまだじゃありませんでしたら
-adj-na provisional 2  100/100	# e.g. そうならば, まだならば, いまだならば
-adj-na volitional 1  100/100	# e.g. そうだろう, まだだろう, いまだだろう
-adj-na volitional polite 1  100/100	# e.g. そうでしょう, まだでしょう, いまだでしょう
-cop alternative 1  9/9	# e.g. じゃったり, であったり, 様だったり
+cop alternative 1  5/9	# e.g. じゃったり, であったり, 様だったり
 cop alternative negative 1  1/1	# e.g. でなかったり
 cop alternative negative polite 1  1/1	# e.g. でありませんでしたり
 cop alternative polite 1  1/1	# e.g. でありましたり
@@ -87,7 +83,7 @@ cop past negative polite 1  2/9	# e.g. ではありませんでした, であり
 cop past negative polite 2  1/8	# e.g. じゃありませんでした
 cop past polite 1  2/9	# e.g. でした, でありました
 cop provisional 1  5/9	# e.g. なら, であれば, 様なら
-cop provisional 2  8/8	# e.g. ならば, 様ならば, ようならば
+cop provisional 2  4/8	# e.g. ならば, 様ならば, ようならば
 cop provisional 3  4/8	# e.g. であれば, 様であれば, ようであれば
 cop provisional negative 1  1/1	# e.g. でなければ
 cop provisional negative polite 1  1/1	# e.g. でありませんなら
@@ -100,10 +96,10 @@ cop te negative 1  5/9	# e.g. ではなくて, でなくて, 様ではなくて
 cop te negative 2  5/9	# e.g. じゃなくて, でないで, 様じゃなくて
 cop te negative polite 1  1/1	# e.g. でありませんで
 cop te polite 1  5/9	# e.g. でありまして, でありまして, 様でありまして
-cop volitional 1  9/9	# e.g. じゃろう, であろう, 様だろう
+cop volitional 1  5/9	# e.g. じゃろう, であろう, 様だろう
 cop volitional negative 1  1/1	# e.g. であるまい
 cop volitional negative polite 1  1/1	# e.g. でありますまい
-cop volitional polite 1  9/9	# e.g. でしょう, でありましょう, 様でしょう
+cop volitional polite 1  5/9	# e.g. でしょう, でありましょう, 様でしょう
 v1 alternative negative polite 1  100/100	# e.g. いませんでしたり, 居ませんでしたり, 視ませんでしたり
 v1 conditional negative polite 1  100/100	# e.g. いませんでしたら, 居ませんでしたら, 視ませんでしたら
 v1 provisional negative polite 1  100/100	# e.g. いませんなら, 居ませんなら, 視ませんなら

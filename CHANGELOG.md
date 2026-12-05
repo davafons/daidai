@@ -8,6 +8,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A `presumptive (-darou)` transform: だろう and でしょう deinflect after a
+  verb, an i-adjective, a past form, a noun or a na-adjective (会うだろう,
+  高いでしょう, 会っただろう, 学生でしょう), with でしょう read as the polite
+  だろう. An adjective's かろう (高かろう) moves here from `volitional`: it
+  guesses, and an adjective has no will.
 - 〜かねない, labelled `might well (-kanenai)`: 起こりかねない and
   なりかねません read as their own suffix instead of the negative of 〜かねる
   ("cannot"), which said the opposite of what they mean.
@@ -23,6 +28,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The copula's だったり and ならば deinflect (静かだったり, 学生ならば), and
+  so does だった before だろう (静かだっただろう).
 - です after an i-adjective deinflects: 高いです, 高かったです and
   高くないです reach 高い, and 食べないです and 食べたいです reach 食べる.
 - 分かりかねます, 分かりかねた and the other inflected forms of 〜かねる

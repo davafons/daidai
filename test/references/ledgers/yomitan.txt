@@ -3,6 +3,8 @@
 # finding until it has a verdict: append "\t# verdict: <who is wrong, and the source>" by hand.
 misses 作らう -> 作る v5 [volitional]	# godan verbs	# verdict: daidai withdraws it: a historical volitional reads as the modern dictionary form of a godan-u verb (もらう as 盛る), see Daidai::Transforms::WITHDRAWN
 misses 待たう -> 待つ v5 [volitional]	# -つ verbs	# verdict: daidai withdraws it: a historical volitional reads as the modern dictionary form of a godan-u verb (もらう as 盛る), see Daidai::Transforms::WITHDRAWN
+misses 愛しからう -> 愛しい adj-i [volitional]	# adjectives	# verdict: daidai relabels it: an adjective's かろう guesses, it has no will (Wikipedia, Japanese conjugation: "Darō can be added to verbs and adjectives to form the modern tentative"), so daidai moves it to its presumptive, see Daidai::Transforms::WITHDRAWN
+misses 愛しかろう -> 愛しい adj-i [volitional]	# adjectives	# verdict: daidai relabels it: an adjective's かろう guesses, it has no will (Wikipedia, Japanese conjugation: "Darō can be added to verbs and adjectives to form the modern tentative"), so daidai moves it to its presumptive, see Daidai::Transforms::WITHDRAWN
 misses 死なう -> 死ぬ v5 [volitional]	# -ぬ verbs	# verdict: daidai withdraws it: a historical volitional reads as the modern dictionary form of a godan-u verb (もらう as 盛る), see Daidai::Transforms::WITHDRAWN
 misses 泳がう -> 泳ぐ v5 [volitional]	# -ぐ verbs	# verdict: daidai withdraws it: a historical volitional reads as the modern dictionary form of a godan-u verb (もらう as 盛る), see Daidai::Transforms::WITHDRAWN
 misses 行かう -> 行く v5 [volitional]	# -く verbs	# verdict: daidai withdraws it: a historical volitional reads as the modern dictionary form of a godan-u verb (もらう as 盛る), see Daidai::Transforms::WITHDRAWN

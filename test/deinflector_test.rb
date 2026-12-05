@@ -594,4 +594,31 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-ます], shortest("高いです", "高い").inflections
     assert_equal %w[-ます -た], shortest("高かったです", "高い").inflections
   end
+
+  # The copula forms the conjugator generates read back to the copula.
+  def test_copula_alternative_and_provisional_ba
+    { "だったり" => %w[だ cop], "静かだったり" => %w[静か adj-na], "ならば" => %w[だ cop],
+      "学生ならば" => %w[学生 n] }.each do |surface, (base, pos)|
+      assert accepted?(surface, base, pos), surface
+    end
+  end
+
+  # だろう and でしょう guess rather than will (Wikipedia, Japanese conjugation:
+  # "Darō can be added to verbs and adjectives to form the modern tentative"),
+  # so they are presumptive, never volitional, and so is an adjective's かろう.
+  # でしょう is だろう made polite.
+  def test_presumptive_darou_and_deshou
+    { "だろう" => %w[だ cop], "でしょう" => %w[だ cop], "学生でしょう" => %w[学生 n], "静かだろう" => %w[静か adj-na],
+      "会うだろう" => %w[会う v5u], "食べるでしょう" => %w[食べる v1], "来るだろう" => %w[来る vk],
+      "会っただろう" => %w[会う v5u], "読んだでしょう" => %w[読む v5m], "会わないだろう" => %w[会う v5u],
+      "高いでしょう" => %w[高い adj-i], "高かっただろう" => %w[高い adj-i],
+      "静かだっただろう" => %w[静か adj-na] }.each do |surface, (base, pos)|
+      assert accepted?(surface, base, pos), surface
+    end
+    assert_equal %w[presumptive], shortest("会うだろう", "会う").inflections
+    assert_equal %w[-ます presumptive], shortest("会うでしょう", "会う").inflections
+    assert_equal %w[presumptive -た], shortest("会っただろう", "会う").inflections
+    assert_equal %w[presumptive], shortest("高かろう", "高い").inflections
+    assert_equal [ "presumptive (-darou)" ], shortest("会うだろう", "会う").labels
+  end
 end

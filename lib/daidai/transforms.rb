@@ -45,14 +45,16 @@ module Daidai
       "copula" => { name: "Copula attached to a nominal predicate", at: :start },
       # 愛する and the other vs-s verbs also take the godan negative (0.4.1).
       # A kind of `v`, so every rule that takes a verb takes it too.
-      "vs-s" => { name: "Suru verb, special class, by its godan negative (愛さない)", after: "vs", sub_condition_of: "v" }
+      "vs-s" => { name: "Suru verb, special class, by its godan negative (愛さない)", after: "vs", sub_condition_of: "v" },
+      # What でしょう leaves for the presumptive rules: だろう, its plain form.
+      "-だろう" => { name: "Presumptive だろう", at: :end, dictionary_form: false }
     }.freeze
 
     TRANSFORMS = {
       # 静かに (0.4.0).
       "adverbial" => { at: :start, rules: [ [ "に", "", [], %w[adj-na] ] ] },
       # 静かなら: the copula's conditional.
-      "-なら" => { at: :start, rules: [ [ "なら", "だ", [], %w[copula] ] ] },
+      "-なら" => { at: :start, rules: [ [ "なら", "だ", [], %w[copula] ], [ "ならば", "だ", [], %w[copula] ] ] },
       # 勉強する reaches its noun 勉強 (0.3.0).
       "suru" => { at: :start, rules: [ [ "する", "", %w[vs], %w[vs-noun] ] ] },
       # 静かだ reaches 静か (0.3.0).
@@ -71,6 +73,26 @@ module Daidai
         after: "imperative",
         description: "Negative imperative: do not.\nUsage: attach な to the dictionary form (終止形) of verbs.",
         rules: [ [ "るな", "る", [], %w[v] ] ] + %w[う く ぐ す つ ぬ ぶ む].map { [ "#{_1}な", _1, [], %w[v5] ] }
+      },
+      # だろう after a predicate or a nominal, and でしょう through it. They
+      # guess rather than will, so an adjective's かろう moves here from
+      # Yomitan's volitional (see WITHDRAWN).
+      "presumptive" => {
+        after: "volitional",
+        description:
+          "Presumptive: probably, I suppose.\n" \
+          "Usage: attach だろう, or its polite でしょう, to the plain form of a verb or an i-adjective, " \
+          "to a noun or a na-adjective, or to a past form. An i-adjective also takes かろう.",
+        rules: [
+          [ "だろう", "だ", %w[-だろう], %w[copula] ],
+          [ "るだろう", "る", %w[-だろう], %w[v] ],
+          *%w[う く ぐ す つ ぬ ぶ む].map { [ "#{_1}だろう", _1, %w[-だろう], %w[v5] ] },
+          [ "いだろう", "い", %w[-だろう], %w[adj-i] ],
+          [ "ただろう", "た", %w[-だろう], %w[-た] ],
+          [ "だだろう", "だ", %w[-だろう], %w[-た] ],
+          [ "かろう", "い", [], %w[adj-i] ],
+          [ "からう", "い", [], %w[adj-i] ]
+        ]
       },
       # 食べないで (0.2.2): Yomitan has no negative te-form in で.
       "-ないで" => {
@@ -333,17 +355,19 @@ module Daidai
     RULES = {
       # The copula's past, conditional, te-form and negatives (0.3.0, 0.4.0).
       "-たら" => [ { at: :start, rules: [ [ "だったら", "だ", [], %w[copula] ], [ "でしたら", "です", [], %w[copula] ] ] } ],
-      "-た" => [ { at: :start, rules: [ [ "だった", "だ", [], %w[copula] ], [ "でした", "です", [], %w[copula] ] ] } ],
+      "-た" => [ { at: :start, rules: [ [ "だった", "だ", %w[-た], %w[copula] ], [ "でした", "です", %w[-た], %w[copula] ] ] } ],
       # です after an i-adjective (高いです), so also after ない and たい, and
       # after its past (高かったです). Yomitan's です is the copula's alone.
       "-ます" => [ { at: :start, rules: [
         [ "です", "だ", %w[copula], %w[copula] ],
         [ "いです", "い", [], %w[adj-i] ],
-        [ "かったです", "かった", [], %w[-た] ]
+        [ "かったです", "かった", [], %w[-た] ],
+        # でしょう is だろう made polite.
+        [ "でしょう", "だろう", [], %w[-だろう] ]
       ] } ],
       "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ] ] } ],
       # しましたり (0.3.0).
-      "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ] ] } ],
+      "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ], [ "だったり", "だ", [], %w[copula] ] ] } ],
       # The godan negatives of the vs-s verbs (0.4.1), beside the godan さ row.
       "-ず" => [ { after: %w[さず す], rules: [ [ "さず", "する", [], %w[vs-s] ] ] } ],
       "-ぬ" => [ { after: %w[さぬ す], rules: [ [ "さぬ", "する", [], %w[vs-s] ] ] } ],
@@ -387,7 +411,10 @@ module Daidai
       # しむ, つかう of 突く and 向かう of 向く: 19 of JMdict's 20,000 commonest
       # words gained a wrong reading their own classes accept. Modern text
       # never spells the volitional so.
-      "volitional" => [ %w[かう く], %w[がう ぐ], %w[さう す], %w[たう つ], %w[なう ぬ], %w[ばう ぶ], %w[まう む], %w[らう る] ]
+      "volitional" => [ %w[かう く], %w[がう ぐ], %w[さう す], %w[たう つ], %w[なう ぬ], %w[ばう ぶ], %w[まう む], %w[らう る],
+                        # 高かろう guesses; an adjective has no will. They move to
+                        # daidai's presumptive.
+                        %w[かろう い], %w[からう い] ]
     }.freeze
 
     class << self
@@ -408,7 +435,8 @@ module Daidai
           [ id, condition.merge("subConditions" => place(condition.fetch("subConditions"), children.to_a) { _1 }) ]
         end
         added = CONDITIONS.map do |id, condition|
-          [ [ id, { "name" => condition[:name], "isDictionaryForm" => true, "subConditions" => nil } ], condition ]
+          [ [ id, { "name" => condition[:name], "isDictionaryForm" => condition.fetch(:dictionary_form, true),
+                    "subConditions" => nil } ], condition ]
         end
         place(conditions, added, &:first).to_h
       end

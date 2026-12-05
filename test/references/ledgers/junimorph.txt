@@ -35,7 +35,3 @@ regular POT  4/213	# e.g. 有れる (misses), 有れた (misses), あれる (mis
 regular POT;NEG  4/209	# e.g. 有れない (misses), 有れなかった (misses), あれない (misses)	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
 regular POT;POL;FOREG  3/209	# e.g. 有れます (misses), あれます (misses), あれました (misses)	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
 regular POT;POL;FOREG;NEG  3/201	# e.g. 有れません (misses), あれません (misses), あれませんでした (misses)	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
-regular PROSP  212/212	# e.g. 会うだろう (misses), 会っただろう (misses), 開くだろう (misses)	# verdict: daidai lacks it: だろう and でしょう after a predicate have no rule
-regular PROSP;NEG  198/198	# e.g. 会わないだろう (misses), 会わなかっただろう (misses), 開かないだろう (misses)	# verdict: daidai lacks it: だろう and でしょう after a predicate have no rule
-regular PROSP;POL  209/209	# e.g. 会うでしょう (misses), 会ったでしょう (misses), 開くでしょう (misses)	# verdict: daidai lacks it: だろう and でしょう after a predicate have no rule
-regular PROSP;POL;NEG  191/191	# e.g. 会わないでしょう (misses), 会わなかったでしょう (misses), 開かないでしょう (misses)	# verdict: daidai lacks it: だろう and でしょう after a predicate have no rule
