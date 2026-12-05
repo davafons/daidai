@@ -61,6 +61,19 @@ class ConjugatorTest < Minitest::Test
     assert_equal "行った", text("行く", "v5k-s", :past)
   end
 
+  # ゆく has no 促音便: its past and te-form are いった and いって (デジタル大辞泉).
+  def test_yuku_has_no_geminate_past
+    word = Daidai.conjugate("ゆく", "v5k-s")
+    assert_nil word.past
+    assert_nil word.te
+    assert_nil word.conditional
+    assert_nil word.alternative
+    assert_equal "ゆかなかった", word.past(negative: true).text
+    assert_equal "ゆきました", word.past(polite: true).text
+    read = Daidai.conjugate("行く", "v5k-s", reading: "ゆく").past
+    assert_equal [ "行った", nil ], [ read.kanji, read.reading ]
+  end
+
   def test_aru_irregular_negative
     assert_equal "ない", text("ある", "v5r-i", :non_past, negative: true)
     assert_equal "あった", text("ある", "v5r-i", :past)

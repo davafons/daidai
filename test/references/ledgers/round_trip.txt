@@ -158,17 +158,17 @@ v5k provisional negative polite 2  100/100	# e.g. ききませんならば, 聞�
 v5k provisional polite 1  100/100	# e.g. ききますなら, 聞きますなら, 聴きますなら
 v5k provisional polite 2  100/100	# e.g. ききますならば, 聞きますならば, 聴きますならば
 v5k te negative polite 1  100/100	# e.g. ききませんで, 聞きませんで, 聴きませんで
-v5k-s alternative 1  28/100	# e.g. ゆったり, ついてゆったり, 出てゆったり
+v5k-s alternative 1  2/74	# e.g. でったり, てったり
 v5k-s alternative negative polite 1  100/100	# e.g. いきませんでしたり, ゆきませんでしたり, 行きませんでしたり
-v5k-s conditional 1  28/100	# e.g. ゆったら, ついてゆったら, 出てゆったら
+v5k-s conditional 1  2/74	# e.g. でったら, てったら
 v5k-s conditional negative polite 1  100/100	# e.g. いきませんでしたら, ゆきませんでしたら, 行きませんでしたら
 v5k-s imperative negative 1  100/100	# e.g. いくな, ゆくな, 行くな
-v5k-s past 1  28/100	# e.g. ゆった, ついてゆった, 出てゆった
+v5k-s past 1  2/74	# e.g. でった, てった
 v5k-s provisional negative polite 1  100/100	# e.g. いきませんなら, ゆきませんなら, 行きませんなら
 v5k-s provisional negative polite 2  100/100	# e.g. いきませんならば, ゆきませんならば, 行きませんならば
 v5k-s provisional polite 1  100/100	# e.g. いきますなら, ゆきますなら, 行きますなら
 v5k-s provisional polite 2  100/100	# e.g. いきますならば, ゆきますならば, 行きますならば
-v5k-s te 1  28/100	# e.g. ゆって, ついてゆって, 出てゆって
+v5k-s te 1  2/74	# e.g. でって, てって
 v5k-s te negative polite 1  100/100	# e.g. いきませんで, ゆきませんで, 行きませんで
 v5m alternative negative polite 1  100/100	# e.g. たのみませんでしたり, 頼みませんでしたり, 恃みませんでしたり
 v5m conditional negative polite 1  100/100	# e.g. たのみませんでしたら, 頼みませんでしたら, 恃みませんでしたら
