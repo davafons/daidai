@@ -98,6 +98,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- An adjective's く before する deinflects, and so does its causative:
+  高くする, 早くしろ, 高くさせる and 良くさせた reach 高い, 早い and 良い.
 - ない, なかった, なければ and the rest reach ある as its negative, and
   ことがない reaches ことがある. The conjugator writes ある's negative as
   ない, and nothing read it back.

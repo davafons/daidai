@@ -146,6 +146,14 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -ます], chain("食べました", "食べる")
   end
 
+  # 高くする is the adjective's く and する, and 高くさせる its causative.
+  def test_adjective_ku_suru_and_its_causative
+    assert_equal %w[suru -く], chain("高くする", "高い")
+    assert_equal %w[causative suru -く], chain("高くさせる", "高い")
+    assert_equal %w[-た causative suru -く], chain("良くさせた", "良い")
+    assert accepted?("良くさせる", "良い", "adj-ix")
+  end
+
   # 〜うる and 〜得る, "can". The kana える is left out: it read 見える as 見る
   # and 教える as 押す.
   def test_uru_after_the_continuative

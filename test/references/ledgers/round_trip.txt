@@ -2,7 +2,7 @@
 # Written by UPDATE_REFERENCES=1 rake test, one disagreement a line. A disagreement is not a
 # finding until it has a verdict: append "\t# verdict: <who is wrong, and the source>" by hand.
 adj-i alternative 1  2/100	# e.g. スゴかったり, スッゴかったり
-adj-i causative 1  100/100	# e.g. 好くさせる, 良くさせる, えくさせる
+adj-i causative 1  2/100	# e.g. スゴくさせる, スッゴくさせる
 adj-i conditional 1  2/100	# e.g. スゴかったら, スッゴかったら
 adj-i conditional negative 1  2/100	# e.g. スゴくなかったら, スッゴくなかったら
 adj-i non_past negative 1  2/100	# e.g. スゴくない, スッゴくない
@@ -21,7 +21,7 @@ adj-i te negative 1  2/100	# e.g. スゴくなくて, スッゴくなくて
 adj-i volitional 1  2/100	# e.g. スゴかろう, スッゴかろう
 adj-i volitional polite 1  2/100	# e.g. スゴイでしょう, スッゴイでしょう
 adj-ix alternative 1  46/100	# e.g. よかったり, 方がよかったり, ほうがよかったり
-adj-ix causative 1  100/100	# e.g. よくさせる, 方がよくさせる, ほうが良くさせる
+adj-ix causative 1  46/100	# e.g. よくさせる, 方がよくさせる, ほうがよくさせる
 adj-ix conditional 1  46/100	# e.g. よかったら, 方がよかったら, ほうがよかったら
 adj-ix conditional negative 1  46/100	# e.g. よくなかったら, 方がよくなかったら, ほうがよくなかったら
 adj-ix non_past negative 1  46/100	# e.g. よくない, 方がよくない, ほうがよくない

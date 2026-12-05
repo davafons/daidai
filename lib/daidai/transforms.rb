@@ -70,7 +70,9 @@ module Daidai
         [ "ませんなら", "ません", [], %w[-ません] ], [ "ませんならば", "ません", [], %w[-ません] ]
       ] },
       # 勉強する reaches its noun 勉強 (0.3.0).
-      "suru" => { at: :start, rules: [ [ "する", "", %w[vs], %w[vs-noun] ] ] },
+      # An adjective's く before する (高くする, 高くさせる) reaches the adjective
+      # through -く.
+      "suru" => { at: :start, rules: [ [ "する", "", %w[vs], %w[vs-noun] ], [ "くする", "く", %w[vs], %w[-く] ] ] },
       # である, the formal copula, conjugating as ある does (であった, であれば).
       # Without it である read as the resultant state of the copula's で.
       "-である" => { at: :start, rules: [ [ "である", "だ", %w[v5], %w[copula] ] ] },
