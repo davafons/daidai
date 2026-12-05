@@ -342,6 +342,18 @@ module Daidai
       ] } ]
     }.freeze
 
+    # Upstream rules daidai does not apply, keyed by the transform, each an
+    # upstream rule's [inflected, deinflected].
+    WITHDRAWN = {
+      # Historical kana volitionals (Yomitan #2474), 書かう for 書こう. Their
+      # surface is the modern dictionary form of every godan-u verb whose stem
+      # ends in that kana, so もらう read as the volitional of 盛る, しまう of
+      # しむ, つかう of 突く and 向かう of 向く: 19 of JMdict's 20,000 commonest
+      # words gained a wrong reading their own classes accept. Modern text
+      # never spells the volitional so.
+      "volitional" => [ %w[かう く], %w[がう ぐ], %w[さう す], %w[たう つ], %w[なう ぬ], %w[ばう ぶ], %w[まう む], %w[らう る] ]
+    }.freeze
+
     class << self
       # Yomitan's conditions and transforms with daidai's merged in, in
       # Yomitan's JSON shape: { "conditions" => …, "transforms" => … }.
@@ -369,13 +381,21 @@ module Daidai
         transforms = upstream.map do |id, transform|
           added = RULES.fetch(id, []).flat_map { |insertion| suffix_rules(insertion[:rules]).map { [ _1, insertion ] } }
           rules = place(transform.fetch("rules"), added) { _1.values_at("inflected", "deinflected") }
-          [ id, transform.merge("rules" => rules) ]
+          [ id, transform.merge("rules" => withdraw(rules, WITHDRAWN.fetch(id, []))) ]
         end
         added = TRANSFORMS.map do |id, transform|
           rules = suffix_rules(transform[:rules])
           [ [ id, { "name" => id, "description" => transform[:description], "rules" => rules }.compact ], transform ]
         end
         place(transforms, added, &:first).to_h
+      end
+
+      def withdraw(rules, withdrawn)
+        withdrawn.each do |anchor|
+          count = rules.count { _1.values_at("inflected", "deinflected") == anchor }
+          raise Error, "Deinflection overlay withdraws #{anchor.inspect}, found #{count} times upstream" if count != 1
+        end
+        rules.reject { withdrawn.include?(_1.values_at("inflected", "deinflected")) }
       end
 
       def suffix_rules(rows)

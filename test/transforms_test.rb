@@ -19,4 +19,17 @@ class TransformsTest < Minitest::Test
     error = assert_raises(Daidai::Error) { Daidai::Transforms.merge(upstream) }
     assert_includes error.message, "さず"
   end
+
+  def test_a_godan_u_verb_is_not_read_as_a_historical_volitional
+    refute(Daidai.deinflect("もらう").any? { _1.term == "もる" })
+    assert(Daidai.deinflect("思はう").any? { _1.term == "思う" && _1.inflections == %w[volitional] })
+  end
+
+  def test_withdrawing_a_rule_upstream_no_longer_has_fails_the_merge
+    upstream = JSON.parse(File.read(Daidai::Transforms::FILE))
+    upstream["transforms"]["volitional"]["rules"].reject! { _1["inflected"] == "らう" }
+
+    error = assert_raises(Daidai::Error) { Daidai::Transforms.merge(upstream) }
+    assert_includes error.message, "らう"
+  end
 end

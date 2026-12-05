@@ -161,6 +161,17 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "へば",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ば"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "けば",
           "deinflected": "く"
         },
@@ -1026,6 +1037,17 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "ひなさい",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-なさい"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "きなさい",
           "deinflected": "く"
         },
@@ -1191,9 +1213,27 @@
           "type": "suffix",
           "conditionsIn": [],
           "conditionsOut": [
+            "adj-i"
+          ],
+          "inflected": "さう",
+          "deinflected": "い"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
             "v1"
           ],
           "inflected": "そう",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v1"
+          ],
+          "inflected": "さう",
           "deinflected": "る"
         },
         {
@@ -1211,7 +1251,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "ひさう",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "きそう",
+          "deinflected": "く"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "きさう",
           "deinflected": "く"
         },
         {
@@ -1229,7 +1287,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "ぎさう",
+          "deinflected": "ぐ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "しそう",
+          "deinflected": "す"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "しさう",
           "deinflected": "す"
         },
         {
@@ -1247,7 +1323,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "ちさう",
+          "deinflected": "つ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "にそう",
+          "deinflected": "ぬ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "にさう",
           "deinflected": "ぬ"
         },
         {
@@ -1265,7 +1359,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "びさう",
+          "deinflected": "ぶ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "みそう",
+          "deinflected": "む"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "みさう",
           "deinflected": "む"
         },
         {
@@ -1281,9 +1393,27 @@
           "type": "suffix",
           "conditionsIn": [],
           "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "りさう",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
             "vz"
           ],
           "inflected": "じそう",
+          "deinflected": "ずる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vz"
+          ],
+          "inflected": "じさう",
           "deinflected": "ずる"
         },
         {
@@ -1301,7 +1431,25 @@
           "conditionsOut": [
             "vs"
           ],
+          "inflected": "しさう",
+          "deinflected": "する"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vs"
+          ],
           "inflected": "為そう",
+          "deinflected": "為る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vs"
+          ],
+          "inflected": "為さう",
           "deinflected": "為る"
         },
         {
@@ -1319,6 +1467,15 @@
           "conditionsOut": [
             "vk"
           ],
+          "inflected": "きさう",
+          "deinflected": "くる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vk"
+          ],
           "inflected": "来そう",
           "deinflected": "来る"
         },
@@ -1328,7 +1485,25 @@
           "conditionsOut": [
             "vk"
           ],
+          "inflected": "来さう",
+          "deinflected": "来る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vk"
+          ],
           "inflected": "來そう",
+          "deinflected": "來る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "來さう",
           "deinflected": "來る"
         }
       ]
@@ -1368,6 +1543,17 @@
             "v5"
           ],
           "inflected": "いすぎる",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "v1"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ひすぎる",
           "deinflected": "う"
         },
         {
@@ -1571,6 +1757,17 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "ひ過ぎる",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "v1"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "き過ぎる",
           "deinflected": "く"
         },
@@ -1743,6 +1940,17 @@
             "v5"
           ],
           "inflected": "いたい",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ひたい",
           "deinflected": "う"
         },
         {
@@ -3079,6 +3287,15 @@
           "type": "suffix",
           "conditionsIn": [],
           "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はず",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
             "vz"
           ],
           "inflected": "ぜず",
@@ -3223,6 +3440,15 @@
             "v5"
           ],
           "inflected": "わぬ",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はぬ",
           "deinflected": "う"
         },
         {
@@ -3401,6 +3627,17 @@
             "-ん"
           ],
           "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はん",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ん"
+          ],
+          "conditionsOut": [
             "vz"
           ],
           "inflected": "ぜん",
@@ -3555,6 +3792,15 @@
             "v5"
           ],
           "inflected": "わんばかり",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はんばかり",
           "deinflected": "う"
         },
         {
@@ -3733,6 +3979,17 @@
             "vs"
           ],
           "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はんとする",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "vs"
+          ],
+          "conditionsOut": [
             "vz"
           ],
           "inflected": "ぜんとする",
@@ -3893,6 +4150,15 @@
           "type": "suffix",
           "conditionsIn": [],
           "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はむ",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
             "vz"
           ],
           "inflected": "ぜむ",
@@ -4037,6 +4303,15 @@
             "v5"
           ],
           "inflected": "わざる",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はざる",
           "deinflected": "う"
         },
         {
@@ -4207,6 +4482,17 @@
             "v5"
           ],
           "inflected": "わねば",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ば"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はねば",
           "deinflected": "う"
         },
         {
@@ -4406,6 +4692,17 @@
             "v5"
           ],
           "inflected": "わせる",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "v1"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はせる",
           "deinflected": "う"
         },
         {
@@ -4626,6 +4923,17 @@
         {
           "type": "suffix",
           "conditionsIn": [
+            "v5sp"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はす",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
             "v5ss"
           ],
           "conditionsOut": [
@@ -4731,6 +5039,15 @@
             "v5"
           ],
           "inflected": "え",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "へ",
           "deinflected": "う"
         },
         {
@@ -5105,6 +5422,15 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "ひ",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "き",
           "deinflected": "く"
         },
@@ -5340,6 +5666,17 @@
             "adj-i"
           ],
           "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はない",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
             "vz"
           ],
           "inflected": "じない",
@@ -5519,6 +5856,17 @@
             "v5"
           ],
           "inflected": "われる",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "v1"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はれる",
           "deinflected": "う"
         },
         {
@@ -6169,6 +6517,17 @@
           "conditionsOut": [
             "v5d"
           ],
+          "inflected": "ひます",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ます"
+          ],
+          "conditionsOut": [
+            "v5d"
+          ],
           "inflected": "きます",
           "deinflected": "く"
         },
@@ -6601,9 +6960,27 @@
           "type": "suffix",
           "conditionsIn": [],
           "conditionsOut": [
+            "v1"
+          ],
+          "inflected": "やう",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
             "v5"
           ],
           "inflected": "おう",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "はう",
           "deinflected": "う"
         },
         {
@@ -6621,7 +6998,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "かう",
+          "deinflected": "く"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "ごう",
+          "deinflected": "ぐ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "がう",
           "deinflected": "ぐ"
         },
         {
@@ -6639,7 +7034,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "さう",
+          "deinflected": "す"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "とう",
+          "deinflected": "つ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "たう",
           "deinflected": "つ"
         },
         {
@@ -6657,7 +7070,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "なう",
+          "deinflected": "ぬ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "ぼう",
+          "deinflected": "ぶ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ばう",
           "deinflected": "ぶ"
         },
         {
@@ -6675,7 +7106,25 @@
           "conditionsOut": [
             "v5"
           ],
+          "inflected": "まう",
+          "deinflected": "む"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
           "inflected": "ろう",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "らう",
           "deinflected": "る"
         },
         {
@@ -6685,6 +7134,15 @@
             "vz"
           ],
           "inflected": "じよう",
+          "deinflected": "ずる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vz"
+          ],
+          "inflected": "じやう",
           "deinflected": "ずる"
         },
         {
@@ -6702,7 +7160,25 @@
           "conditionsOut": [
             "vs"
           ],
+          "inflected": "しやう",
+          "deinflected": "する"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vs"
+          ],
           "inflected": "為よう",
+          "deinflected": "為る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vs"
+          ],
+          "inflected": "為やう",
           "deinflected": "為る"
         },
         {
@@ -6720,7 +7196,25 @@
           "conditionsOut": [
             "vk"
           ],
+          "inflected": "こやう",
+          "deinflected": "くる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vk"
+          ],
           "inflected": "来よう",
+          "deinflected": "来る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "来やう",
           "deinflected": "来る"
         },
         {
@@ -6736,6 +7230,15 @@
           "type": "suffix",
           "conditionsIn": [],
           "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "來やう",
+          "deinflected": "來る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
             "-ます"
           ],
           "inflected": "ましょう",
@@ -6745,9 +7248,27 @@
           "type": "suffix",
           "conditionsIn": [],
           "conditionsOut": [
+            "-ます"
+          ],
+          "inflected": "ませう",
+          "deinflected": "ます"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
             "adj-i"
           ],
           "inflected": "かろう",
+          "deinflected": "い"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "adj-i"
+          ],
+          "inflected": "からう",
           "deinflected": "い"
         }
       ]
@@ -7088,6 +7609,17 @@
         {
           "type": "suffix",
           "conditionsIn": [
+            "v1"
+          ],
+          "conditionsOut": [
+            "-て"
+          ],
+          "inflected": "てゐる",
+          "deinflected": "て"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
             "v5"
           ],
           "conditionsOut": [
@@ -7116,6 +7648,17 @@
             "-て"
           ],
           "inflected": "でいる",
+          "deinflected": "で"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "v1"
+          ],
+          "conditionsOut": [
+            "-て"
+          ],
+          "inflected": "でゐる",
           "deinflected": "で"
         },
         {
@@ -7161,6 +7704,32 @@
           ],
           "inflected": "ないでいる",
           "deinflected": "ない"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "v1"
+          ],
+          "conditionsOut": [
+            "adj-i"
+          ],
+          "inflected": "ないでゐる",
+          "deinflected": "ない"
+        }
+      ]
+    },
+    "-ふ": {
+      "name": "-ふ",
+      "description": "Historical kana orthography (歴史的仮名遣い) for the dictionary/terminal form of ワ行五段 verbs, used in pre-1946 and literary/classical Japanese (e.g. 思ふ for 思う).",
+      "rules": [
+        {
+          "type": "suffix",
+          "conditionsIn": [],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ふ",
+          "deinflected": "う"
         }
       ]
     },
@@ -7244,6 +7813,17 @@
             "v5"
           ],
           "inflected": "いやがる",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "v5"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ひやがる",
           "deinflected": "う"
         },
         {
@@ -7398,6 +7978,392 @@
             "vk"
           ],
           "inflected": "來やがる",
+          "deinflected": "來る"
+        }
+      ]
+    },
+    "-やしない": {
+      "name": "-やしない",
+      "description": "1. Expresses dissatisfaction or blame.\n2. Strongly denies an obvious fact.\nUsage: Attach やしない to the continuative form (連用形) of verbs. It itself conjugates as an i-adjective.",
+      "rules": [
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v1"
+          ],
+          "inflected": "やしない",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "いやしない",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ひやしない",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "きやしない",
+          "deinflected": "く"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ぎやしない",
+          "deinflected": "ぐ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "しやしない",
+          "deinflected": "す"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ちやしない",
+          "deinflected": "つ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "にやしない",
+          "deinflected": "ぬ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "びやしない",
+          "deinflected": "ぶ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "みやしない",
+          "deinflected": "む"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "りやしない",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "vz"
+          ],
+          "inflected": "じやしない",
+          "deinflected": "ずる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "vs"
+          ],
+          "inflected": "しやしない",
+          "deinflected": "する"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "vs"
+          ],
+          "inflected": "為やしない",
+          "deinflected": "為る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "きやしない",
+          "deinflected": "くる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "来やしない",
+          "deinflected": "来る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "adj-i"
+          ],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "來やしない",
+          "deinflected": "來る"
+        }
+      ]
+    },
+    "-やしません": {
+      "name": "-やしません",
+      "description": "Polite form of -やしない.\n1. Expresses dissatisfaction or blame.\n2. Strongly denies an obvious fact.\nUsage: Attach やしません to the continuative form (連用形) of verbs.",
+      "rules": [
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v1"
+          ],
+          "inflected": "やしません",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "いやしません",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ひやしません",
+          "deinflected": "う"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "きやしません",
+          "deinflected": "く"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ぎやしません",
+          "deinflected": "ぐ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "しやしません",
+          "deinflected": "す"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "ちやしません",
+          "deinflected": "つ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "にやしません",
+          "deinflected": "ぬ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "びやしません",
+          "deinflected": "ぶ"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "みやしません",
+          "deinflected": "む"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "v5"
+          ],
+          "inflected": "りやしません",
+          "deinflected": "る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "vz"
+          ],
+          "inflected": "じやしません",
+          "deinflected": "ずる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "vs"
+          ],
+          "inflected": "しやしません",
+          "deinflected": "する"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "vs"
+          ],
+          "inflected": "為やしません",
+          "deinflected": "為る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "きやしません",
+          "deinflected": "くる"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "来やしません",
+          "deinflected": "来る"
+        },
+        {
+          "type": "suffix",
+          "conditionsIn": [
+            "-ません"
+          ],
+          "conditionsOut": [
+            "vk"
+          ],
+          "inflected": "來やしません",
           "deinflected": "來る"
         }
       ]

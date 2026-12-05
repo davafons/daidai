@@ -48,10 +48,12 @@ namespace :daidai do
   desc "Alias for daidai:sync_resources"
   task sync: :sync_resources
 
-  # Yomitan's Japanese transforms, which Daidai::Transforms merges daidai's own
-  # rules onto. Move the pin, run sync_transforms, then review the diff and the
-  # ledgers UPDATE_REFERENCES=1 rake test rewrites.
-  YOMITAN_TRANSFORMS_COMMIT = "3af775bda1df7580f39f9e2348ddddf09a232968"
+  # The Yomitan commit of the Japanese transforms Daidai::Transforms merges
+  # daidai's own rules onto, and of the test cases test/references/yomitan.tsv
+  # holds them to (tasks/references.rake). Move the pin, run sync_transforms and
+  # references:refresh, then review the diff and the ledgers
+  # UPDATE_REFERENCES=1 rake test rewrites.
+  YOMITAN_COMMIT = "e7334a96106a6c74e6fa75bd33a5ea1219d92712"
   TRANSFORMS_FILE = "#{RESOURCES_DIR}/japanese-transforms.json".freeze
 
   # Yomitan's japanese-transforms.js at `commit` as the JSON daidai vendors,
@@ -68,18 +70,18 @@ namespace :daidai do
 
   desc "Generate resources/japanese-transforms.json from Yomitan at the pinned commit"
   task :sync_transforms do
-    File.write(TRANSFORMS_FILE, yomitan_transforms(YOMITAN_TRANSFORMS_COMMIT))
-    puts "Wrote #{TRANSFORMS_FILE} from Yomitan #{YOMITAN_TRANSFORMS_COMMIT}. Review the diff before committing."
+    File.write(TRANSFORMS_FILE, yomitan_transforms(YOMITAN_COMMIT))
+    puts "Wrote #{TRANSFORMS_FILE} from Yomitan #{YOMITAN_COMMIT}. Review the diff before committing."
   end
 
   desc "Fail if the vendored Yomitan transforms are not the pinned commit's, or Yomitan has changed them since"
   task :check_transforms do
-    pinned = yomitan_transforms(YOMITAN_TRANSFORMS_COMMIT)
-    abort "#{TRANSFORMS_FILE} is not Yomitan #{YOMITAN_TRANSFORMS_COMMIT}'s: run `rake daidai:sync_transforms`." \
+    pinned = yomitan_transforms(YOMITAN_COMMIT)
+    abort "#{TRANSFORMS_FILE} is not Yomitan #{YOMITAN_COMMIT}'s: run `rake daidai:sync_transforms`." \
       unless File.read(TRANSFORMS_FILE) == pinned
-    abort "Yomitan's master changes the Japanese transforms since #{YOMITAN_TRANSFORMS_COMMIT}: move the pin." \
+    abort "Yomitan's master changes the Japanese transforms since #{YOMITAN_COMMIT}: move the pin." \
       unless yomitan_transforms("master") == pinned
-    puts "Vendored Yomitan transforms match #{YOMITAN_TRANSFORMS_COMMIT} and Yomitan's master."
+    puts "Vendored Yomitan transforms match #{YOMITAN_COMMIT} and Yomitan's master."
   end
 
   desc "Fail if the bundled JMdictDB tables have drifted from upstream"

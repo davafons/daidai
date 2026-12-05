@@ -3,10 +3,10 @@
 require "English"
 
 # Maintainer-only: fetch the outside test cases under test/references/ from the
-# pinned upstream commits. Bump a commit, run the task, then review the diff of
-# the case files and of the ledgers that UPDATE_REFERENCES=1 rake test rewrites.
+# pinned upstream commits (Yomitan's is YOMITAN_COMMIT, in the Rakefile). Bump
+# a commit, run the task, then review the diff of the case files and of the
+# ledgers that UPDATE_REFERENCES=1 rake test rewrites.
 REFERENCES_DIR = "test/references"
-YOMITAN_COMMIT = "e7334a96106a6c74e6fa75bd33a5ea1219d92712"
 TENTEN_COMMIT = "0a8ab6b38262f9c3cc1bf30c28b094cf499c46f5"
 JUNIMORPH_COMMIT = "e349905eb318471a3ddafd3faf9b3f96c227d425"
 YOMITAN_CASE = /\{term:\s'([^']*)',\s*source:\s'([^']*)',\s*rule:\s(?:'([^']*)'|null),\s*reasons:\s(\[[^\]]*\]|null)\}/x
