@@ -20,6 +20,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- 分かりかねます, 分かりかねた and the other inflected forms of 〜かねる
+  deinflect. Its rules took no inflection after them, so only the bare
+  分かりかねる resolved.
 - The negative imperative 行くな deinflects, labelled `negative imperative
   (-na)`, and so does the casual imperative 食べな, labelled `imperative
   (-na)`. Every verb class's 〜な form now reads back to its verb.

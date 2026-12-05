@@ -564,4 +564,12 @@ class DeinflectorTest < Minitest::Test
   def test_negative_imperative_needs_a_verb_ending
     refute(Daidai.deinflect("きれいな").any? { _1.inflections == [ "imperative negative" ] })
   end
+
+  # かねる is an ichidan verb (Wiktionary, 兼ねる: 負いかねます), so it conjugates
+  # and the verb is still reached, as with -はじめる.
+  def test_kaneru_conjugates_as_an_ichidan_verb
+    assert_equal %w[-ます -かねる], chain("分かりかねます", "分かる")
+    assert_equal %w[-た -かねる], chain("分かりかねた", "分かる")
+    assert accepted?("いたしかねます", "いたす", "v5s")
+  end
 end

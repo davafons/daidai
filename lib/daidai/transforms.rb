@@ -314,7 +314,7 @@ module Daidai
       "-かねる" => {
         at: :end,
         description: "Cannot bring oneself to.\nUsage: attach かねる to the continuative form (連用形).",
-        rules: continuative("かねる")
+        rules: continuative("かねる", %w[v1])
       }
     }.freeze
 
