@@ -25,7 +25,7 @@ another checkout proves only that nothing changed.
 | Check | What it catches | Status |
 |---|---|---|
 | Round trip: conjugate every form of 1,915 JMdict words across every class (`words.tsv`), then deinflect each back | a form daidai generates but cannot read back; a wrong `matches_pos?` | Ledger `round_trip.txt`, counted per class and form |
-| Snapshot: every deinflection and conjugation of the words and cases, against another checkout | any output a refactor changes by accident | `rake snapshot BASE=../daidai`; `conjugations.txt` holds every form of one word per class |
+| Snapshot: every conjugation of the words, and every deinflection of their forms and the cases with the classes each candidate matches, against another checkout | any output a refactor changes by accident, including a `matches_pos?` change the ledgers do not reach | `rake snapshot BASE=../daidai`, compared by word and surface; `conjugations.txt` holds every form of one word per class |
 | JMdictDB drift: `rake daidai:check_resources` | upstream fixes to the conjugation tables | Automated |
 | Yomitan drift: `rake daidai:check_transforms` | upstream rule fixes and additions daidai lacks | Automated |
 | Peer test suites: Yomitan's and 10ten's deinflection cases (`yomitan.tsv`, `tenten.tsv`) | cases other deinflectors already know to get right | Ledgers `yomitan.txt`, `tenten.txt`; `rake references:refresh` fetches the pinned commits |

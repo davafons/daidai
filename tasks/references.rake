@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "English"
-
 # Maintainer-only: fetch the outside test cases under test/references/ from the
 # pinned upstream commits (Yomitan's is YOMITAN_COMMIT, in the Rakefile). Bump
 # a commit, run the task, then review the diff of the case files and of the
@@ -203,17 +201,32 @@ namespace :references do
   end
 end
 
-desc "Diff every deinflection and conjugation against another checkout: rake snapshot BASE=../daidai"
+desc "Compare every deinflection and conjugation with another checkout's: rake snapshot BASE=../daidai"
 task :snapshot do
+  require "json"
+  require "open3"
   base = ENV.fetch("BASE") { abort "Name the checkout to compare with: rake snapshot BASE=../daidai" }
   # Outside Bundler, so an older release can load the gems it needed (csv).
   before, after = [ File.join(base, "lib"), "lib" ].map do |lib|
-    lines = Bundler.with_unbundled_env { IO.popen([ "ruby", "-I", lib, "script/snapshot.rb" ], &:readlines) }
-    abort "script/snapshot.rb failed with #{lib}" unless $CHILD_STATUS.success?
-    lines
+    Thread.new do
+      lines, status = Bundler.with_unbundled_env { Open3.capture2("ruby", "-I", lib, "script/snapshot.rb") }
+      abort "script/snapshot.rb failed with #{lib}" unless status.success?
+      lines.lines.to_h { |line| JSON.parse(line).then { |kind, key, value| [ "#{kind} #{key}", value ] } }
+    end
+  end.map(&:value)
+  # By key, so a word or surface that appears or goes does not shift the rest.
+  gone = before.keys - after.keys
+  new = after.keys - before.keys
+  changed = (before.keys & after.keys).reject { before[_1] == after[_1] }
+  lost = changed.sum { (before[_1] - after[_1]).size }
+  added = changed.sum { (after[_1] - before[_1]).size }
+  puts "#{after.size} keys: #{changed.size} changed (#{lost} entries lost, #{added} added), " \
+       "#{new.size} new, #{gone.size} gone"
+  changed.first(20).each do |key|
+    puts key
+    (before[key] - after[key]).first(3).each { puts "  - #{JSON.generate(_1)}" }
+    (after[key] - before[key]).first(3).each { puts "  + #{JSON.generate(_1)}" }
   end
-  changed = before.zip(after).reject { |old, new| old == new }
-  puts "#{after.size} lines, #{changed.size} differ#{" (and the line counts differ)" if before.size != after.size}"
-  changed.first(20).each { |old, new| puts "- #{old}+ #{new}" }
-  abort if changed.any? || before.size != after.size
+  (new.first(5).map { "+ #{_1}" } + gone.first(5).map { "- #{_1}" }).each { puts _1 }
+  abort if changed.any? || new.any? || gone.any?
 end
