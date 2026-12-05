@@ -188,8 +188,10 @@ module Daidai
     # One rule of a transform: an inflected suffix (or whole word) and what
     # replaces it, gated by the grammatical conditions on each side. A rule
     # with `kanji_stem` applies only where what it leaves has a kanji and at
-    # least two characters ("stem": "kanji" in the rules).
-    Rule = Data.define(:type, :inflected, :deinflected, :conditions_in, :conditions_out, :kanji_stem) do
+    # least two characters ("stem": "kanji" in the rules); one with
+    # `not_after` never applies right after a rule of those transforms
+    # ("notAfter").
+    Rule = Data.define(:type, :inflected, :deinflected, :conditions_in, :conditions_out, :kanji_stem, :not_after) do
       def apply(text)
         type == :whole_word ? deinflected : text[0, text.length - inflected.length] + deinflected
       end
@@ -245,6 +247,7 @@ module Daidai
           current = results[i]
           candidates(current.text).each do |transform, rule_index, rule|
             next unless current.conditions.zero? || current.conditions.anybits?(rule.conditions_in)
+            next if rule.not_after&.include?(current.trace.first&.transform)
 
             step = Step.new(transform: transform.id, rule_index:, text: current.text)
             next if current.trace.include?(step)
@@ -307,6 +310,11 @@ module Daidai
         flags.freeze
       end
 
+      def transform_id(id)
+        DATA["transforms"].key?(id) or raise Error, "Unknown transform in notAfter: #{id}"
+        -id
+      end
+
       def build_transforms(flags)
         DATA["transforms"].each_with_index.map do |(id, transform), position|
           rules = transform["rules"].map do |rule|
@@ -320,7 +328,8 @@ module Daidai
                          end
             Rule.new(type:, inflected: -rule["inflected"], deinflected: -rule["deinflected"],
                      conditions_in: rule["conditionsIn"].sum { flags.fetch(_1) },
-                     conditions_out: rule["conditionsOut"].sum { flags.fetch(_1) }, kanji_stem:)
+                     conditions_out: rule["conditionsOut"].sum { flags.fetch(_1) }, kanji_stem:,
+                     not_after: rule["notAfter"]&.map { transform_id(_1) }&.freeze)
           end
           Transform.new(id: -id, name: -transform["name"], rules: rules.freeze, position:)
         end.freeze

@@ -42,6 +42,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   kanji and at least two characters. A Yomitan-style transformer handed the
   rules must honour it. A na-adjective's そう uses it: 元気そう, 静かそう and
   便利そう deinflect, while かんそう does not read as かん plus そう.
+- A deinflection rule can refuse to follow a transform: with `"notAfter"` in
+  `Daidai::Deinflector.rules`, it never applies right after a rule of the
+  transforms it lists. A Yomitan-style transformer handed the rules must
+  honour it. 〜てくる uses it to never follow a bare continuative, which read
+  こうてき as こう and かいてき as かく.
 - `Daidai::Deinflector.rules`: the merged deinflection rules as a frozen Hash
   in the shape of Yomitan's `japanese-transforms`, to hand to a Yomitan-style
   transformer elsewhere.

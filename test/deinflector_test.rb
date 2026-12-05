@@ -188,7 +188,17 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-ます -ざるを得ない], chain("行かざるを得ません", "行く")
   end
 
-  # いたす, humble する, after a continuative or a suru noun.
+  # 〜てくる never follows a bare continuative, so a kana word in てき is not
+  # read as a て-form; its own forms still deinflect.
+  def test_te_kuru_does_not_follow_a_bare_continuative
+    { "こうてき" => "こう", "かいてき" => "かく", "してき" => "する" }.each do |surface, base|
+      refute(Daidai.deinflect(surface).any? { _1.term == base && _1.inflections.include?("-てくる") }, surface)
+    end
+    assert_equal %w[-てくる -て], chain("持ってくる", "持つ")
+    assert_equal %w[-ます -てくる -て], chain("行ってきます", "行く")
+    assert_equal %w[-た -てくる -て], chain("帰ってきた", "帰る")
+  end
+
   def test_itasu_after_a_stem_or_a_suru_noun
     assert_equal %w[-ます -いたす], chain("待ちいたします", "待つ")
     assert_equal %w[-ます -いたす], chain("食べ致します", "食べる")

@@ -279,10 +279,13 @@ module Daidai
         description: "Progression away.\nUsage: attach いく to the て-form of a verb.",
         rules: te("いく", %w[v5])
       },
+      # Never after a bare continuative: through くる's き it read every kana
+      # word in てき as a verb's て-form (こうてき as こう, かいてき as かく),
+      # and 〜てき is not looked up alone.
       "-てくる" => {
         at: :end,
         description: "Progression toward.\nUsage: attach くる to the て-form of a verb.",
-        rules: te("くる", %w[vk])
+        rules: te("くる", %w[vk]).map { [ *_1, { not_after: %w[continuative] } ] }
       },
       # べき, がち and っぱなし make a nominal, so each takes the copula (読むべきだ,
       # 忘れがちだ), and がち, a na-adjective, takes に too.
@@ -647,7 +650,8 @@ module Daidai
         rows.map do |inflected, deinflected, conditions_in, conditions_out, *rest|
           options = rest.last.is_a?(Hash) ? rest.pop : {}
           { "type" => rest.first || "suffix", "conditionsIn" => conditions_in, "conditionsOut" => conditions_out,
-            "inflected" => inflected, "deinflected" => deinflected, "stem" => options[:stem] }.compact
+            "inflected" => inflected, "deinflected" => deinflected, "stem" => options[:stem],
+            "notAfter" => options[:not_after] }.compact
         end
       end
 
