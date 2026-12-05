@@ -180,7 +180,7 @@ module Daidai
       "-てもらう" => "having someone do (-temorau)", "-ていただく" => "having someone do, humble (-teitadaku)",
       "-てください" => "polite request (-tekudasai)", "-てほしい" => "wanting someone to (-tehoshii)",
       "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "unable to (-kaneru)",
-      "-得る" => "can (-uru)", "-いたす" => "humble (-itasu)",
+      "-得る" => "can (-uru)", "-いたす" => "humble (-itasu)", "-ざるを得ない" => "cannot help but (-zaru o enai)",
       "-かねない" => "might well (-kanenai)"
     }.freeze
 

@@ -40,6 +40,14 @@ module Daidai
                   [ "じ", "ずる", "vz" ], [ "し", "する", "vs" ], [ "為", "為る", "vs" ], [ "こ", "くる", "vk" ],
                   [ "来", "来る", "vk" ], [ "來", "來る", "vk" ] ].freeze
 
+    # The stem each verb class puts before ざる (classical ず's attributive),
+    # with its dictionary ending and class.
+    ZARU_STEMS = [ [ "", "る", "v1" ], [ "か", "く", "v5" ], [ "が", "ぐ", "v5" ], [ "さ", "す", "v5" ],
+                   [ "さ", "する", "vs-s" ], [ "た", "つ", "v5" ], [ "な", "ぬ", "v5" ], [ "ば", "ぶ", "v5" ],
+                   [ "ま", "む", "v5" ], [ "ら", "る", "v5" ], [ "わ", "う", "v5" ], [ "は", "う", "v5" ],
+                   [ "ぜ", "ずる", "vz" ], [ "せ", "する", "vs" ], [ "為", "為る", "vs" ], [ "こ", "くる", "vk" ],
+                   [ "来", "来る", "vk" ], [ "來", "來る", "vk" ] ].freeze
+
     # `auxiliary` after the て-form, in both its て and で shapes (読んでみる).
     def self.te(auxiliary, conditions_in)
       [ [ "て#{auxiliary}", "て", conditions_in, %w[-て] ], [ "で#{auxiliary}", "で", conditions_in, %w[-て] ] ]
@@ -421,6 +429,17 @@ module Daidai
       },
       # Not the negative of -かねる, which would read "cannot not". Its own
       # rule is one step, so it outranks [negative, -かねる] on chain length.
+      # 行かざるを得ない and its spellings, with or without を, in ない or ぬ,
+      # reach the verb in one step, so the chain does not read as two
+      # negatives.
+      "-ざるを得ない" => {
+        at: :end,
+        description: "Cannot help but: ざる, the classical negative, with を得ない (得ぬ), \"cannot get\".",
+        rules: ZARU_STEMS.product(%w[を得 をえ 得 え]).flat_map do |(stem, ending, condition), get|
+          [ [ "#{stem}ざる#{get}ない", ending, %w[adj-i], [ condition ] ],
+            [ "#{stem}ざる#{get}ぬ", ending, [], [ condition ] ] ]
+        end
+      },
       # 待ちいたします, お願いいたします. A bare stem before になる is left out:
       # over JMdict's writings it read 頼りになる as 頼る and 代わりになる as
       # 代わる, 78 such readings, nearly all wrong.
@@ -458,7 +477,9 @@ module Daidai
           [ "いです", "い", [], %w[adj-i] ],
           [ "かったです", "かった", [], %w[-た] ],
           # でしょう is だろう made polite.
-          [ "でしょう", "だろう", [], %w[-だろう] ]
+          [ "でしょう", "だろう", [], %w[-だろう] ],
+          # 行かざるを得ません: ざるを得ない made polite.
+          *%w[を得 をえ 得 え].map { [ "ざる#{_1}ません", "ざる#{_1}ない", %w[-ません], %w[adj-i] ] }
         ] },
         # The honorific verbs' ます forms as suffixes, so they also follow a
         # word (読んでくださいます, でございます). Upstream's match the bare verb

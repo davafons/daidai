@@ -164,6 +164,15 @@ class DeinflectorTest < Minitest::Test
     assert accepted?("良くさせる", "良い", "adj-ix")
   end
 
+  # ざるを得ない in each spelling, back to the verb in one step.
+  def test_zaru_o_enai
+    { "やらざるを得ぬ" => "やる", "やらざるえぬ" => "やる", "闘わざるをえなかった" => "闘う", "闘わざる得なかった" => "闘う",
+      "せざるを得ない" => "する", "食べざるを得ない" => "食べる" }.each do |surface, verb|
+      assert_equal "-ざるを得ない", shortest(surface, verb)&.inflections&.last, surface
+    end
+    assert_equal %w[-ます -ざるを得ない], chain("行かざるを得ません", "行く")
+  end
+
   # いたす, humble する, after a continuative or a suru noun.
   def test_itasu_after_a_stem_or_a_suru_noun
     assert_equal %w[-ます -いたす], chain("待ちいたします", "待つ")

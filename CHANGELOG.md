@@ -24,6 +24,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `-得る`, labelled `can (-uru)`: 起こりうる, 考え得る, 為し得る and
   考え得なかった deinflect. The kana える (考ええる) does not: after a stem it
   read 見える as 見る and 教える as 押す.
+- `-ざるを得ない`, labelled `cannot help but (-zaru o enai)`: 行かざるを得ない
+  and its spellings (をえない, 得ない, えない, and 得ぬ for ない) reach the verb
+  in one step, as do their past and polite forms (闘わざるを得なかった,
+  行かざるを得ません).
 - `-いたす`, labelled `humble (-itasu)`: いたす (致す), humble する, after a
   verb's continuative or a suru noun, so 待ちいたします, 食べ致します and
   お願いいたします deinflect.

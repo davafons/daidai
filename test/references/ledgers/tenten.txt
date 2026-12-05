@@ -5,10 +5,6 @@ misses ご座います -> ご座る	# deinflects ござる	# verdict: daidai lac
 misses ご座いません -> ご座る	# deinflects ござる	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
 misses ご座いませんでした -> ご座る	# deinflects ござる	# verdict: daidai lacks it: honorific verbs as auxiliaries and their ます forms have no rule
 misses しえる -> する	# deinflects -得る	# verdict: daidai leaves it out: a kana える after the continuative read 見える as 見る and 支援 as する; うる and 得る deinflect
-misses やらざるえぬ -> やる	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
-misses やらざるをえぬ -> やる	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
-misses やらざるを得ぬ -> やる	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
-misses やらざる得ぬ -> やる	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
 misses 到着になります -> 到着	# deinflects になる as respectful speech	# verdict: daidai leaves it out: a bare stem before になる read 頼りになる as 頼る and 代わりになる as 代わる (78 such readings over JMdict), so the stem needs its お or ご
 misses 愛せ -> 愛する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
 misses 愛せば -> 愛する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
@@ -24,10 +20,6 @@ misses 走ッた -> 走る	# deinflects kana variations	# verdict: out of scope:
 misses 走ッタ -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
 misses 走リマす -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
 misses 走リマス -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
-misses 闘わざるえなかった -> 闘う	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
-misses 闘わざるをえなかった -> 闘う	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
-misses 闘わざるを得なかった -> 闘う	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
-misses 闘わざる得なかった -> 闘う	# deinflects ざるを得ない	# verdict: daidai lacks it: 〜ざるを得ない spans the particle を, and no rule reaches it
 reaches 見させさせる -> 見る	# does NOT allow duplicates in the reason chain	# verdict: design difference: daidai, like Yomitan, allows a repeated step; 10ten does not
 reaches 見させてさせる -> 見る	# does NOT allow duplicates in the reason chain	# verdict: design difference: daidai, like Yomitan, allows a repeated step; 10ten does not
 reaches 見ていている -> 見る	# does NOT allow duplicates in the reason chain	# verdict: design difference: daidai, like Yomitan, allows a repeated step; 10ten does not
