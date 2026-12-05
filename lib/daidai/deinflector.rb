@@ -181,19 +181,25 @@ module Daidai
       "-てもらう" => "having someone do (-temorau)", "-ていただく" => "having someone do, humble (-teitadaku)",
       "-てください" => "polite request (-tekudasai)", "-てほしい" => "wanting someone to (-tehoshii)",
       "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "unable to (-kaneru)",
-      "-得る" => "can (-uru)", "-いたす" => "humble (-itasu)", "-ざるを得ない" => "cannot help but (-zaru o enai)",
+      "-得る" => "can (-uru)", "お〜になる" => "honorific (o-...-ni naru)", "お〜する" => "humble (o-...-suru)",
+      "お〜ください" => "honorific request (o-...-kudasai)", "お〜" => "honorific prefix (o-)",
+      "-いたす" => "humble (-itasu)", "-ざるを得ない" => "cannot help but (-zaru o enai)",
       "-かねない" => "might well (-kanenai)"
     }.freeze
 
-    # One rule of a transform: an inflected suffix (or whole word) and what
-    # replaces it, gated by the grammatical conditions on each side. A rule
-    # with `kanji_stem` applies only where what it leaves has a kanji and at
-    # least two characters ("stem": "kanji" in the rules); one with
+    # One rule of a transform: an inflected suffix (or whole word, or prefix)
+    # and what replaces it, gated by the grammatical conditions on each side.
+    # A rule with `kanji_stem` applies only where what it leaves has a kanji
+    # and at least two characters ("stem": "kanji" in the rules); one with
     # `not_after` never applies right after a rule of those transforms
     # ("notAfter").
     Rule = Data.define(:type, :inflected, :deinflected, :conditions_in, :conditions_out, :kanji_stem, :not_after) do
       def apply(text)
-        type == :whole_word ? deinflected : text[0, text.length - inflected.length] + deinflected
+        case type
+        when :whole_word then deinflected
+        when :prefix then deinflected + text[inflected.length..]
+        else text[0, text.length - inflected.length] + deinflected
+        end
       end
     end
 
@@ -217,7 +223,7 @@ module Daidai
       # keep only `dictionary_form?` candidates.
       def deinflect(text)
         reach(-text.to_s)
-          .reject { |form| form.trace.empty? || form.text.empty? }
+          .reject { |form| form.trace.empty? || form.text.empty? || half_form?(form.conditions) }
           .map { |form| to_deinflection(form) }
           .uniq { |d| [ d.term, d.inflections, d.word_classes, d.base_surface ] }
       end
@@ -246,7 +252,11 @@ module Daidai
         while i < results.length
           current = results[i]
           candidates(current.text).each do |transform, rule_index, rule|
-            next unless current.conditions.zero? || current.conditions.anybits?(rule.conditions_in)
+            # A prefix rule waits for the condition its suffix left; it never
+            # fires on the surface.
+            next unless (current.conditions.zero? && rule.type != :prefix) ||
+                        current.conditions.anybits?(rule.conditions_in)
+
             next if rule.not_after&.include?(current.trace.first&.transform)
 
             step = Step.new(transform: transform.id, rule_index:, text: current.text)
@@ -270,16 +280,32 @@ module Daidai
         1.upto([ text.length, MAX_SUFFIX ].min) do |length|
           found.concat(SUFFIXES.fetch(text[-length..], EMPTY))
         end
+        prefixed = false
+        (PREFIX_HEADS.include?(text[0]) ? PREFIX_RULES : EMPTY).each do |prefix, rules|
+          next unless text.length > prefix.length && text.start_with?(prefix)
+
+          prefixed = true
+          found.concat(rules)
+        end
+        # The suffix half of a circumfix needs its prefix in front.
+        if prefixed
+          1.upto([ text.length, MAX_AWAITING ].min) { |length| found.concat(AWAITING.fetch(text[-length..], EMPTY)) }
+        end
         found.sort_by! { |transform, rule_index, _rule| [ transform.position, rule_index ] } if found.size > 1
         found
       end
+
+      # A stem whose conditions are all ones a prefix waits for (待つ left by
+      # お〜する from 待ちいたします) is half a form, not a candidate.
+      def half_form?(conditions) = conditions.nonzero? && conditions.nobits?(NOT_AWAITING)
 
       def to_deinflection(form)
         Deinflection.new(
           term: form.text,
           # trace is newest-first (innermost rule first); reverse so the names
-          # read from the surface form inward to the dictionary form.
-          inflections: form.trace.reverse.map { |step| TRANSFORMS_BY_ID.fetch(step.transform).name },
+          # read from the surface form inward to the dictionary form. A prefix
+          # step completes its suffix's name (お〜になる), so it adds none.
+          inflections: form.trace.reverse.filter_map { |step| NAMES[step.transform] },
           dictionary_form: form.conditions.anybits?(DICTIONARY_MASK),
           base_surface: form.trace.first&.text,
           word_classes: WORD_CLASSES.fetch(form.conditions)
@@ -310,17 +336,28 @@ module Daidai
         flags.freeze
       end
 
+      # The conditions a prefix rule waits for. A suffix rule that leaves only
+      # those is the first half of a circumfix (:awaiting), tried only on text
+      # that starts with a prefix.
+      def awaiting_mask(flags)
+        DATA["transforms"].values.flat_map { _1["rules"] }.select { _1["type"] == "prefix" }
+                          .flat_map { _1["conditionsIn"] }.uniq.sum { flags.fetch(_1) }
+      end
+
       def transform_id(id)
         DATA["transforms"].key?(id) or raise Error, "Unknown transform in notAfter: #{id}"
         -id
       end
 
       def build_transforms(flags)
+        awaiting = awaiting_mask(flags)
         DATA["transforms"].each_with_index.map do |(id, transform), position|
           rules = transform["rules"].map do |rule|
-            type = { "suffix" => :suffix, "wholeWord" => :whole_word }.fetch(rule["type"]) do
+            type = { "suffix" => :suffix, "wholeWord" => :whole_word, "prefix" => :prefix }.fetch(rule["type"]) do
               raise Error, "Unknown deinflection rule type: #{rule["type"]}"
             end
+            out = rule["conditionsOut"].sum { flags.fetch(_1) }
+            type = :awaiting if type == :suffix && out.nonzero? && out.nobits?(~awaiting)
             kanji_stem = case rule["stem"]
                          when nil then false
                          when "kanji" then true
@@ -328,8 +365,7 @@ module Daidai
                          end
             Rule.new(type:, inflected: -rule["inflected"], deinflected: -rule["deinflected"],
                      conditions_in: rule["conditionsIn"].sum { flags.fetch(_1) },
-                     conditions_out: rule["conditionsOut"].sum { flags.fetch(_1) }, kanji_stem:,
-                     not_after: rule["notAfter"]&.map { transform_id(_1) }&.freeze)
+                     conditions_out: out, kanji_stem:, not_after: rule["notAfter"]&.map { transform_id(_1) }&.freeze)
           end
           Transform.new(id: -id, name: -transform["name"], rules: rules.freeze, position:)
         end.freeze
@@ -354,7 +390,21 @@ module Daidai
     TRANSFORMS_BY_ID = TRANSFORMS.to_h { [ _1.id, _1 ] }.freeze
     SUFFIXES = index(:suffix)
     WHOLE_WORD = index(:whole_word)
+    PREFIXES = index(:prefix)
+    AWAITING = index(:awaiting)
+    PREFIX_RULES = PREFIXES.to_a.freeze
     MAX_SUFFIX = SUFFIXES.keys.map(&:length).max
+    MAX_AWAITING = AWAITING.keys.map(&:length).max || 0
+    # The first characters of the prefixes, so text that cannot carry one
+    # skips the scan.
+    PREFIX_HEADS = PREFIXES.keys.to_set { _1[0] }.freeze
+    # Every condition but those a prefix waits for.
+    NOT_AWAITING = CONDITION_FLAGS.values.reduce(0, :|) & ~awaiting_mask(CONDITION_FLAGS)
+    # Each transform's name, or nil for a transform of prefix rules, whose
+    # step completes its suffix's name (お〜になる) and adds none.
+    NAMES = TRANSFORMS.to_h do |transform|
+      [ transform.id, (transform.name unless transform.rules.all? { _1.type == :prefix }) ]
+    end.freeze
     EMPTY = [].freeze
     KANJI_STEM = /\A(?=.*\p{Han}).{2,}\z/
     # The dictionary-form word classes each reachable condition mask names. A
@@ -366,6 +416,7 @@ module Daidai
       [ mask, classes.keys.map(&:-@).freeze ]
     end.freeze
     private_constant :DATA, :CONDITION_FLAGS, :DICTIONARY_MASK, :TRANSFORMS, :TRANSFORMS_BY_ID, :SUFFIXES, :WHOLE_WORD,
-                     :MAX_SUFFIX, :EMPTY, :KANJI_STEM, :WORD_CLASSES
+                     :PREFIXES, :PREFIX_RULES, :AWAITING, :MAX_SUFFIX, :MAX_AWAITING, :PREFIX_HEADS, :NOT_AWAITING,
+                     :NAMES, :EMPTY, :KANJI_STEM, :WORD_CLASSES
   end
 end

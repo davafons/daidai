@@ -47,6 +47,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   transforms it lists. A Yomitan-style transformer handed the rules must
   honour it. 〜てくる uses it to never follow a bare continuative, which read
   こうてき as こう and かいてき as かく.
+- お〜になる, お〜する (and いたす) and お〜ください, labelled `honorific
+  (o-...-ni naru)`, `humble (o-...-suru)` and `honorific request
+  (o-...-kudasai)`, with お, 御 or ご: お読みになる, お待ちいたしました,
+  お待ちください, ご説明になります, ご説明します and ご確認ください reach the
+  verb or suru noun. They take a new rule type, `"type": "prefix"`: the suffix
+  leaves a stem awaiting its prefix (conditions `o-v1`, `o-v5`, `o-vs`), and a
+  prefix rule fires only on that condition, never on the surface, and adds no
+  name to the chain. So neither half reads alone: 頼りになる is not 頼る, and
+  お茶 is not 茶. Nor do the circumfix suffixes follow a bare continuative,
+  -ん or -そう (`"notAfter"`), which read おかえし as かえる. A Yomitan-style
+  transformer handed the rules must honour the prefix type.
 - `Daidai::Deinflector.rules`: the merged deinflection rules as a frozen Hash
   in the shape of Yomitan's `japanese-transforms`, to hand to a Yomitan-style
   transformer elsewhere.

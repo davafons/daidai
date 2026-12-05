@@ -199,6 +199,34 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -てくる -て], chain("帰ってきた", "帰る")
   end
 
+  # お〜になる, お〜する (いたす) and お〜ください, with お, 御 or ご: the
+  # suffix leaves a stem waiting for its prefix, and the prefix step adds no
+  # name to the chain.
+  def test_o_circumfixes
+    { "お読みになる" => [ "読む", %w[お〜になる] ], "お読みになりました" => [ "読む", %w[-た -ます お〜になる] ],
+      "お待ちします" => [ "待つ", %w[-ます お〜する] ], "お待ちいたしました" => [ "待つ", %w[-た -ます お〜する] ],
+      "お待ちください" => [ "待つ", %w[お〜ください] ], "御待ちください" => [ "待つ", %w[お〜ください] ],
+      "お食べになる" => [ "食べる", %w[お〜になる] ], "ご説明になります" => [ "説明", %w[-ます お〜になる] ],
+      "ご説明します" => [ "説明", %w[-ます お〜する] ], "ご確認ください" => [ "確認", %w[お〜ください] ],
+      "お洗いにならないでください" => [ "洗う", %w[-てください -ないで お〜になる] ] }.each do |surface, (base, chain)|
+      assert_equal chain, shortest(surface, base)&.inflections, surface
+    end
+    assert_equal [ "honorific (o-...-ni naru)" ], shortest("お読みになる", "読む").labels
+    assert accepted?("ご説明します", "説明", "vs")
+  end
+
+  # Neither half of a circumfix reads alone: a bare stem before になる is not
+  # an honorific (頼りになる), and お never comes off the surface itself. Nor
+  # does a bare continuative of する complete one (おかえし is not かえる).
+  def test_o_circumfix_halves_do_not_read_alone
+    refute(Daidai.deinflect("頼りになる").any? { _1.term == "頼る" })
+    refute(Daidai.deinflect("読みになります").any? { _1.term == "読む" })
+    refute(Daidai.deinflect("お茶").any? { _1.term == "茶" })
+    refute(Daidai.deinflect("お読む").any? { _1.term == "読む" })
+    refute(Daidai.deinflect("おかえし").any? { _1.term == "かえる" })
+  end
+
+  # いたす, humble する, after a continuative or a suru noun.
   def test_itasu_after_a_stem_or_a_suru_noun
     assert_equal %w[-ます -いたす], chain("待ちいたします", "待つ")
     assert_equal %w[-ます -いたす], chain("食べ致します", "食べる")

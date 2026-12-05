@@ -48,6 +48,19 @@ module Daidai
                    [ "ぜ", "ずる", "vz" ], [ "せ", "する", "vs" ], [ "為", "為る", "vs" ], [ "こ", "くる", "vk" ],
                    [ "来", "来る", "vk" ], [ "來", "來る", "vk" ] ].freeze
 
+    # `suffix` after an ichidan or godan continuative or a suru noun, leaving
+    # the stem with the condition its お or ご prefix waits for: お待ち +
+    # suffix leaves お待つ (o-v5), ご説明 + suffix leaves ご説明 (o-vs).
+    # None follows a bare continuative, -ん or -そう: お〜し, お〜せん and
+    # お〜しそう are not looked up alone, and through them any word ending
+    # in し read as a humble form (おかえし as かえる).
+    def self.awaiting_prefix(suffix, conditions_in)
+      verbs = continuative(suffix, conditions_in).filter_map do |inflected, ending, ins, (condition)|
+        [ inflected, ending, ins, [ "o-#{condition}" ] ] if %w[v1 v5].include?(condition)
+      end
+      (verbs + [ [ suffix, "", conditions_in, %w[o-vs] ] ]).map { [ *_1, { not_after: %w[continuative -ん -そう] } ] }
+    end
+
     # `auxiliary` after the て-form, in both its て and で shapes (読んでみる).
     def self.te(auxiliary, conditions_in)
       [ [ "て#{auxiliary}", "て", conditions_in, %w[-て] ], [ "で#{auxiliary}", "で", conditions_in, %w[-て] ] ]
@@ -84,7 +97,13 @@ module Daidai
       # ない as ある's negative, left by the forms of it that are ある's
       # (なかった, なくて, なければ), so ない reaches ある only from them: an
       # adjective's なき, なげ or なさ, or kansai へん, stops at ない.
-      "-ない" => { name: "Negative ない of ある", at: :end, dictionary_form: false }
+      "-ない" => { name: "Negative ない of ある", at: :end, dictionary_form: false },
+      # What お〜になる, お〜する and お〜ください leave before their prefix
+      # goes: a stem that is a verb or a suru noun only once お or ご is gone,
+      # so a bare stem (頼りになる) never reads as one.
+      "o-v1" => { name: "Ichidan stem awaiting its お", at: :end, dictionary_form: false },
+      "o-v5" => { name: "Godan stem awaiting its お", at: :end, dictionary_form: false },
+      "o-vs" => { name: "Suru noun awaiting its お or ご", at: :end, dictionary_form: false }
     }.freeze
 
     TRANSFORMS = {
@@ -446,8 +465,35 @@ module Daidai
         description: "Cannot bring oneself to.\nUsage: attach かねる to the continuative form (連用形).",
         rules: continuative("かねる", %w[v1])
       },
-      # Not the negative of -かねる, which would read "cannot not". Its own
-      # rule is one step, so it outranks [negative, -かねる] on chain length.
+      # お読みになる, お待ちする, お待ちください and their ご forms (ご説明に
+      # なる). Each suffix leaves a stem awaiting its prefix, and the prefix
+      # transform below takes the お or ご off; neither half reads alone.
+      "お〜になる" => {
+        at: :end,
+        description: "Honorific: お (or ご before a suru noun) and the continuative (連用形) with になる.",
+        rules: awaiting_prefix("になる", %w[v5])
+      },
+      "お〜する" => {
+        at: :end,
+        description: "Humble: お (or ご before a suru noun) and the continuative (連用形) with する or いたす.",
+        rules: awaiting_prefix("する", %w[vs]) + awaiting_prefix("いたす", %w[v5]) + awaiting_prefix("致す", %w[v5])
+      },
+      "お〜ください" => {
+        at: :end,
+        description: "Honorific request: お (or ご before a suru noun) and the continuative (連用形) with ください.",
+        rules: awaiting_prefix("ください", []) + awaiting_prefix("下さい", [])
+      },
+      # The prefix of the three above. A prefix rule fires only on the
+      # condition its suffix left, never on the surface, and its step adds no
+      # name to the chain: お読みになる reads as [お〜になる].
+      "お〜" => {
+        at: :end,
+        description: "The お or ご of an honorific or humble form, taken off once its suffix has gone.",
+        rules: [ [ "お", "", %w[o-v1], %w[v1], "prefix" ], [ "お", "", %w[o-v5], %w[v5], "prefix" ],
+                 [ "お", "", %w[o-vs], %w[vs-noun], "prefix" ], [ "御", "", %w[o-v1], %w[v1], "prefix" ],
+                 [ "御", "", %w[o-v5], %w[v5], "prefix" ], [ "御", "", %w[o-vs], %w[vs-noun], "prefix" ],
+                 [ "ご", "", %w[o-vs], %w[vs-noun], "prefix" ] ]
+      },
       # 行かざるを得ない and its spellings, with or without を, in ない or ぬ,
       # reach the verb in one step, so the chain does not read as two
       # negatives.
@@ -461,13 +507,16 @@ module Daidai
       },
       # 待ちいたします, お願いいたします. A bare stem before になる is left out:
       # over JMdict's writings it read 頼りになる as 頼る and 代わりになる as
-      # 代わる, 78 such readings, nearly all wrong.
+      # 代わる, 78 such readings, nearly all wrong, so になる takes its stem
+      # only with the お or ご in front (お〜になる).
       "-いたす" => {
         at: :end,
         description: "Humble: the continuative (連用形) or a suru noun with いたす (致す) for する.",
         rules: continuative("いたす", %w[v5]) + continuative("致す", %w[v5]) +
                [ [ "いたす", "", %w[v5], %w[vs-noun] ], [ "致す", "", %w[v5], %w[vs-noun] ] ]
       },
+      # Not the negative of -かねる, which would read "cannot not". Its own
+      # rule is one step, so it outranks [negative, -かねる] on chain length.
       "-かねない" => {
         at: :end,
         description:

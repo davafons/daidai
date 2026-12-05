@@ -38,6 +38,14 @@ class TransformsTest < Minitest::Test
     assert_nil Daidai::Deinflector.rules["transforms"]["-た"]["rules"].first["stem"]
   end
 
+  # The prefix rules wait for a condition, so a transformer elsewhere can tell
+  # them from suffix rules and gate them the same way.
+  def test_prefix_rules_wait_for_their_suffix
+    rules = Daidai::Deinflector.rules["transforms"]["お〜"]["rules"]
+
+    assert(rules.all? { _1["type"] == "prefix" && _1["conditionsIn"].all? { |c| c.start_with?("o-") } })
+  end
+
   def test_withdrawing_a_rule_upstream_no_longer_has_fails_the_merge
     upstream = JSON.parse(File.read(Daidai::Transforms::FILE))
     upstream["transforms"]["volitional"]["rules"].reject! { _1["inflected"] == "らう" }
