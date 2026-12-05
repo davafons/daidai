@@ -119,8 +119,7 @@ v5aru conditional negative polite 1  14/14	# e.g. くださいませんでした
 v5aru conditional polite 1  7/14	# e.g. 為さいましたら, らっしゃいましたら, おいでなさいましたら
 v5aru imperative 1  1/14	# e.g. らっしゃい
 v5aru imperative negative 1  14/14	# e.g. くださるな, 下さるな, なさるな
-v5aru imperative negative polite 1  14/14	# e.g. くださいなさるな, 下さいなさるな, なさいなさるな
-v5aru imperative polite 1  14/14	# e.g. くださいなさい, 下さいなさい, なさいなさい
+v5aru imperative polite 1  14/14	# e.g. くださいませ, 下さいませ, なさいませ
 v5aru non_past negative polite 1  7/14	# e.g. 為さいません, らっしゃいません, おいでなさいません
 v5aru non_past polite 1  7/14	# e.g. 為さいます, らっしゃいます, おいでなさいます
 v5aru past negative polite 1  7/14	# e.g. 為さいませんでした, らっしゃいませんでした, おいでなさいませんでした

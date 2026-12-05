@@ -885,9 +885,8 @@ volitional polite 1		くださいましょう
 volitional negative 1		くださるまい
 volitional negative polite 1		くださいますまい
 imperative 1		ください
-imperative polite 1		くださいなさい
+imperative polite 1		くださいませ
 imperative negative 1		くださるな
-imperative negative polite 1		くださいなさるな
 conditional 1		くださったら
 conditional polite 1		くださいましたら
 conditional negative 1		くださらなかったら

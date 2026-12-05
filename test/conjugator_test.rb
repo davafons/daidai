@@ -116,6 +116,15 @@ class ConjugatorTest < Minitest::Test
     assert_equal "なさい", text("なさる", "v5aru", :stem)
   end
 
+  # Their polite imperative is ませ (日本国語大辞典「ます」), not なさい after the
+  # い stem (くださいなさい).
+  def test_aru_honorifics_take_mase_as_their_polite_imperative
+    assert_equal "くださいませ", text("くださる", "v5aru", :imperative, polite: true)
+    assert_equal "いらっしゃいませ", text("いらっしゃる", "v5aru", :imperative, polite: true)
+    assert_nil Daidai.conjugate("なさる", "v5aru").imperative(negative: true, polite: true)
+    assert_equal "なさるな", text("なさる", "v5aru", :imperative, negative: true)
+  end
+
   def test_ichidan_taberu
     assert_equal "食べない", text("食べる", "v1", :non_past, negative: true)
     assert_equal "食べて", text("食べる", "v1", :te)

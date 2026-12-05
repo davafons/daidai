@@ -24,7 +24,8 @@ module Daidai
     # `rake daidai:check_resources` green) while daidai still emits the right
     # form. Keyed by JMdict code + [conj_id, negative?, polite?, onum] so a
     # pos-id renumber upstream can't silently misapply the fix; each value is
-    # the whole row as it should read, added when upstream has none.
+    # the whole row as it should read, added when upstream has none, or nil to
+    # drop the cell.
     #
     #   • v5u negative conditional (買う → 買わなかったら): upstream conjo.csv stores
     #     "わかったら", dropping the な. Every other class has this cell right
@@ -44,6 +45,10 @@ module Daidai
     #   • The -aru honorifics' continuative: upstream has only い, which they
     #     take before ます and as the imperative. Elsewhere it is the regular
     #     り (おっしゃりたい, なさりながら); Wiktionary lists both.
+    #   • The -aru honorifics' polite imperative: upstream builds くださいなさい
+    #     and くださいなさるな. 日本国語大辞典「ます」 gives these verbs the
+    #     imperative ませ (くださいませ, なさいませ). No source gives a negative
+    #     for that cell, so it goes.
     CONJO_ERRATA = {
       [ "v5u", 11, true, false, 1 ] => { stem: 1, okuri: "わなかったら" },
       [ "vs-s", 1, true, false, 2 ] => { stem: 1, okuri: "ない", euphr: "し" },
@@ -63,6 +68,8 @@ module Daidai
       [ "vk", 10, false, true, 1 ] => { stem: 1, okuri: "なさい", euphr: "き" },
       [ "vk", 10, true, true, 1 ] => { stem: 1, okuri: "なさるな", euphr: "き" },
       [ "v5aru", 13, false, false, 2 ] => { stem: 1, okuri: "り" },
+      [ "v5aru", 10, false, true, 1 ] => { stem: 1, okuri: "いませ" },
+      [ "v5aru", 10, true, true, 1 ] => nil,
       **GODAN_I_ROW.to_h { |code, kana| [ [ code, 9, true, true, 1 ], { stem: 1, okuri: "#{kana}ますまい" } ] }
     }.freeze
 
@@ -109,7 +116,8 @@ module Daidai
         end
         CONJO_ERRATA.each do |(code, conj, neg, fml, onum), row|
           pos_id = pos_ids[code] or next
-          table[[ pos_id, conj, neg, fml, onum ].freeze] = Okurigana.new(**row)
+          key = [ pos_id, conj, neg, fml, onum ].freeze
+          row ? table[key] = Okurigana.new(**row) : table.delete(key)
         end
         removed = CONJO_REMOVED.filter_map { |code, conj, onum| [ pos_ids[code], conj, onum ] if pos_ids[code] }
         table.reject { |(pos_id, conj, _neg, _fml, onum), _row| removed.include?([ pos_id, conj, onum ]) }.freeze
