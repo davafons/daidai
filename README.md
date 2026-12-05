@@ -18,14 +18,15 @@ verb.te                          # => 書いて
 verb.non_past(negative: true)    # => 書かない
 verb.polite.negative.past        # => 書きませんでした   (fluent, and chainable)
 
-# Don't know the part of speech? Let kabosu (Sudachi) resolve it, even from an
-# already-inflected word:
-Daidai.conjugate("食べている").word   # => "食べる"
+# Don't know the part of speech? Resolve it with a Sudachi tokenizer, even
+# from an already-inflected word:
+Daidai::Sudachi.new(tokenizer).conjugate("食べている").word   # => "食べる"
 ```
 
 ## Installation
 
-- Ruby >= 3.1
+- Ruby >= 3.2
+- No dependencies
 
 Add to your Gemfile:
 
@@ -136,43 +137,34 @@ Daidai.conjugatable?(["n", "v1"])      # => true   - first conjugatable code win
 
 When `pos` is an array, `Daidai.conjugate` likewise picks the first conjugatable code.
 
-## Conjugate by word alone (optional)
+## Conjugate by word alone, with Sudachi
 
-Don't have the part of speech? Omit it, and Daidai uses the optional [`kabosu`](https://github.com/davafons/kabosu) gem (Ruby bindings for the [Sudachi](https://github.com/WorksApplications/sudachi.rs) morphological analyzer) to resolve the dictionary form, POS and reading from any input, **including inflected ones**:
-
-```ruby
-Daidai.conjugate("食べている").word   # => "食べる"   (progressive → its dictionary verb)
-Daidai.conjugate("行った").word       # => "行く"     (irregular v5k-s, correctly identified)
-Daidai.conjugate("高くない").word     # => "高い"     (negative adjective → adj-i)
-Daidai.conjugate("勉強した").word     # => "勉強"     (noun + する → vs)
-Daidai.conjugate("猫")               # => nil        (not conjugatable)
-```
-
-This resolves the word so you can conjugate it (forward inflection from a dictionary entry). To go the other way and *name* the inflection ("…is the progressive of…"), see [Deinflection](#deinflection-inflected-form-to-dictionary-form) below. For lemma lookup in a larger app you likely already have a tokenizer; this is a convenience for the conjugation use case.
-
-`kabosu` and a Sudachi dictionary are **not** dependencies of Daidai; the gem stays pure Ruby. Add them only if you want this path:
+Don't have the part of speech? `Daidai::Sudachi` resolves the dictionary form, POS and reading of any input, **including inflected ones**, with a [Sudachi](https://github.com/WorksApplications/sudachi.rs) tokenizer you hand it, such as one from the [`kabosu`](https://github.com/davafons/kabosu) gem:
 
 ```ruby
-# Gemfile
-gem "daidai"
-gem "kabosu"
+tokenizer = Kabosu::Dictionary.new(system_dict: Kabosu::Dictionary.path).tokenizer(mode: :c)
+sudachi = Daidai::Sudachi.new(tokenizer)
+
+sudachi.conjugate("食べている").word   # => "食べる"   (progressive → its dictionary verb)
+sudachi.conjugate("行った").word       # => "行く"     (irregular v5k-s, correctly identified)
+sudachi.conjugate("高くない").word     # => "高い"     (negative adjective → adj-i)
+sudachi.conjugate("勉強した").word     # => "勉強"     (noun + する → vs)
+sudachi.conjugate("猫")               # => nil        (not conjugatable)
+
+sudachi.resolve("来た")   # => #<data Daidai::Sudachi::Resolution word="来る", pos="vk", reading="くる">
 ```
 
-```sh
-bundle exec rake kabosu:install   # download a Sudachi dictionary (one-time)
-```
+The reading is the dictionary form's own, so 来た resolves to くる, not the き it is read with. `Daidai::Sudachi.jmdict_pos(part_of_speech, dictionary_form)` is the mapping on its own, for an app that already tokenizes.
 
-Without them, the POS-less path raises `Daidai::Kabosu::MissingDependency`. The escape hatch is always to pass the POS yourself, and then kabosu never loads:
+Daidai does not depend on kabosu or load it. The tokenizer is anything whose `tokenize` returns morphemes answering `surface`, `part_of_speech`, `dictionary_form` and `dictionary_form_morpheme`, as kabosu 0.7's do. A `Daidai::Sudachi` holds nothing but the tokenizer, so build it once beside the tokenizer and share both across threads.
 
-```ruby
-Daidai.conjugate("食べる", "v1")   # pure Ruby, no kabosu
-```
+This resolves the word so you can conjugate it (forward inflection from a dictionary entry). To go the other way and *name* the inflection ("…is the progressive of…"), see [Deinflection](#deinflection-inflected-form-to-dictionary-form) below.
 
 ## Deinflection (inflected form to dictionary form)
 
 `Daidai.deinflect` is the inverse of `conjugate`: give it an inflected surface
 form and it returns the dictionary form(s) it could come from, **naming each
-inflection** along the way. It is pure Ruby and offline, with no Sudachi/kabosu
+inflection** along the way. It is pure Ruby and offline, with no Sudachi
 needed, and it covers colloquial contractions (てる, ちゃう, とく, …):
 
 ```ruby
@@ -220,8 +212,8 @@ contraction around an irregular verb is not mistaken for a regularized form.
 This pairs naturally with a dictionary like JMdict: deinflect the query, look up
 each candidate `term`, validate its part of speech, and you have the lemma and the named
 inflection, without a morphological analyzer. (For a single authoritative lemma
-+ reading from arbitrary text, including full sentences, the kabosu path above is
-still the tool; the two are complementary.)
++ reading from arbitrary text, including full sentences, the Sudachi path above
+is still the tool; the two are complementary.)
 
 The rule set is ported from [Yomitan](https://github.com/yomidevs/yomitan)'s
 Japanese language transforms and is vendored as JSON under

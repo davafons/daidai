@@ -11,16 +11,32 @@ module Daidai
   #
   #   Daidai.deinflect("食べてる")   # candidate base forms, each with named inflections;
   #                                  # one is #<Daidai::Deinflection 食べる [-いる, -て]>
-  Deinflection = Struct.new(:term, :inflections, :dictionary_form, :word_classes, :base_surface, keyword_init: true) do
+  Deinflection = Data.define(:term, :inflections, :dictionary_form, :word_classes, :base_surface) do
+    def initialize(term:, inflections:, dictionary_form:, word_classes: [], base_surface: nil)
+      super(term: -term, inflections: inflections.map(&:-@).freeze, dictionary_form:,
+            word_classes: word_classes.map(&:-@).freeze, base_surface: base_surface && -base_surface)
+    end
+
     def dictionary_form? = dictionary_form
 
     def matches_pos?(pos_codes)
       Array(pos_codes).any? do |code|
-        next true if code.to_s == "vs" && Array(word_classes).include?("vs-noun")
+        next true if code.to_s == "vs" && word_classes.include?("vs-noun")
 
-        Array(word_classes).intersect?(classes_for(code.to_s)) && compatible_irregular_form?(code.to_s)
+        word_classes.intersect?(classes_for(code.to_s)) && compatible_irregular_form?(code.to_s)
       end
     end
+
+    # The inflections as friendly English labels for display (e.g. "-いる" =>
+    # "progressive", "-て" => "te-form"), via Deinflector.label. Localise these
+    # downstream (i18n) if your app is multilingual.
+    def labels = inflections.map { |name| Deinflector.label(name) }
+
+    def to_s = inflections.empty? ? term : "#{term} [#{inflections.join(", ")}]"
+
+    def inspect = "#<Daidai::Deinflection #{self}>"
+
+    private
 
     # The deinflection classes a JMdict code accepts. A vs-s verb also takes the
     # godan negative (愛さない), but only after its kanji: in kana, ださない is
@@ -36,7 +52,6 @@ module Daidai
       else [ code ]
       end
     end
-    private :classes_for
 
     def compatible_irregular_form?(code)
       return true unless base_surface && Deinflector::IRREGULAR_POS.include?(code) &&
@@ -45,16 +60,6 @@ module Daidai
       word = Daidai.conjugate(term, code)
       word&.any? { |form| form.text == base_surface }
     end
-    private :compatible_irregular_form?
-
-    # The inflections as friendly English labels for display (e.g. "-いる" =>
-    # "progressive", "-て" => "te-form"), via Deinflector.label. Localise these
-    # downstream (i18n) if your app is multilingual.
-    def labels = inflections.map { |name| Deinflector.label(name) }
-
-    def to_s = inflections.empty? ? term : "#{term} [#{inflections.join(", ")}]"
-
-    def inspect = "#<Daidai::Deinflection #{self}>"
   end
 
   # Rule-based Japanese deinflector: turns an inflected surface form back into its
@@ -66,9 +71,6 @@ module Daidai
   # resources/; the algorithm is a port of Yomitan's LanguageTransformer. Both are
   # GPL-3.0 — see NOTICE. Unlike Daidai's forward tables, these rules also cover
   # colloquial contractions (てる, ちゃう, とく, …).
-  #
-  # Unlike `Daidai.conjugate(word)`, this needs no Sudachi/kabosu — it is pure,
-  # offline, string-rule deinflection.
   module Deinflector
     DATA_FILE = File.expand_path("resources/japanese-transforms.json", __dir__)
     IRREGULAR_POS = %w[v5k-s v5u-s v5r-i v5aru v1-s adj-ix vs-s].freeze
@@ -129,24 +131,36 @@ module Daidai
       "-がち" => "tends to (-gachi)", "-っぱなし" => "left as it is (-ppanashi)", "-かねる" => "cannot (-kaneru)"
     }.freeze
 
-    # One deinflection rule: a test for the inflected form and how to undo it.
-    Rule = Struct.new(:is_inflected, :deinflect, :conditions_in, :conditions_out, keyword_init: true)
+    # One rule of a transform: an inflected suffix (or whole word) and what
+    # replaces it, gated by the grammatical conditions on each side.
+    Rule = Data.define(:type, :inflected, :deinflected, :conditions_in, :conditions_out) do
+      def apply(text)
+        type == :whole_word ? deinflected : text[0, text.length - inflected.length] + deinflected
+      end
+    end
 
-    # A named group of rules (one grammatical transformation, e.g. "negative").
-    Transform = Struct.new(:id, :name, :rules, :heuristic, keyword_init: true)
+    # A named group of rules (one grammatical transformation, e.g. "negative"),
+    # at its place in the declaration order.
+    Transform = Data.define(:id, :name, :rules, :position)
 
-    # An intermediate (or final) deinflected form during the search.
-    TransformedText = Struct.new(:text, :conditions, :trace, keyword_init: true)
+    # One step of a search path: the text a rule was applied to.
+    Step = Data.define(:transform, :rule_index, :text)
+
+    # A form reached during the search, with the steps that led to it, newest first.
+    Reached = Data.define(:text, :conditions, :trace)
+
+    DATA = JSON.parse(File.read(DATA_FILE)).freeze
 
     class << self
-      # Every deinflection candidate for `text`, faithful to the transformer: each
-      # term the rules can reach, with its named inflection chain. Excludes the
-      # trivial zero-transform identity. Callers with a dictionary look up each
-      # `term`; callers without one can keep only `dictionary_form?` candidates.
+      # Every deinflection candidate for `text`: each term the rules can reach,
+      # with its named inflection chain, in the order Yomitan's
+      # LanguageTransformer reaches them. Excludes the zero-transform identity.
+      # Callers with a dictionary look up each `term`; callers without one can
+      # keep only `dictionary_form?` candidates.
       def deinflect(text)
-        transform(text)
-          .reject { |t| t.trace.empty? || t.text.empty? }
-          .map { |t| to_deinflection(t) }
+        reach(-text.to_s)
+          .reject { |form| form.trace.empty? || form.text.empty? }
+          .map { |form| to_deinflection(form) }
           .uniq { |d| [ d.term, d.inflections, d.word_classes, d.base_surface ] }
       end
 
@@ -157,160 +171,122 @@ module Daidai
         LABELS.fetch(name.to_s, name.to_s)
       end
 
-      # The raw transformer output (a TransformedText per reachable form, including
-      # the identity). Mirrors Yomitan's LanguageTransformer#transform.
-      def transform(source_text)
-        results = [ TransformedText.new(text: source_text, conditions: 0, trace: []) ]
+      private
+
+      # A port of Yomitan's LanguageTransformer#transform: a breadth-first walk
+      # from the surface form, applying every rule whose inflected end matches
+      # and whose input conditions fit the conditions the last rule left.
+      def reach(source)
+        results = [ Reached.new(text: source, conditions: 0, trace: [].freeze) ]
         i = 0
         while i < results.length
           current = results[i]
-          transforms.each do |transform|
-            next unless transform.heuristic.match?(current.text)
+          candidates(current.text).each do |transform, rule_index, rule|
+            next unless current.conditions.zero? || current.conditions.anybits?(rule.conditions_in)
 
-            transform.rules.each_with_index do |rule, j|
-              next unless conditions_match?(current.conditions, rule.conditions_in)
-              next unless rule.is_inflected.match?(current.text)
-              next if cycle?(current.trace, transform.id, j, current.text)
+            step = Step.new(transform: transform.id, rule_index:, text: current.text)
+            next if current.trace.include?(step)
 
-              results << TransformedText.new(
-                text: rule.deinflect.call(current.text),
-                conditions: rule.conditions_out,
-                trace: [ { transform: transform.id, rule_index: j, text: current.text } ] + current.trace
-              )
-            end
+            results << Reached.new(text: rule.apply(current.text), conditions: rule.conditions_out,
+                                   trace: [ step, *current.trace ].freeze)
           end
           i += 1
         end
         results
       end
 
-      def reload!
-        @data = @condition_flags = @dictionary_mask = @transforms = @transforms_by_id = nil
+      # The rules whose inflected part `text` ends with (or equals), in the
+      # order the transforms and their rules are declared, which is the order
+      # Yomitan tries them in.
+      def candidates(text)
+        found = WHOLE_WORD.fetch(text, EMPTY).dup
+        1.upto([ text.length, MAX_SUFFIX ].min) do |length|
+          found.concat(SUFFIXES.fetch(text[-length..], EMPTY))
+        end
+        found.sort_by! { |transform, rule_index, _rule| [ transform.position, rule_index ] } if found.size > 1
+        found
       end
 
-      private
-
-      def to_deinflection(transformed)
+      def to_deinflection(form)
         Deinflection.new(
-          term: transformed.text,
-          # trace is newest-first (innermost rule first); reverse so the names read
-          # from the surface form inward to the dictionary form.
-          inflections: transformed.trace.reverse.map { |frame| transforms_by_id[frame[:transform]].name },
-          dictionary_form: transformed.conditions.anybits?(dictionary_mask),
-          base_surface: transformed.trace.first&.fetch(:text),
-          word_classes: data["conditions"].filter_map do |name, condition|
-            name if condition["isDictionaryForm"] && transformed.conditions.anybits?(condition_flags.fetch(name))
-          end.freeze
+          term: form.text,
+          # trace is newest-first (innermost rule first); reverse so the names
+          # read from the surface form inward to the dictionary form.
+          inflections: form.trace.reverse.map { |step| TRANSFORMS_BY_ID.fetch(step.transform).name },
+          dictionary_form: form.conditions.anybits?(DICTIONARY_MASK),
+          base_surface: form.trace.first&.text,
+          word_classes: WORD_CLASSES.fetch(form.conditions)
         )
       end
 
-      def conditions_match?(current, following)
-        current.zero? || current.anybits?(following)
-      end
-
-      def cycle?(trace, transform_id, rule_index, text)
-        trace.any? { |f| f[:transform] == transform_id && f[:rule_index] == rule_index && f[:text] == text }
-      end
-
-      def data
-        @data ||= JSON.parse(File.read(DATA_FILE))
-      end
-
-      def transforms
-        @transforms ||= build_transforms
-      end
-
-      def transforms_by_id
-        @transforms_by_id ||= transforms.to_h { |t| [ t.id, t ] }
-      end
-
-      def build_transforms
-        flags = condition_flags
-        data["transforms"].map do |id, t|
-          rules = t["rules"].map { |r| build_rule(r, flags) }
-          heuristic = Regexp.new(rules.map { |r| r.is_inflected.source }.join("|"))
-          Transform.new(id: id, name: t["name"], rules: rules, heuristic: heuristic)
-        end
-      end
-
-      # Build a rule's matcher + undo closure. The inflected/deinflected fragments
-      # are literal kana/kanji (no regex metacharacters), matched verbatim as in
-      # Yomitan's helpers.
-      def build_rule(rule, flags)
-        inflected, deinflected = rule.values_at("inflected", "deinflected")
-        is_inflected, deinflect =
-          case rule["type"]
-          when "suffix"
-            [ /#{inflected}$/, ->(text) { text[0...(text.length - inflected.length)] + deinflected } ]
-          when "wholeWord"
-            [ /\A#{inflected}\z/, ->(_text) { deinflected } ]
-          when "prefix"
-            [ /\A#{inflected}/, ->(text) { deinflected + text[inflected.length..] } ]
-          else
-            raise Error, "Unknown deinflection rule type: #{rule["type"]}"
-          end
-        Rule.new(
-          is_inflected: is_inflected,
-          deinflect: deinflect,
-          conditions_in: strict_flags(flags, rule["conditionsIn"]),
-          conditions_out: strict_flags(flags, rule["conditionsOut"])
-        )
-      end
-
-      # Bitmask of every dictionary-form condition, for tagging terminal lemmas.
-      def dictionary_mask
-        @dictionary_mask ||= data["conditions"].sum do |type, c|
-          c["isDictionaryForm"] ? condition_flags[type] : 0
-        end
-      end
-
-      # Assign each leaf condition a distinct bit; a condition with subConditions
-      # gets the OR of theirs. Resolved iteratively since a parent may precede its
-      # children (a port of LanguageTransformer#_getConditionFlagsMap).
-      def condition_flags
-        @condition_flags ||= compute_condition_flags
-      end
-
-      def compute_condition_flags
-        conditions = data["conditions"]
+      # Assign each leaf condition a distinct bit; a condition with
+      # subConditions gets the OR of theirs. Resolved iteratively since a parent
+      # may precede its children (a port of LanguageTransformer#_getConditionFlagsMap).
+      def condition_flags(conditions)
         flags = {}
-        next_index = 0
         targets = conditions.keys
         until targets.empty?
-          remaining = []
-          targets.each do |type|
+          remaining = targets.reject do |type|
             sub = conditions[type]["subConditions"]
             if sub.nil?
-              raise Error, "Too many deinflection conditions (max 32)" if next_index >= 32
+              raise Error, "Too many deinflection conditions (max 32)" if flags.size >= 32
 
-              flags[type] = 1 << next_index
-              next_index += 1
-            else
-              resolved = strict_flags(flags, sub) { remaining << type }
-              flags[type] = resolved if resolved
+              flags[type] = 1 << flags.size
+            elsif sub.all? { flags.key?(_1) }
+              flags[type] = sub.sum { flags.fetch(_1) }
             end
           end
           raise Error, "Cycle in deinflection sub-conditions" if remaining.size == targets.size
 
           targets = remaining
         end
-        flags
+        flags.freeze
       end
 
-      # OR the flags of every named condition. Yields (and returns nil) when one
-      # isn't assigned yet, so condition resolution can defer it to a later pass.
-      def strict_flags(flags, types)
-        result = 0
-        types.each do |type|
-          flag = flags[type]
-          if flag.nil?
-            yield if block_given?
-            return nil
+      def build_transforms(flags)
+        DATA["transforms"].each_with_index.map do |(id, transform), position|
+          rules = transform["rules"].map do |rule|
+            type = { "suffix" => :suffix, "wholeWord" => :whole_word }.fetch(rule["type"]) do
+              raise Error, "Unknown deinflection rule type: #{rule["type"]}"
+            end
+            Rule.new(type:, inflected: -rule["inflected"], deinflected: -rule["deinflected"],
+                     conditions_in: rule["conditionsIn"].sum { flags.fetch(_1) },
+                     conditions_out: rule["conditionsOut"].sum { flags.fetch(_1) })
           end
-          result |= flag
-        end
-        result
+          Transform.new(id: -id, name: -transform["name"], rules: rules.freeze, position:)
+        end.freeze
+      end
+
+      def index(type)
+        TRANSFORMS.each_with_object(Hash.new { |hash, key| hash[key] = [] }) do |transform, index|
+          transform.rules.each_with_index do |rule, rule_index|
+            index[rule.inflected] << [ transform, rule_index, rule ].freeze if rule.type == type
+          end
+        end.transform_values(&:freeze).to_h.freeze
       end
     end
+
+    private_constant :Rule, :Transform, :Step, :Reached
+
+    CONDITION_FLAGS = condition_flags(DATA["conditions"])
+    DICTIONARY_MASK = DATA["conditions"].sum do |type, condition|
+      condition["isDictionaryForm"] ? CONDITION_FLAGS[type] : 0
+    end
+    TRANSFORMS = build_transforms(CONDITION_FLAGS)
+    TRANSFORMS_BY_ID = TRANSFORMS.to_h { [ _1.id, _1 ] }.freeze
+    SUFFIXES = index(:suffix)
+    WHOLE_WORD = index(:whole_word)
+    MAX_SUFFIX = SUFFIXES.keys.map(&:length).max
+    EMPTY = [].freeze
+    # The dictionary-form word classes each reachable condition mask names. A
+    # reached form carries the output conditions of the rule that made it.
+    WORD_CLASSES = TRANSFORMS.flat_map { |transform| transform.rules.map(&:conditions_out) }.uniq.to_h do |mask|
+      classes = DATA["conditions"].select do |name, condition|
+        condition["isDictionaryForm"] && mask.anybits?(CONDITION_FLAGS.fetch(name))
+      end
+      [ mask, classes.keys.map(&:-@).freeze ]
+    end.freeze
+    private_constant :DATA, :CONDITION_FLAGS, :DICTIONARY_MASK, :TRANSFORMS, :TRANSFORMS_BY_ID, :SUFFIXES, :WHOLE_WORD,
+                     :MAX_SUFFIX, :EMPTY, :WORD_CLASSES
   end
 end

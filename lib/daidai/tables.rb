@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
-require "csv"
-
 module Daidai
-  # Loads and memoizes the JMdictDB conjugation tables vendored under
-  # `resources/`. The files are tab-separated and copied verbatim from jconj
-  # (Stuart McGraw / EDRDG) — see NOTICE. Keep them in sync with upstream via
-  # `rake daidai:sync`.
+  # The JMdictDB conjugation tables vendored under `resources/`, loaded once
+  # when daidai is required and frozen. The files are tab-separated and copied
+  # verbatim from jconj (Stuart McGraw / EDRDG); see NOTICE. Keep them in sync
+  # with upstream via `rake daidai:sync`.
   module Tables
     DIR = File.expand_path("resources", __dir__)
 
     # One okurigana rule: how to turn a dictionary form into one conjugation.
-    Okurigana = Struct.new(:stem, :okuri, :euphr, :euphk, keyword_init: true)
+    Okurigana = Data.define(:stem, :okuri, :euphr, :euphk) do
+      def initialize(stem:, okuri:, euphr: nil, euphk: nil) = super
+    end
 
     # Corrections for known errors in the upstream JMdictDB tables, applied at
     # load so the vendored CSVs stay byte-identical to upstream (keeping
@@ -51,55 +51,45 @@ module Daidai
 
     class << self
       # conjugation id (Integer) => human name ("Past (~ta)", …)
-      def conj
-        @conj ||= read("conj.csv").to_h { |r| [ r["id"].to_i, r["name"] ] }
-      end
+      def conj = CONJ
 
       # [pos_id, conj_id, negative?, polite?, onum] => Okurigana
-      def conjo
-        @conjo ||= begin
-          table = read("conjo.csv").each_with_object({}) do |r, acc|
-            key = [ r["pos"].to_i, r["conj"].to_i, r["neg"] == "t", r["fml"] == "t", r["onum"].to_i ]
-            acc[key] = Okurigana.new(
-              stem: r["stem"].to_i,
-              okuri: r["okuri"].to_s,
-              euphr: presence(r["euphr"]),
-              euphk: presence(r["euphk"])
-            )
-          end
-          apply_conjo_errata(table)
-        end
-      end
+      def conjo = CONJO
 
       # JMdict POS keyword ("v5k", "adj-i", …) => conjo pos id (Integer)
-      def pos_ids
-        @pos_ids ||= read("kwpos.csv").to_h { |r| [ r["kw"], r["id"].to_i ] }
-      end
-
-      def reload!
-        @conj = @conjo = @pos_ids = nil
-      end
+      def pos_ids = POS_IDS
 
       private
 
-      # Overlay CONJO_ERRATA and CONJO_REMOVED onto the freshly-loaded table,
-      # resolving each JMdict code to its pos id.
-      def apply_conjo_errata(table)
+      # The rows of a vendored table as Hashes keyed by its header. Only the
+      # header row and empty cells written as "" use quotes in the files read
+      # here, so a cell is the text between tabs and an empty one is nil.
+      def read(file)
+        header, *rows = File.readlines(File.join(DIR, file), chomp: true)
+        keys = header.split("\t")
+        rows.map do |line|
+          keys.zip(line.split("\t", -1).map { |cell| cell.empty? || cell == '""' ? nil : cell }).to_h
+        end
+      end
+
+      def load_conjo(pos_ids)
+        table = read("conjo.csv").to_h do |r|
+          okurigana = Okurigana.new(stem: r["stem"].to_i, okuri: -r["okuri"].to_s,
+                                    euphr: r["euphr"]&.-@, euphk: r["euphk"]&.-@)
+          [ [ r["pos"].to_i, r["conj"].to_i, r["neg"] == "t", r["fml"] == "t", r["onum"].to_i ].freeze, okurigana ]
+        end
         CONJO_ERRATA.each do |(code, conj, neg, fml, onum), row|
           pos_id = pos_ids[code] or next
-          table[[ pos_id, conj, neg, fml, onum ]] = Okurigana.new(**row)
+          table[[ pos_id, conj, neg, fml, onum ].freeze] = Okurigana.new(**row)
         end
         removed = CONJO_REMOVED.filter_map { |code, conj, onum| [ pos_ids[code], conj, onum ] if pos_ids[code] }
-        table.reject { |(pos_id, conj, _neg, _fml, onum), _row| removed.include?([ pos_id, conj, onum ]) }
-      end
-
-      def read(file, headers: true)
-        CSV.read(File.join(DIR, file), col_sep: "\t", headers: headers, quote_char: '"')
-      end
-
-      def presence(value)
-        value.nil? || value.empty? ? nil : value
+        table.reject { |(pos_id, conj, _neg, _fml, onum), _row| removed.include?([ pos_id, conj, onum ]) }.freeze
       end
     end
+
+    CONJ = read("conj.csv").to_h { |r| [ r["id"].to_i, -r["name"] ] }.freeze
+    POS_IDS = read("kwpos.csv").to_h { |r| [ -r["kw"], r["id"].to_i ] }.freeze
+    CONJO = load_conjo(POS_IDS)
+    private_constant :CONJ, :POS_IDS, :CONJO
   end
 end

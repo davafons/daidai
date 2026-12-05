@@ -2,12 +2,69 @@
 
 require_relative "test_helper"
 
-# The optional kabosu-backed resolver. The 活用型 → JMdict POS mapping is pure
-# and always tested; the live tokenizer path runs only when kabosu + a Sudachi
-# dictionary are installed (otherwise it skips).
-class KabosuTest < Minitest::Test
+# The Sudachi resolver. The 活用型 → JMdict POS mapping and the resolver's
+# choices are tested with a stand-in tokenizer; the live path runs against
+# kabosu and an installed Sudachi dictionary when there is one.
+class SudachiTest < Minitest::Test
+  # Ruby tries the rescued classes in order, so a missing kabosu matches
+  # LoadError before Kabosu:: is looked up.
+  LIVE = begin
+    require "kabosu"
+    Daidai::Sudachi.new(Kabosu::Dictionary.new(system_dict: Kabosu::Dictionary.path).tokenizer(mode: :c))
+  rescue LoadError, Kabosu::Error, Kabosu::DictManager::DictNotFound
+    nil
+  end
+
+  DICTIONARY_READINGS = { "勉強" => "ベンキョウ", "する" => "スル", "行く" => "イク", "猫" => "ネコ" }.freeze
+  Morpheme = Data.define(:surface, :part_of_speech, :dictionary_form, :reading_form) do
+    def dictionary_form_morpheme
+      with(surface: dictionary_form, reading_form: DICTIONARY_READINGS.fetch(dictionary_form))
+    end
+  end
+  Tokenizer = Data.define(:morphemes) do
+    def tokenize(_text) = morphemes
+  end
+
   def map(pos, lemma)
-    Daidai::Kabosu.jmdict_pos(pos, lemma)
+    Daidai::Sudachi.jmdict_pos(pos, lemma)
+  end
+
+  def live
+    LIVE or skip "kabosu / Sudachi dictionary not available"
+  end
+
+  def sudachi(*morphemes) = Daidai::Sudachi.new(Tokenizer.new(morphemes))
+
+  def test_resolves_the_first_conjugating_word_with_its_dictionary_reading
+    resolver = sudachi(Morpheme.new("猫", %w[名詞 普通名詞 一般 * * *], "猫", "ネコ"),
+                       Morpheme.new("が", %w[助詞 格助詞 * * * *], "が", "ガ"),
+                       Morpheme.new("行っ", %w[動詞 非自立可能 * * 五段-カ行 連用形-促音便], "行く", "イッ"),
+                       Morpheme.new("た", %w[助動詞 * * * 助動詞-タ 終止形-一般], "た", "タ"))
+
+    assert_equal Daidai::Sudachi::Resolution.new(word: "行く", pos: "v5k-s", reading: "いく"), resolver.resolve("猫が行った")
+    assert_equal "行った", resolver.conjugate("猫が行った").past.text
+  end
+
+  def test_a_noun_before_suru_is_the_word
+    resolver = sudachi(Morpheme.new("勉強", %w[名詞 普通名詞 サ変可能 * * *], "勉強", "ベンキョウ"),
+                       Morpheme.new("し", %w[動詞 非自立可能 * * サ行変格 連用形-一般], "する", "シ"),
+                       Morpheme.new("た", %w[助動詞 * * * 助動詞-タ 終止形-一般], "た", "タ"))
+
+    assert_equal Daidai::Sudachi::Resolution.new(word: "勉強", pos: "vs", reading: "べんきょう"), resolver.resolve("勉強した")
+  end
+
+  def test_nothing_conjugating_resolves_to_nil
+    resolver = sudachi(Morpheme.new("猫", %w[名詞 普通名詞 一般 * * *], "猫", "ネコ"))
+
+    assert_nil resolver.resolve("猫")
+    assert_nil resolver.conjugate("猫")
+  end
+
+  def test_honorifics_resolve_from_their_spelling_before_tokenizing
+    resolver = sudachi
+
+    assert_equal Daidai::Sudachi::Resolution.new(word: "おっしゃる", pos: "v5aru", reading: "おっしゃる"),
+                 resolver.resolve("おっしゃった")
   end
 
   def test_godan_conjugation_types
@@ -60,7 +117,7 @@ class KabosuTest < Minitest::Test
   end
 
   def test_honorific_spellings_keep_their_lemma_and_irregular_polite_form
-    skip "kabosu / Sudachi dictionary not available" unless Daidai::Kabosu.available?
+    resolver = live
 
     {
       "くださる" => "くださいます", "下さる" => "下さいます",
@@ -69,18 +126,18 @@ class KabosuTest < Minitest::Test
       "おっしゃる" => "おっしゃいます", "仰る" => "仰います", "仰有る" => "仰有います",
       "ござる" => "ございます", "御座る" => "御座います"
     }.each do |lemma, polite|
-      word = Daidai.conjugate(lemma)
+      word = resolver.conjugate(lemma)
       assert_equal lemma, word.word, lemma
       assert_equal "v5aru", word.pos, lemma
       assert_includes word.map(&:text), polite, lemma
-      resolved = Daidai.conjugate(polite)
+      resolved = resolver.conjugate(polite)
       assert_equal lemma, resolved.word, polite
       assert_equal "v5aru", resolved.pos, polite
     end
-    assert_equal "おる", Daidai.conjugate("おる").word
-    assert_equal "v5r", Daidai.conjugate("おる").pos
+    assert_equal "おる", resolver.conjugate("おる").word
+    assert_equal "v5r", resolver.conjugate("おる").pos
     %w[おっしゃった おっしゃらない おっしゃって おっしゃれば おっしゃい].each do |surface|
-      assert_equal "おっしゃる", Daidai.conjugate(surface).word, surface
+      assert_equal "おっしゃる", resolver.conjugate(surface).word, surface
     end
   end
 
@@ -90,21 +147,21 @@ class KabosuTest < Minitest::Test
   end
 
   def test_automatic_copulas_preserve_the_first_inflecting_word
-    skip "kabosu / Sudachi dictionary not available" unless Daidai::Kabosu.available?
+    resolver = live
 
     { "だ" => "だ", "だった" => "だ", "です" => "です", "でした" => "です" }.each do |input, lemma|
-      word = Daidai.conjugate(input)
+      word = resolver.conjugate(input)
       refute_nil word, input
       assert_equal lemma, word.word, input
       assert_equal "だった", word.past.to_s, input
     end
-    assert_equal "静か", Daidai.conjugate("静かだった").word
-    assert_equal "食べる", Daidai.conjugate("食べた").word
-    assert_nil Daidai.conjugate("た")
+    assert_equal "静か", resolver.conjugate("静かだった").word
+    assert_equal "食べる", resolver.conjugate("食べた").word
+    assert_nil resolver.conjugate("た")
   end
 
   def test_resolve_inflected_words
-    skip "kabosu / Sudachi dictionary not available" unless Daidai::Kabosu.available?
+    resolver = live
 
     # word omitted POS → Sudachi resolves the lemma + POS, even when inflected.
     { "食べている" => %w[食べる 食べた], # progressive → ichidan
@@ -114,17 +171,19 @@ class KabosuTest < Minitest::Test
       "勉強した" => %w[勉強 勉強した],
       "問う" => %w[問う 問うた],
       "いい" => %w[いい よかった] }.each do |input, (lemma, past)|
-      word = Daidai.conjugate(input)
+      word = resolver.conjugate(input)
       assert_equal lemma, word.word, "#{input} should resolve to #{lemma}"
       assert_equal past, word.past.to_s, "#{input} past form"
     end
 
-    assert_nil Daidai.conjugate("猫"), "a noun resolves to nil"
+    assert_nil resolver.conjugate("猫"), "a noun resolves to nil"
   end
 
-  def test_missing_dependency_raised_without_pos_or_kabosu
-    skip "kabosu is available here" if Daidai::Kabosu.available?
+  def test_live_readings_are_the_dictionary_form_readings
+    resolver = live
 
-    assert_raises(Daidai::Kabosu::MissingDependency) { Daidai.conjugate("食べる") }
+    assert_equal %w[来る vk くる], resolver.resolve("来た").to_h.values
+    assert_equal %w[行く v5k-s いく], resolver.resolve("行った").to_h.values
+    assert_equal %w[食べる v1 たべる], resolver.resolve("食べている").to_h.values
   end
 end

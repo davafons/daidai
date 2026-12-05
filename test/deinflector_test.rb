@@ -278,10 +278,19 @@ class DeinflectorTest < Minitest::Test
   end
 
   def test_every_emitted_rule_name_has_a_curated_label
-    names = Daidai::Deinflector.send(:data)["transforms"].values.map { |t| t["name"] }.uniq
+    names = JSON.parse(File.read(Daidai::Deinflector::DATA_FILE))["transforms"].values.map { |t| t["name"] }.uniq
     uncurated = names.reject { |name| Daidai::Deinflector::LABELS.key?(name) }
 
     assert_empty uncurated, "rule names without a curated label: #{uncurated.inspect}"
+  end
+
+  def test_deinflections_are_frozen_and_share_nothing_with_the_input
+    surface = +"食べた"
+    candidates = Daidai.deinflect(surface)
+    surface << "!"
+
+    assert(candidates.all? { |candidate| candidate.frozen? && candidate.term.frozen? && candidate.inflections.frozen? })
+    assert_equal %w[食べた], candidates.map(&:base_surface).uniq - %w[食べる]
   end
 
   def test_deinflection_to_s

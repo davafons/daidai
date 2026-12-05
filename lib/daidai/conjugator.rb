@@ -35,20 +35,42 @@ module Daidai
     # none of the three, yet nine in ten of its negatives are 対しない.
     SAHEN_STEM = /[っんー]|[うくすつぬふむゆるぐずづぶぷゅおこそとのほもよろごぞどぼぽょ]う|[えけせてねへめれげぜでべぺ]い/
 
+    # JMdict code => how it conjugates: its conjo pos id and kind, and whether
+    # its forms are whole suffixes on the citation form (adj-na), the copula's
+    # own words (cop), or a vs noun with する appended.
+    STRATEGIES = DIRECT.to_h { |code, kind| [ code, { pos_id: Tables.pos_ids.fetch(code), kind: kind }.freeze ] }.merge(
+      "adj-na" => { pos_id: COPULA_POS, kind: :na_adjective, suffix: true }.freeze,
+      "cop" => { pos_id: COPULA_POS, kind: :copula, copula: true }.freeze,
+      "vs" => { pos_id: SURU_POS, kind: :suru, append: "する" }.freeze
+    ).freeze
+
+    # conjo pos id => its rows in paradigm order: each conjugation, then each
+    # (negative?, polite?) quadrant, with the variants of that cell by onum.
+    PARADIGMS = STRATEGIES.values.map { |strategy| strategy[:pos_id] }.uniq.to_h do |pos_id|
+      cells = Tables.conj.keys.sort.flat_map do |conj_id|
+        QUADRANTS.filter_map do |negative, polite|
+          rows = (1..9).filter_map { |onum| Tables.conjo[[ pos_id, conj_id, negative, polite, onum ]] }
+          [ FORM_BY_ID.fetch(conj_id), negative, polite, rows.freeze ].freeze if rows.any?
+        end
+      end
+      [ pos_id, cells.freeze ]
+    end.freeze
+    private_constant :PARADIGMS
+
     class << self
       # True if any of `pos` (a JMdict code or array of codes) can be conjugated.
       def conjugatable?(pos)
-        Array(pos).any? { |code| strategy(code.to_s) }
+        Array(pos).any? { |code| STRATEGIES.key?(code.to_s) }
       end
 
       # Conjugate `kanji`/`reading` (dictionary forms) according to `pos`. When
-      # `pos` is an array the first conjugatable code wins. Returns a Result, or
+      # `pos` is an array the first conjugatable code wins. Returns a Word, or
       # nil when nothing is conjugatable.
       def conjugate(kanji:, reading:, pos:)
-        code = Array(pos).map(&:to_s).find { |c| strategy(c) }
+        code = Array(pos).map(&:to_s).find { |c| STRATEGIES.key?(c) }
         return nil unless code
 
-        strat   = strategy(code)
+        strat   = STRATEGIES.fetch(code)
         kanji   = nil if kanji.to_s.empty?
         reading = reading.to_s
         return nil if kanji.nil? && reading.empty?
@@ -64,28 +86,23 @@ module Daidai
 
       private
 
-      # Walk every (conjugation, quadrant, onum) row defined for this pos and
-      # construct the inflected kanji + reading. `sahen_first` puts a vs-s
-      # verb's サ変 negatives (察しない) ahead of its godan ones (察さない).
+      # Construct the inflected kanji + reading of every row defined for this
+      # pos. `sahen_first` puts a vs-s verb's サ変 negatives (察しない) ahead of
+      # its godan ones (察さない).
       def build(strat, kanji, reading, sahen_first: false)
         if strat[:append]
           kanji = (kanji || reading) + strat[:append]
           reading += strat[:append]
         end
 
-        Tables.conj.keys.sort.flat_map do |conj_id|
-          QUADRANTS.flat_map do |negative, polite|
-            rows = (1..9).filter_map { |onum| Tables.conjo[[ strat[:pos_id], conj_id, negative, polite, onum ]] }
-            rows = rows.partition { |row| row.euphr == "し" }.sum([]) if sahen_first && negative && !polite
-            rows.each.with_index(1).filter_map do |row, onum|
-              kf = inflect(strat, kanji, row)
-              rf = inflect(strat, reading, row)
-              next if kf.nil? && rf.nil?
+        PARADIGMS.fetch(strat[:pos_id]).flat_map do |name, negative, polite, rows|
+          rows = rows.partition { |row| row.euphr == "し" }.sum([]) if sahen_first && negative && !polite
+          rows.each.with_index(1).filter_map do |row, onum|
+            kf = inflect(strat, kanji, row)
+            rf = inflect(strat, reading, row)
+            next if kf.nil? && rf.nil?
 
-              Form.new(name: FORM_BY_ID[conj_id],
-                       negative: negative, polite: polite, onum: onum,
-                       kanji: kf, reading: rf)
-            end
+            Form.new(name:, negative:, polite:, onum:, kanji: kf, reading: rf)
           end
         end
       end
@@ -94,11 +111,11 @@ module Daidai
         return nil if text.nil? || text.empty?
 
         if strat[:copula]
-          row.okuri.to_s
+          row.okuri
         elsif strat[:suffix]
           # Copula forms are whole suffixes appended to the citation form
           # (静か → 静かだ / 静かではない); no stem stripping or euphony.
-          text + row.okuri.to_s
+          text + row.okuri
         else
           construct(text, row.stem, row.okuri, row.euphr, row.euphk)
         end
@@ -118,20 +135,7 @@ module Daidai
         cut = text.length - stem
         return nil if cut.negative?
 
-        text[0, cut] + (euph || "") + okuri.to_s
-      end
-
-      # JMdict code => { pos_id:, kind:, [suffix:|append:] }, or nil.
-      def strategy(code)
-        if (kind = DIRECT[code])
-          { pos_id: Tables.pos_ids.fetch(code), kind: kind }
-        elsif code == "adj-na"
-          { pos_id: COPULA_POS, kind: :na_adjective, suffix: true }
-        elsif code == "cop"
-          { pos_id: COPULA_POS, kind: :copula, copula: true }
-        elsif code == "vs"
-          { pos_id: SURU_POS, kind: :suru, append: "する" }
-        end
+        text[0, cut] + (euph || "") + okuri
       end
     end
   end

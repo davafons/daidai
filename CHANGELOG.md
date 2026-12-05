@@ -6,6 +6,44 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `Daidai.conjugate` always takes a part of speech. To conjugate a word
+  without one, or an inflected word, build a `Daidai::Sudachi` around a
+  Sudachi tokenizer you already have and call its `conjugate` or `resolve`.
+  It replaces `Daidai::Kabosu`, which loaded kabosu itself and kept one
+  tokenizer for the whole process, built from whichever dictionary edition
+  was newest. `Daidai::Kabosu.jmdict_pos` is now `Daidai::Sudachi.jmdict_pos`,
+  and `resolve` returns a `Daidai::Sudachi::Resolution` instead of a Hash.
+  `Daidai::Kabosu::MissingDependency`, `available?` and `reset!` are gone.
+- A resolved word's reading is its dictionary form's own reading, also for
+  inflected input: 来た resolves to 来る read くる. It used to have no reading
+  unless the input was already the dictionary form.
+- `Daidai::Deinflection`, `Daidai::Form` and `Daidai::Tables::Okurigana` are
+  frozen `Data` values, and every String in them is frozen. A Deinflection no
+  longer shares a String with the input or with the rule data.
+- The tables and rules load once when daidai is required, instead of on first
+  use, so daidai is safe to share across threads from the start.
+  `Daidai::Tables.reload!`, `Daidai::Deinflector.reload!`,
+  `Daidai::Deinflector.transform` and the Deinflector's `Rule`, `Transform`
+  and `TransformedText` types are gone.
+- Requires Ruby 3.2 or later.
+
+### Removed
+
+- The `csv` dependency: the vendored tables are read without it. Daidai has
+  no dependencies, and requiring it is about 40 ms faster.
+
+### Performance
+
+- `Daidai.deinflect` is about 13 times faster: 25 µs a call on average
+  instead of 326 µs, measured on 39 surfaces from 食べてる to
+  勉強していました. Rules are looked up by the suffix of the text instead of
+  matching every rule's pattern, and candidates come back in the same order
+  as before (identical on 64,787 inputs).
+- `Daidai.conjugate` is about twice as fast (116 µs instead of 247 µs for
+  書く): each part of speech's paradigm rows are laid out once at load.
+
 ## [0.4.1] - 2026-11-18
 
 ### Fixed

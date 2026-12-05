@@ -27,7 +27,7 @@ module Daidai
   # and its kana; either may be nil (a kana-only word has no `kanji`, and the
   # `reading` is only filled in when one was supplied). `onum` distinguishes
   # equally-valid variants of the same form (e.g. ～なくて vs ～ないで).
-  Form = Struct.new(:name, :negative, :polite, :onum, :kanji, :reading, keyword_init: true) do
+  Form = Data.define(:name, :negative, :polite, :onum, :kanji, :reading) do
     def negative? = negative
     def polite?   = polite
 
