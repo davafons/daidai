@@ -125,9 +125,12 @@ class DeinflectorTest < Minitest::Test
   # 〜ないで; daidai adds it, resolving through the plain negative to the base across
   # every verb class. (〜なくて already resolves via the -て + negative chain.)
   def test_negative_te_naide
-    assert_equal [ "-ないで", "negative" ], chain("食べないで", "食べる") # ichidan
-    assert_equal [ "-ないで", "negative" ], chain("行かないで", "行く") # godan
-    assert_equal [ "-ないで", "negative" ], chain("読まないで", "読む")
+    assert_equal [ "-ないで" ], chain("食べないで", "食べる") # ichidan
+    assert_equal [ "-ないで" ], chain("行かないで", "行く") # godan
+    assert_equal [ "-ないで" ], chain("読まないで", "読む")
+    assert_equal [ "-ないで" ], chain("しないで", "する")
+    assert_equal [ "-ないで" ], chain("来ないで", "来る")
+    assert_equal [ "-いる", "-ないで" ], chain("食べないでいる", "食べる")
   end
 
   def test_causative_passive_past
@@ -558,7 +561,7 @@ class DeinflectorTest < Minitest::Test
   def test_polite_request
     assert_equal %w[-てください -て], chain("読んでください", "読む")
     assert_equal %w[-てください -て], chain("来てください", "来る")
-    assert_equal %w[-てください -ないで negative], chain("食べないでください", "食べる")
+    assert_equal %w[-てください -ないで], chain("食べないでください", "食べる")
   end
 
   # More 連用形 suffixes. Safe to add where the auxiliary is not also a common
@@ -739,7 +742,7 @@ class DeinflectorTest < Minitest::Test
   def test_tehoshii
     assert_equal %w[-てほしい -て], chain("読んでほしい", "読む")
     assert_equal %w[-た -てほしい -て], chain("来てほしかった", "来る")
-    assert_equal %w[-てほしい -ないで negative], chain("行かないでほしい", "行く")
+    assert_equal %w[-てほしい -ないで], chain("行かないでほしい", "行く")
     assert_equal [ "wanting someone to (-tehoshii)", "te-form" ], shortest("読んでほしい", "読む").labels
   end
 
@@ -771,11 +774,11 @@ class DeinflectorTest < Minitest::Test
     refute(Daidai.deinflect("かくれ").any? { _1.term == "かくれる" && _1.inflections == %w[imperative] })
   end
 
-  # Labels say what the grammar does. 食べないで is the て-form of 食べない, not a
-  # second negative; ている also names a state (知っている); ば is a conditional
+  # Labels say what the grammar does. 食べないで is one negative te-form, not a
+  # te-form after a negative; ている also names a state (知っている); ば is a conditional
   # wherever it appears; べき advises, which obligation (must) does not.
   def test_labels_that_name_the_grammar_not_the_shape
-    assert_equal [ "negative te-form (-naide)", "negative" ], shortest("食べないで", "食べる").labels
+    assert_equal [ "negative te-form (-naide)" ], shortest("食べないで", "食べる").labels
     assert_equal [ "conditional contraction (-ya)", "conditional (-ba)" ], shortest("行きゃ", "行く").labels
     assert_equal [ "negative conditional (-neba)" ], shortest("行かねば", "行く").labels
     assert_equal [ "should (-beki)" ], shortest("行くべき", "行く").labels

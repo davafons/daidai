@@ -117,7 +117,7 @@ module Daidai
     # The rules whose base is a cell of the conjugator's paradigm (-た the past,
     # -ば the :provisional form, short causative its second causative), so for an
     # irregular class the base must be one of the word's forms.
-    GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ば", "-たら", "-たり", "potential", "passive",
+    GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ないで", "-ば", "-たら", "-たり", "potential", "passive",
                         "potential or passive", "causative", "short causative", "volitional", "imperative" ].freeze
 
     # English labels for the rule names #deinflect emits. The names come from

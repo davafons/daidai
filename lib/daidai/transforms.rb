@@ -32,6 +32,14 @@ module Daidai
       end
     end
 
+    # The stem each verb class puts before ない, with its dictionary ending and
+    # class, as upstream's negative rules have them.
+    NAI_STEMS = [ [ "", "る", "v1" ], [ "か", "く", "v5" ], [ "が", "ぐ", "v5" ], [ "さ", "す", "v5" ],
+                  [ "さ", "する", "vs-s" ], [ "た", "つ", "v5" ], [ "な", "ぬ", "v5" ], [ "ば", "ぶ", "v5" ],
+                  [ "ま", "む", "v5" ], [ "ら", "る", "v5" ], [ "わ", "う", "v5" ], [ "は", "う", "v5" ],
+                  [ "じ", "ずる", "vz" ], [ "し", "する", "vs" ], [ "為", "為る", "vs" ], [ "こ", "くる", "vk" ],
+                  [ "来", "来る", "vk" ], [ "來", "來る", "vk" ] ].freeze
+
     # `auxiliary` after the て-form, in both its て and で shapes (読んでみる).
     def self.te(auxiliary, conditions_in)
       [ [ "て#{auxiliary}", "て", conditions_in, %w[-て] ], [ "で#{auxiliary}", "で", conditions_in, %w[-て] ] ]
@@ -121,15 +129,17 @@ module Daidai
           [ "からう", "い", [], %w[adj-i] ]
         ]
       },
-      # 食べないで (0.2.2): Yomitan has no negative te-form in で.
+      # 食べないで (0.2.2): Yomitan has no negative te-form in で. Each verb
+      # class's row reaches the verb in one step, as -ず does, so the chain
+      # does not also say negative.
       "-ないで" => {
         after: "negative",
         description:
           "Negative te-form: で attached to the plain negative (〜ない) of a verb, for a " \
           "negative request or manner (食べないで, 行かないで). Yomitan has no rule for this; " \
-          "daidai adds it. Deinflects 〜ないで to the negative 〜ない, which the `negative` " \
-          "transform then resolves to the dictionary form.",
-        rules: [ [ "ないで", "ない", %w[-て], %w[adj-i] ] ]
+          "daidai adds it.",
+        rules: NAI_STEMS.map { |stem, ending, condition| [ "#{stem}ないで", ending, %w[-て], [ condition ] ] } +
+               [ [ "ないで", "ある", %w[-て], %w[v5] ] ]
       },
       # Must, must not, may, need not (0.2.3, 0.2.4). Yomitan reads them as
       # grammar, not inflection. Each strips only its helper and hands the rest

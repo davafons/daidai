@@ -39,6 +39,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- 〜ないで reaches the verb in one step: 食べないで deinflects as
+  `[-ないで]`, labelled `negative te-form (-naide)`, instead of
+  `[-ないで, negative]`, which read as a second negative.
 - Nine inflection labels name the grammar as the grammar references do:
   `-いる` progressive → ongoing or resulting state (-teiru), since
   死んでいる and 結婚している are states; `-ば` provisional (-ba) →
