@@ -337,16 +337,13 @@ class DeinflectorTest < Minitest::Test
   end
 
   # Round-trip: the common plain forms Daidai conjugates should deinflect back to
-  # the dictionary word — including the negative te-form (食べないで / 食べなくて), which
-  # daidai covers beyond Yomitan. The one plain form still not deinflected is the
-  # negative imperative (prohibitive 〜な, 食べるな): 〜な is too ambiguous for a safe
-  # rule, so it's left to the reader's dictionary-form matching.
+  # the dictionary word, including the negative te-form (食べないで / 食べなくて) and
+  # the negative imperative (食べるな), which daidai covers beyond Yomitan.
   def test_round_trip_plain_forms
     cases = { "食べる" => "v1", "書く" => "v5k", "飲む" => "v5m" }
     cases.each do |word, pos|
       Daidai.conjugate(word, pos).forms.each do |form|
         next if form.polite? || form.text == word
-        next if form.negative? && form.name == :imperative # prohibitive 〜な: intentionally uncovered
 
         terms = Daidai.deinflect(form.text).map(&:term)
         assert_includes terms, word, "#{form.text} (#{form.label}) should deinflect to #{word}"
@@ -544,5 +541,27 @@ class DeinflectorTest < Minitest::Test
     end
     assert_equal %w[-そう], shortest("よさそう", "よい").inflections
     assert_equal %w[-そう negative], shortest("知らなさそう", "知る").inflections
+  end
+
+  # The blunt negative imperative (Wiktionary, な: "行くな！ Don't go!") and the
+  # casual imperative on the continuative (食べな), each one step from the verb.
+  def test_negative_and_casual_imperative_na
+    { "行くな" => %w[行く v5k-s], "食べるな" => %w[食べる v1], "するな" => %w[する vs-i], "来るな" => %w[来る vk],
+      "急ぐな" => %w[急ぐ v5g], "死ぬな" => %w[死ぬ v5n] }.each do |surface, (base, pos)|
+      assert_equal [ "imperative negative" ], shortest(surface, base)&.inflections, surface
+      assert accepted?(surface, base, pos), surface
+    end
+    { "食べな" => %w[食べる v1], "行きな" => %w[行く v5k-s], "しな" => %w[する vs-i],
+      "来な" => %w[来る vk] }.each do |surface, (base, pos)|
+      assert_equal %w[-な], shortest(surface, base)&.inflections, surface
+      assert accepted?(surface, base, pos), surface
+    end
+    assert_equal [ "negative imperative (-na)" ], Daidai.deinflect("行くな").find { _1.term == "行く" }.labels
+    assert_equal [ "imperative (-na)" ], Daidai.deinflect("食べな").find { _1.term == "食べる" }.labels
+  end
+
+  # な follows only a verb's dictionary form, so an adjective's な is not read as one.
+  def test_negative_imperative_needs_a_verb_ending
+    refute(Daidai.deinflect("きれいな").any? { _1.inflections == [ "imperative negative" ] })
   end
 end

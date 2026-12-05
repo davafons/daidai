@@ -10,6 +10,10 @@ module References
   DICTIONARY_CLASSES = %w[v1 v5 vk vs vz adj-i].freeze
   TRANSFORM_NAMES = Daidai::Deinflector.rules["transforms"].transform_values { _1["name"] }
 
+  # The rule names that negate what they attach to.
+  NEGATIVES = [ "negative", "-ず", "-ぬ", "-ん", "-ざる", "-まい", "-ないで", "imperative negative",
+                "imperative negative slang" ].freeze
+
   module_function
 
   def rows(file)
@@ -150,7 +154,7 @@ module References
             else !passive && !potential
             end
     voice &&
-      features.include?("NEG") == inflections.intersect?(%w[negative -ず -ぬ -ん -ざる -まい -ないで]) &&
+      features.include?("NEG") == inflections.intersect?(NEGATIVES) &&
       features.include?("PST") == inflections.include?("-た") &&
       features.include?("CAUS") == inflections.intersect?([ "causative", "short causative" ]) &&
       features.include?("OPT") == inflections.include?("-たい")

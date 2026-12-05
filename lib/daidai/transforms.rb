@@ -57,6 +57,21 @@ module Daidai
       "suru" => { at: :start, rules: [ [ "する", "", %w[vs], %w[vs-noun] ] ] },
       # 静かだ reaches 静か (0.3.0).
       "copula" => { at: :start, rules: [ [ "だ", "", %w[copula], %w[adj-na n] ] ] },
+      # The casual imperative, -なさい with なさい cut to な (食べな). Yomitan has
+      # no rule for it.
+      "-な" => {
+        after: "-なさい",
+        description: "Casual imperative.\nUsage: attach な to the continuative form (連用形) of verbs.",
+        rules: continuative("な")
+      },
+      # The blunt negative imperative (行くな). Yomitan has only the slang んな.
+      # Each rule needs the kana a dictionary form ends in, so the attributive な
+      # of きれいな is not read as one.
+      "imperative negative" => {
+        after: "imperative",
+        description: "Negative imperative: do not.\nUsage: attach な to the dictionary form (終止形) of verbs.",
+        rules: [ [ "るな", "る", [], %w[v] ] ] + %w[う く ぐ す つ ぬ ぶ む].map { [ "#{_1}な", _1, [], %w[v5] ] }
+      },
       # 食べないで (0.2.2): Yomitan has no negative te-form in で.
       "-ないで" => {
         after: "negative",

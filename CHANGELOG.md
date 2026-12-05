@@ -20,6 +20,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The negative imperative 行くな deinflects, labelled `negative imperative
+  (-na)`, and so does the casual imperative 食べな, labelled `imperative
+  (-na)`. Every verb class's 〜な form now reads back to its verb.
 - なさそう, よさそう and なさすぎる deinflect to ない and よい, and so do
   知らなさそう and 食べなさすぎる to their verbs. ない and よい keep a さ
   before そう and すぎる, which Yomitan's rules miss, so なさそう read as なさい

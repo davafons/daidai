@@ -151,6 +151,7 @@ module Daidai
       "-んばかり" => "on the verge (-nbakari)", "-んとする" => "intentive (-ntosuru)",
       "-え" => "slang (-e)", "n-slang" => "n-slang",
       "imperative negative slang" => "imperative negative (slang)",
+      "imperative negative" => "negative imperative (-na)", "-な" => "imperative (-na)",
       "kansai-ben" => "kansai dialect",
       # Opposites, despite looking alike: obligation negates the verb and then
       # negates the helper (行かなければならない, "there is no not-going"), while

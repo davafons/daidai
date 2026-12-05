@@ -28,8 +28,6 @@ regular FORM;HUMB;POL;FOREG;PERM  192/192	# e.g. 会わせていただきます 
 regular FORM;IMP;POL  1/1	# e.g. おおきください (misses)	# verdict: daidai lacks it: no rule for お〜になる, お〜する or お〜ください, which need a prefix rule daidai does not support
 regular FORM;IMP;POL;NEG  1/1	# e.g. されないでください (disagrees)	# verdict: tagging convention: honorific される is the passive form, which J-UniMorph tags FORM without PASS
 regular IMP;NEG;COL  1/106	# e.g. 有らないで (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
-regular IMP;OBLIG;COL  107/107	# e.g. 会いな (misses), 開きな (misses), 開けな (misses)	# verdict: daidai lacks it: the casual imperative 会いな has no rule
-regular IMP;OBLIG;NEG  107/107	# e.g. 会うな (misses), 開くな (misses), 開けるな (misses)	# verdict: daidai lacks it: the prohibitive 会うな has no rule (Wiktionary な: 行くな, https://en.wiktionary.org/wiki/な)
 regular IMP;POL;NEG  1/103	# e.g. 有らないでください (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
 regular NEG  2/212	# e.g. 有らない (misses), 有らなかった (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
 regular OPT;POL  200/200	# e.g. 会いたいです (misses), 会いたかったです (misses), 開きたいです (misses)	# verdict: daidai lacks it: です after an い-form (たいです, ないです) has no rule
