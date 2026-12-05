@@ -199,6 +199,20 @@ class DeinflectorTest < Minitest::Test
     end
   end
 
+  # An irregular class differs from its regular one in the stem, so a regular
+  # stem is wrong under any ending built on it: 行い before ちゃう as before た,
+  # い for よ before every ending of いい but its plain non-past.
+  def test_irregular_classes_reject_a_regular_stem_under_any_rule
+    [
+      %w[いく いい adj-ix], %w[いさ いい adj-ix], %w[いそう いい adj-ix], %w[かっこいく かっこいい adj-ix],
+      %w[行いちゃった 行く v5k-s], %w[問っちゃう 問う v5u-s]
+    ].each { |surface, base, pos| refute accepted?(surface, base, pos), surface }
+    [
+      %w[行っちゃう 行く v5k-s], %w[行っちゃった 行く v5k-s], %w[行きそう 行く v5k-s], %w[おっしゃりたい おっしゃる v5aru],
+      %w[良さ 良い adj-ix], %w[良く 良い adj-ix], %w[かっこよく かっこよい adj-ix], %w[あらず ある v5r-i]
+    ].each { |surface, base, pos| assert accepted?(surface, base, pos), surface }
+  end
+
   # ある has no potential: あれる is 荒れる. The short causative the tables
   # also gave it, あらす, is 荒らす.
   def test_aru_rejects_the_forms_of_areru_and_arasu

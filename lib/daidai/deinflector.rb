@@ -53,12 +53,37 @@ module Daidai
       end
     end
 
+    # The paradigm decides an irregular word's base: a form it generates must be
+    # one of its forms, and the base of any other ending must not start with a
+    # stem only the regular class writes (行い, 問っ, いい's い).
     def compatible_irregular_form?(code)
-      return true unless base_surface && Deinflector::IRREGULAR_POS.include?(code) &&
-                         Deinflector::GENERATED_RULES.include?(inflections.last)
+      regular = Deinflector::IRREGULAR_POS[code]
+      return true unless base_surface && regular
 
-      word = Daidai.conjugate(term, code)
-      word&.any? { |form| form.text == base_surface }
+      word = Daidai.conjugate(term, code) or return false
+      return word.any? { |form| form.text == base_surface } if Deinflector::GENERATED_RULES.include?(inflections.last)
+
+      regular_stems(word, regular).none? { |stem| base_surface.start_with?(stem) }
+    end
+
+    # What the regular class writes where the irregular one differs, cut back to
+    # where the two part (行いた against 行った leaves 行い). A stem the
+    # irregular class also writes outside its dictionary form is no evidence:
+    # ある's passive あられる keeps あら, though あらない is wrong.
+    def regular_stems(word, regular)
+      irregular = word.group_by { |form| [ form.name, form.negative, form.polite ] }
+      texts = word.map(&:text)
+      stems = Daidai.conjugate(term, regular).to_a.filter_map do |form|
+        cell = irregular.fetch([ form.name, form.negative, form.polite ], []).map(&:text)
+        next if cell.include?(form.text)
+
+        form.text[0, form.text.length - cell.map { |text| shared_ending(form.text, text) }.max.to_i]
+      end
+      stems.uniq.reject { |stem| stem.empty? || texts.any? { |t| !t.start_with?(term) && t.start_with?(stem) } }
+    end
+
+    def shared_ending(one, other)
+      (1..[ one.length, other.length ].min).take_while { |n| one[-n] == other[-n] }.size
     end
   end
 
@@ -72,7 +97,8 @@ module Daidai
   # Both are GPL-3.0; see NOTICE. Unlike Daidai's forward tables, these rules also
   # cover colloquial contractions (てる, ちゃう, とく, …).
   module Deinflector
-    IRREGULAR_POS = %w[v5k-s v5u-s v5r-i v5aru v1-s adj-ix vs-s].freeze
+    IRREGULAR_POS = { "v5k-s" => "v5k", "v5u-s" => "v5u", "v5r-i" => "v5r", "v5aru" => "v5r", "v1-s" => "v1",
+                      "adj-ix" => "adj-i", "vs-s" => "vs-i" }.freeze
     GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ば", "-たら", "-たり", "potential", "passive",
                         "causative", "short causative", "volitional", "imperative" ].freeze
 
