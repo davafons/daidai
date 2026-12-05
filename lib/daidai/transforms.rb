@@ -421,6 +421,15 @@ module Daidai
       },
       # Not the negative of -かねる, which would read "cannot not". Its own
       # rule is one step, so it outranks [negative, -かねる] on chain length.
+      # 待ちいたします, お願いいたします. A bare stem before になる is left out:
+      # over JMdict's writings it read 頼りになる as 頼る and 代わりになる as
+      # 代わる, 78 such readings, nearly all wrong.
+      "-いたす" => {
+        at: :end,
+        description: "Humble: the continuative (連用形) or a suru noun with いたす (致す) for する.",
+        rules: continuative("いたす", %w[v5]) + continuative("致す", %w[v5]) +
+               [ [ "いたす", "", %w[v5], %w[vs-noun] ], [ "致す", "", %w[v5], %w[vs-noun] ] ]
+      },
       "-かねない" => {
         at: :end,
         description:

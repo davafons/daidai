@@ -24,6 +24,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `-得る`, labelled `can (-uru)`: 起こりうる, 考え得る, 為し得る and
   考え得なかった deinflect. The kana える (考ええる) does not: after a stem it
   read 見える as 見る and 教える as 押す.
+- `-いたす`, labelled `humble (-itasu)`: いたす (致す), humble する, after a
+  verb's continuative or a suru noun, so 待ちいたします, 食べ致します and
+  お願いいたします deinflect.
 - 〜かねない, labelled `might well (-kanenai)`: 起こりかねない and
   なりかねません read as their own suffix instead of the negative of 〜かねる
   ("cannot"), which said the opposite of what they mean.

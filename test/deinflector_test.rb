@@ -164,6 +164,14 @@ class DeinflectorTest < Minitest::Test
     assert accepted?("良くさせる", "良い", "adj-ix")
   end
 
+  # いたす, humble する, after a continuative or a suru noun.
+  def test_itasu_after_a_stem_or_a_suru_noun
+    assert_equal %w[-ます -いたす], chain("待ちいたします", "待つ")
+    assert_equal %w[-ます -いたす], chain("食べ致します", "食べる")
+    assert accepted?("お願いいたします", "お願い", "vs")
+    assert_equal [ "polite", "humble (-itasu)" ], shortest("待ちいたしました", "待つ").labels - [ "past" ]
+  end
+
   # 〜うる and 〜得る, "can". The kana える is left out: it read 見える as 見る
   # and 教える as 押す.
   def test_uru_after_the_continuative
