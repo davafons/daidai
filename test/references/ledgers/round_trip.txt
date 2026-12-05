@@ -106,7 +106,7 @@ v5aru provisional polite 2  14/14	# e.g. くださいますならば, 下さい�
 v5aru stem 1  1/14	# e.g. らっしゃい
 v5aru te negative polite 1  14/14	# e.g. くださいませんで, 下さいませんで, なさいませんで
 v5aru te polite 1  7/14	# e.g. 為さいまして, らっしゃいまして, おいでなさいまして
-v5aru volitional negative polite 1  14/14	# e.g. くださいませんまい, 下さいませんまい, なさいませんまい
+v5aru volitional negative polite 1  7/14	# e.g. 為さいますまい, らっしゃいますまい, おいでなさいますまい
 v5aru volitional polite 1  7/14	# e.g. 為さいましょう, らっしゃいましょう, おいでなさいましょう
 v5b alternative negative polite 1  100/100	# e.g. よびませんでしたり, 呼びませんでしたり, 喚びませんでしたり
 v5b conditional negative polite 1  100/100	# e.g. よびませんでしたら, 呼びませんでしたら, 喚びませんでしたら
@@ -116,7 +116,6 @@ v5b provisional negative polite 2  100/100	# e.g. よびませんならば, 呼�
 v5b provisional polite 1  100/100	# e.g. よびますなら, 呼びますなら, 喚びますなら
 v5b provisional polite 2  100/100	# e.g. よびますならば, 呼びますならば, 喚びますならば
 v5b te negative polite 1  100/100	# e.g. よびませんで, 呼びませんで, 喚びませんで
-v5b volitional negative polite 1  100/100	# e.g. よびませんまい, 呼びませんまい, 喚びませんまい
 v5g alternative negative polite 1  100/100	# e.g. いそぎませんでしたり, 急ぎませんでしたり, さわぎませんでしたり
 v5g conditional negative polite 1  100/100	# e.g. いそぎませんでしたら, 急ぎませんでしたら, さわぎませんでしたら
 v5g imperative negative 1  100/100	# e.g. いそぐな, 急ぐな, さわぐな
@@ -125,7 +124,6 @@ v5g provisional negative polite 2  100/100	# e.g. いそぎませんならば, �
 v5g provisional polite 1  100/100	# e.g. いそぎますなら, 急ぎますなら, さわぎますなら
 v5g provisional polite 2  100/100	# e.g. いそぎますならば, 急ぎますならば, さわぎますならば
 v5g te negative polite 1  100/100	# e.g. いそぎませんで, 急ぎませんで, さわぎませんで
-v5g volitional negative polite 1  100/100	# e.g. いそぎませんまい, 急ぎませんまい, さわぎませんまい
 v5k alternative negative polite 1  100/100	# e.g. ききませんでしたり, 聞きませんでしたり, 聴きませんでしたり
 v5k conditional negative polite 1  100/100	# e.g. ききませんでしたら, 聞きませんでしたら, 聴きませんでしたら
 v5k imperative negative 1  100/100	# e.g. きくな, 聞くな, 聴くな
@@ -134,7 +132,6 @@ v5k provisional negative polite 2  100/100	# e.g. ききませんならば, 聞�
 v5k provisional polite 1  100/100	# e.g. ききますなら, 聞きますなら, 聴きますなら
 v5k provisional polite 2  100/100	# e.g. ききますならば, 聞きますならば, 聴きますならば
 v5k te negative polite 1  100/100	# e.g. ききませんで, 聞きませんで, 聴きませんで
-v5k volitional negative polite 1  100/100	# e.g. ききませんまい, 聞きませんまい, 聴きませんまい
 v5k-s alternative 1  28/100	# e.g. ゆったり, ついてゆったり, 出てゆったり
 v5k-s alternative negative polite 1  100/100	# e.g. いきませんでしたり, ゆきませんでしたり, 行きませんでしたり
 v5k-s conditional 1  28/100	# e.g. ゆったら, ついてゆったら, 出てゆったら
@@ -147,7 +144,6 @@ v5k-s provisional polite 1  100/100	# e.g. いきますなら, ゆきますな�
 v5k-s provisional polite 2  100/100	# e.g. いきますならば, ゆきますならば, 行きますならば
 v5k-s te 1  28/100	# e.g. ゆって, ついてゆって, 出てゆって
 v5k-s te negative polite 1  100/100	# e.g. いきませんで, ゆきませんで, 行きませんで
-v5k-s volitional negative polite 1  100/100	# e.g. いきませんまい, ゆきませんまい, 行きませんまい
 v5m alternative negative polite 1  100/100	# e.g. たのみませんでしたり, 頼みませんでしたり, 恃みませんでしたり
 v5m conditional negative polite 1  100/100	# e.g. たのみませんでしたら, 頼みませんでしたら, 恃みませんでしたら
 v5m imperative negative 1  100/100	# e.g. たのむな, 頼むな, 恃むな
@@ -156,7 +152,6 @@ v5m provisional negative polite 2  100/100	# e.g. たのみませんならば, �
 v5m provisional polite 1  100/100	# e.g. たのみますなら, 頼みますなら, 恃みますなら
 v5m provisional polite 2  100/100	# e.g. たのみますならば, 頼みますならば, 恃みますならば
 v5m te negative polite 1  100/100	# e.g. たのみませんで, 頼みませんで, 恃みませんで
-v5m volitional negative polite 1  100/100	# e.g. たのみませんまい, 頼みませんまい, 恃みませんまい
 v5n alternative negative polite 1  27/27	# e.g. しにませんでしたり, 死にませんでしたり, やけしにませんでしたり
 v5n conditional negative polite 1  27/27	# e.g. しにませんでしたら, 死にませんでしたら, やけしにませんでしたら
 v5n imperative negative 1  27/27	# e.g. しぬな, 死ぬな, やけしぬな
@@ -165,7 +160,6 @@ v5n provisional negative polite 2  27/27	# e.g. しにませんならば, 死に
 v5n provisional polite 1  27/27	# e.g. しにますなら, 死にますなら, やけしにますなら
 v5n provisional polite 2  27/27	# e.g. しにますならば, 死にますならば, やけしにますならば
 v5n te negative polite 1  27/27	# e.g. しにませんで, 死にませんで, やけしにませんで
-v5n volitional negative polite 1  27/27	# e.g. しにませんまい, 死にませんまい, やけしにませんまい
 v5r alternative negative polite 1  100/100	# e.g. やりませんでしたり, 遣りませんでしたり, 来りませんでしたり
 v5r conditional negative polite 1  100/100	# e.g. やりませんでしたら, 遣りませんでしたら, 来りませんでしたら
 v5r imperative negative 1  100/100	# e.g. やるな, 遣るな, 来るな
@@ -174,7 +168,6 @@ v5r provisional negative polite 2  100/100	# e.g. やりませんならば, 遣�
 v5r provisional polite 1  100/100	# e.g. やりますなら, 遣りますなら, 来りますなら
 v5r provisional polite 2  100/100	# e.g. やりますならば, 遣りますならば, 来りますならば
 v5r te negative polite 1  100/100	# e.g. やりませんで, 遣りませんで, 来りませんで
-v5r volitional negative polite 1  100/100	# e.g. やりませんまい, 遣りませんまい, 来りませんまい
 v5r-i alternative negative 1  100/100	# e.g. なかったり, なかったり, なかったり
 v5r-i alternative negative polite 1  100/100	# e.g. 在りませんでしたり, 有りませんでしたり, ありませんでしたり
 v5r-i conditional negative 1  100/100	# e.g. なかったら, なかったら, なかったら
@@ -190,7 +183,6 @@ v5r-i provisional polite 2  100/100	# e.g. 在りますならば, 有ります�
 v5r-i te negative 1  100/100	# e.g. なくて, なくて, なくて
 v5r-i te negative 2  100/100	# e.g. ないで, ないで, ないで
 v5r-i te negative polite 1  100/100	# e.g. 在りませんで, 有りませんで, ありませんで
-v5r-i volitional negative polite 1  100/100	# e.g. 在りませんまい, 有りませんまい, ありませんまい
 v5s alternative negative polite 1  100/100	# e.g. 出しませんでしたり, だしませんでしたり, はなしませんでしたり
 v5s conditional negative polite 1  100/100	# e.g. 出しませんでしたら, だしませんでしたら, はなしませんでしたら
 v5s imperative negative 1  100/100	# e.g. 出すな, だすな, はなすな
@@ -199,17 +191,14 @@ v5s provisional negative polite 2  100/100	# e.g. 出しませんならば, だ�
 v5s provisional polite 1  100/100	# e.g. 出しますなら, だしますなら, はなしますなら
 v5s provisional polite 2  100/100	# e.g. 出しますならば, だしますならば, はなしますならば
 v5s te negative polite 1  100/100	# e.g. 出しませんで, だしませんで, はなしませんで
-v5s volitional negative polite 1  100/100	# e.g. 出しませんまい, だしませんまい, はなしませんまい
 v5t alternative negative polite 1  100/100	# e.g. 待ちませんでしたり, 俟ちませんでしたり, まちませんでしたり
 v5t conditional negative polite 1  100/100	# e.g. 待ちませんでしたら, 俟ちませんでしたら, まちませんでしたら
-v5t conditional polite 1  100/100	# e.g. 待ちまったら, 俟ちまったら, まちまったら
 v5t imperative negative 1  100/100	# e.g. 待つな, 俟つな, まつな
 v5t provisional negative polite 1  100/100	# e.g. 待ちませんなら, 俟ちませんなら, まちませんなら
 v5t provisional negative polite 2  100/100	# e.g. 待ちませんならば, 俟ちませんならば, まちませんならば
 v5t provisional polite 1  100/100	# e.g. 待ちますなら, 俟ちますなら, まちますなら
 v5t provisional polite 2  100/100	# e.g. 待ちますならば, 俟ちますならば, まちますならば
 v5t te negative polite 1  100/100	# e.g. 待ちませんで, 俟ちませんで, まちませんで
-v5t volitional negative polite 1  100/100	# e.g. 待ちませんまい, 俟ちませんまい, まちませんまい
 v5u alternative negative polite 1  100/100	# e.g. ゆいませんでしたり, いいませんでしたり, 言いませんでしたり
 v5u conditional negative polite 1  100/100	# e.g. ゆいませんでしたら, いいませんでしたら, 言いませんでしたら
 v5u imperative negative 1  100/100	# e.g. ゆうな, いうな, 言うな
@@ -218,7 +207,6 @@ v5u provisional negative polite 2  100/100	# e.g. ゆいませんならば, い�
 v5u provisional polite 1  100/100	# e.g. ゆいますなら, いいますなら, 言いますなら
 v5u provisional polite 2  100/100	# e.g. ゆいますならば, いいますならば, 言いますならば
 v5u te negative polite 1  100/100	# e.g. ゆいませんで, いいませんで, 言いませんで
-v5u volitional negative polite 1  100/100	# e.g. ゆいませんまい, いいませんまい, 言いませんまい
 v5u-s alternative 1  6/35	# e.g. 厭うたり, たもうたり, あたえたもうたり
 v5u-s alternative negative polite 1  35/35	# e.g. といませんでしたり, 問いませんでしたり, 訪いませんでしたり
 v5u-s conditional 1  6/35	# e.g. 厭うたら, たもうたら, あたえたもうたら
@@ -231,17 +219,13 @@ v5u-s provisional polite 1  35/35	# e.g. といますなら, 問いますなら,
 v5u-s provisional polite 2  35/35	# e.g. といますならば, 問いますならば, 訪いますならば
 v5u-s te 1  6/35	# e.g. 厭うて, たもうて, あたえたもうて
 v5u-s te negative polite 1  35/35	# e.g. といませんで, 問いませんで, 訪いませんで
-v5u-s volitional negative polite 1  35/35	# e.g. といませんまい, 問いませんまい, 訪いませんまい
 vk alternative negative polite 1  100/100	# e.g. 来ませんでしたり, きませんでしたり, 持って来ませんでしたり
 vk conditional negative polite 1  100/100	# e.g. 来ませんでしたら, きませんでしたら, 持って来ませんでしたら
 vk imperative negative 1  100/100	# e.g. 来るな, くるな, 持って来るな
-vk imperative negative polite 1  58/100	# e.g. こなさるな, 持ってこなさるな, もってこなさるな
-vk imperative polite 1  58/100	# e.g. こなさい, 持ってこなさい, もってこなさい
-vk provisional negative 1  58/100	# e.g. くなければ, 持ってくなければ, もってくなければ
-vk provisional negative polite 1  100/100	# e.g. 来ませんなら, くませんなら, 持って来ませんなら
-vk provisional negative polite 2  100/100	# e.g. 来ませんならば, くませんならば, 持って来ませんならば
-vk provisional polite 1  100/100	# e.g. 来ますなら, くますなら, 持って来ますなら
-vk provisional polite 2  100/100	# e.g. 来ますならば, くますならば, 持って来ますならば
+vk provisional negative polite 1  100/100	# e.g. 来ませんなら, きませんなら, 持って来ませんなら
+vk provisional negative polite 2  100/100	# e.g. 来ませんならば, きませんならば, 持って来ませんならば
+vk provisional polite 1  100/100	# e.g. 来ますなら, きますなら, 持って来ますなら
+vk provisional polite 2  100/100	# e.g. 来ますならば, きますならば, 持って来ますならば
 vk te negative polite 1  100/100	# e.g. 来ませんで, きませんで, 持って来ませんで
 vs alternative negative polite 1  100/100	# e.g. ちゃんとしませんでしたり, 仕事しませんでしたり, しごとしませんでしたり
 vs conditional negative polite 1  100/100	# e.g. ちゃんとしませんでしたら, 仕事しませんでしたら, しごとしませんでしたら

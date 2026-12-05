@@ -27,6 +27,19 @@ module Daidai
     #   • vs-s negatives: upstream gives only the godan negative (愛さない), which
     #     is wrong for 察する, 達する, 反する and 有する (察しない). The サ変 one
     #     is added beside it, and the te-form pairs なくて with ないで in each.
+    #   • v5t polite conditional: "ちまったら" for 待ちましたら, alone among the
+    #     godan classes.
+    #   • Godan polite negative volitional: "ませんまい" for 書きますまい. まい
+    #     comes after ます and is itself the negative, as the v1, vk and する
+    #     rows of the same table have it.
+    #   • 来る read with the wrong stem kana in seven cells: くなければ for
+    #     こなければ, こなさい and こなさるな for きなさい and きなさるな, and
+    #     くますなら(ば) and くませんなら(ば) for きますなら(ば), きませんなら(ば).
+    # The i-row kana each godan class ends its continuative in (書き, 待ち).
+    GODAN_I_ROW = { "v5aru" => "い", "v5b" => "び", "v5g" => "ぎ", "v5k" => "き", "v5k-s" => "き", "v5m" => "み",
+                    "v5n" => "に", "v5r" => "り", "v5r-i" => "り", "v5s" => "し", "v5t" => "ち", "v5u" => "い",
+                    "v5u-s" => "い" }.freeze
+
     CONJO_ERRATA = {
       [ "v5u", 11, true, false, 1 ] => { stem: 1, okuri: "わなかったら" },
       [ "vs-s", 1, true, false, 2 ] => { stem: 1, okuri: "ない", euphr: "し" },
@@ -36,7 +49,16 @@ module Daidai
       [ "vs-s", 3, true, false, 4 ] => { stem: 1, okuri: "ないで", euphr: "し" },
       [ "vs-s", 4, true, false, 2 ] => { stem: 1, okuri: "なければ", euphr: "し" },
       [ "vs-s", 11, true, false, 2 ] => { stem: 1, okuri: "なかったら", euphr: "し" },
-      [ "vs-s", 12, true, false, 2 ] => { stem: 1, okuri: "なかったり", euphr: "し" }
+      [ "vs-s", 12, true, false, 2 ] => { stem: 1, okuri: "なかったり", euphr: "し" },
+      [ "v5t", 11, false, true, 1 ] => { stem: 1, okuri: "ちましたら" },
+      [ "vk", 4, true, false, 1 ] => { stem: 1, okuri: "なければ", euphr: "こ" },
+      [ "vk", 4, false, true, 1 ] => { stem: 1, okuri: "ますなら", euphr: "き" },
+      [ "vk", 4, false, true, 2 ] => { stem: 1, okuri: "ますならば", euphr: "き" },
+      [ "vk", 4, true, true, 1 ] => { stem: 1, okuri: "ませんなら", euphr: "き" },
+      [ "vk", 4, true, true, 2 ] => { stem: 1, okuri: "ませんならば", euphr: "き" },
+      [ "vk", 10, false, true, 1 ] => { stem: 1, okuri: "なさい", euphr: "き" },
+      [ "vk", 10, true, true, 1 ] => { stem: 1, okuri: "なさるな", euphr: "き" },
+      **GODAN_I_ROW.to_h { |code, kana| [ [ code, 9, true, true, 1 ], { stem: 1, okuri: "#{kana}ますまい" } ] }
     }.freeze
 
     # Upstream rows that are no form of the class, as JMdict code + [conj_id,
@@ -90,6 +112,6 @@ module Daidai
     CONJ = read("conj.csv").to_h { |r| [ r["id"].to_i, -r["name"] ] }.freeze
     POS_IDS = read("kwpos.csv").to_h { |r| [ -r["kw"], r["id"].to_i ] }.freeze
     CONJO = load_conjo(POS_IDS)
-    private_constant :CONJ, :POS_IDS, :CONJO
+    private_constant :CONJ, :POS_IDS, :CONJO, :GODAN_I_ROW
   end
 end

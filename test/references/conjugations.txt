@@ -167,7 +167,7 @@ causative_passive negative polite 2		よばされません
 volitional 1		よぼう
 volitional polite 1		よびましょう
 volitional negative 1		よぶまい
-volitional negative polite 1		よびませんまい
+volitional negative polite 1		よびますまい
 imperative 1		よべ
 imperative polite 1		よびなさい
 imperative negative 1		よぶな
@@ -228,7 +228,7 @@ causative_passive negative polite 2		いそがされません
 volitional 1		いそごう
 volitional polite 1		いそぎましょう
 volitional negative 1		いそぐまい
-volitional negative polite 1		いそぎませんまい
+volitional negative polite 1		いそぎますまい
 imperative 1		いそげ
 imperative polite 1		いそぎなさい
 imperative negative 1		いそぐな
@@ -289,7 +289,7 @@ causative_passive negative polite 2		きかされません
 volitional 1		きこう
 volitional polite 1		ききましょう
 volitional negative 1		きくまい
-volitional negative polite 1		ききませんまい
+volitional negative polite 1		ききますまい
 imperative 1		きけ
 imperative polite 1		ききなさい
 imperative negative 1		きくな
@@ -350,7 +350,7 @@ causative_passive negative polite 2		たのまされません
 volitional 1		たのもう
 volitional polite 1		たのみましょう
 volitional negative 1		たのむまい
-volitional negative polite 1		たのみませんまい
+volitional negative polite 1		たのみますまい
 imperative 1		たのめ
 imperative polite 1		たのみなさい
 imperative negative 1		たのむな
@@ -411,7 +411,7 @@ causative_passive negative polite 2		しなされません
 volitional 1		しのう
 volitional polite 1		しにましょう
 volitional negative 1		しぬまい
-volitional negative polite 1		しにませんまい
+volitional negative polite 1		しにますまい
 imperative 1		しね
 imperative polite 1		しになさい
 imperative negative 1		しぬな
@@ -472,7 +472,7 @@ causative_passive negative polite 2		やらされません
 volitional 1		やろう
 volitional polite 1		やりましょう
 volitional negative 1		やるまい
-volitional negative polite 1		やりませんまい
+volitional negative polite 1		やりますまい
 imperative 1		やれ
 imperative polite 1		やりなさい
 imperative negative 1		やるな
@@ -529,7 +529,7 @@ causative_passive negative polite 1	出させられません	ださせられま�
 volitional 1	出そう	だそう
 volitional polite 1	出しましょう	だしましょう
 volitional negative 1	出すまい	だすまい
-volitional negative polite 1	出しませんまい	だしませんまい
+volitional negative polite 1	出しますまい	だしますまい
 imperative 1	出せ	だせ
 imperative polite 1	出しなさい	だしなさい
 imperative negative 1	出すな	だすな
@@ -590,13 +590,13 @@ causative_passive negative polite 2	待たされません	またされません
 volitional 1	待とう	まとう
 volitional polite 1	待ちましょう	まちましょう
 volitional negative 1	待つまい	まつまい
-volitional negative polite 1	待ちませんまい	まちませんまい
+volitional negative polite 1	待ちますまい	まちますまい
 imperative 1	待て	まて
 imperative polite 1	待ちなさい	まちなさい
 imperative negative 1	待つな	まつな
 imperative negative polite 1	待ちなさるな	まちなさるな
 conditional 1	待ったら	まったら
-conditional polite 1	待ちまったら	まちまったら
+conditional polite 1	待ちましたら	まちましたら
 conditional negative 1	待たなかったら	またなかったら
 conditional negative polite 1	待ちませんでしたら	まちませんでしたら
 alternative 1	待ったり	まったり
@@ -651,7 +651,7 @@ causative_passive negative polite 2		いわされません
 volitional 1		いおう
 volitional polite 1		いいましょう
 volitional negative 1		いうまい
-volitional negative polite 1		いいませんまい
+volitional negative polite 1		いいますまい
 imperative 1		いえ
 imperative polite 1		いいなさい
 imperative negative 1		いうな
@@ -712,7 +712,7 @@ causative_passive negative polite 2		いかされません
 volitional 1		いこう
 volitional polite 1		いきましょう
 volitional negative 1		いくまい
-volitional negative polite 1		いきませんまい
+volitional negative polite 1		いきますまい
 imperative 1		いけ
 imperative polite 1		いきなさい
 imperative negative 1		いくな
@@ -761,7 +761,7 @@ causative_passive negative polite 1	在らせられません	あらせられま�
 volitional 1	在ろう	あろう
 volitional polite 1	在りましょう	ありましょう
 volitional negative 1	在るまい	あるまい
-volitional negative polite 1	在りませんまい	ありませんまい
+volitional negative polite 1	在りますまい	ありますまい
 imperative 1	在れ	あれ
 imperative polite 1	在りなさい	ありなさい
 imperative negative 1	在るな	あるな
@@ -822,7 +822,7 @@ causative_passive negative polite 2		とわされません
 volitional 1		とおう
 volitional polite 1		といましょう
 volitional negative 1		とうまい
-volitional negative polite 1		といませんまい
+volitional negative polite 1		といますまい
 imperative 1		とえ
 imperative polite 1		といなさい
 imperative negative 1		とうな
@@ -883,7 +883,7 @@ causative_passive negative polite 2		くださらされません
 volitional 1		くださろう
 volitional polite 1		くださいましょう
 volitional negative 1		くださるまい
-volitional negative polite 1		くださいませんまい
+volitional negative polite 1		くださいますまい
 imperative 1		ください
 imperative polite 1		くださいなさい
 imperative negative 1		くださるな
@@ -912,11 +912,11 @@ te negative 1	来なくて	こなくて
 te negative 2	来ないで	こないで
 te negative polite 1	来ませんで	きませんで
 provisional 1	来れば	くれば
-provisional polite 1	来ますなら	くますなら
-provisional polite 2	来ますならば	くますならば
-provisional negative 1	来なければ	くなければ
-provisional negative polite 1	来ませんなら	くませんなら
-provisional negative polite 2	来ませんならば	くませんならば
+provisional polite 1	来ますなら	きますなら
+provisional polite 2	来ますならば	きますならば
+provisional negative 1	来なければ	こなければ
+provisional negative polite 1	来ませんなら	きませんなら
+provisional negative polite 2	来ませんならば	きませんならば
 potential 1	来られる	こられる
 potential 2	来れる	これる
 potential polite 1	来られます	こられます
@@ -946,9 +946,9 @@ volitional polite 1	来ましょう	きましょう
 volitional negative 1	来まい	こまい
 volitional negative polite 1	来ますまい	きますまい
 imperative 1	来い	こい
-imperative polite 1	来なさい	こなさい
+imperative polite 1	来なさい	きなさい
 imperative negative 1	来るな	くるな
-imperative negative polite 1	来なさるな	こなさるな
+imperative negative polite 1	来なさるな	きなさるな
 conditional 1	来たら	きたら
 conditional polite 1	来ましたら	きましたら
 conditional negative 1	来なかったら	こなかったら
