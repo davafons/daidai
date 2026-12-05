@@ -95,6 +95,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- ない, なかった, なければ and the rest reach ある as its negative, and
+  ことがない reaches ことがある. The conjugator writes ある's negative as
+  ない, and nothing read it back.
 - The polite forms daidai conjugates read back: 行きますなら, 行きませんなら
   and their ならば, 行きませんで, 行きませんでしたら and 行きませんでしたり
   reach 行く.

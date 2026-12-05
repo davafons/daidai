@@ -146,6 +146,13 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -ます], chain("食べました", "食べる")
   end
 
+  # ある's negative is ない, an adjective of its own, so its forms reach both.
+  def test_aru_takes_nai_as_its_negative
+    %w[ない なかった なければ なくて].each { assert accepted?(_1, "ある", "v5r-i"), _1 }
+    assert_equal %w[negative], chain("ことがない", "ことがある")
+    assert_equal %w[-た], shortest("なかった", "ない").inflections
+  end
+
   # Rare but attested: ますなら stands in for the ば form ますれ, and ません
   # takes で, でしたら and でしたり as the copula does.
   def test_the_polite_forms_take_nara_te_tara_and_tari

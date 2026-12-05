@@ -458,7 +458,11 @@ module Daidai
           [ "ではありません", "です", %w[copula -ません], %w[copula] ],
           [ "じゃありません", "です", %w[copula -ません], %w[copula] ],
           # 死になさるな (0.3.0).
-          [ "なさるな", "なさい", [], %w[-なさい] ]
+          [ "なさるな", "なさい", [], %w[-なさい] ],
+          # ある's negative is ない, which is also an adjective, so ことがない
+          # reaches ことがある. Every chain it adds to a common word extends one
+          # that already reaches ない, and the shorter chain still wins.
+          [ "ない", "ある", %w[adj-i], %w[v5] ]
         ] },
         { after: %w[さない す], rules: [ [ "さない", "する", %w[adj-i], %w[vs-s] ] ] }
       ],

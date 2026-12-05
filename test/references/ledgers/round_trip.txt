@@ -103,13 +103,13 @@ v5k-s alternative 1  2/74	# e.g. でったり, てったり
 v5k-s conditional 1  2/74	# e.g. でったら, てったら
 v5k-s past 1  2/74	# e.g. でった, てった
 v5k-s te 1  2/74	# e.g. でって, てって
-v5r-i alternative negative 1  100/100	# e.g. なかったり, なかったり, なかったり
-v5r-i conditional negative 1  100/100	# e.g. なかったら, なかったら, なかったら
-v5r-i non_past negative 1  100/100	# e.g. ない, ない, ない
-v5r-i past negative 1  100/100	# e.g. なかった, なかった, なかった
-v5r-i provisional negative 1  100/100	# e.g. なければ, なければ, なければ
-v5r-i te negative 1  100/100	# e.g. なくて, なくて, なくて
-v5r-i te negative 2  100/100	# e.g. ないで, ないで, ないで
+v5r-i alternative negative 1  10/100	# e.g. なかったり, なかったり, 用がなかったり
+v5r-i conditional negative 1  10/100	# e.g. なかったら, なかったら, 用がなかったら
+v5r-i non_past negative 1  10/100	# e.g. ない, ない, 用がない
+v5r-i past negative 1  10/100	# e.g. なかった, なかった, 用がなかった
+v5r-i provisional negative 1  10/100	# e.g. なければ, なければ, 用がなければ
+v5r-i te negative 1  10/100	# e.g. なくて, なくて, 用がなくて
+v5r-i te negative 2  10/100	# e.g. ないで, ないで, 用がないで
 v5u-s alternative 1  6/35	# e.g. 厭うたり, たもうたり, あたえたもうたり
 v5u-s conditional 1  6/35	# e.g. 厭うたら, たもうたら, あたえたもうたら
 v5u-s past 1  6/35	# e.g. 厭うた, たもうた, あたえたもうた
