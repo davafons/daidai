@@ -20,8 +20,8 @@ class ConjugatorTest < Minitest::Test
     assert_equal "書いた", text("書く", "v5k", :past)
     assert_equal "書かなかった", text("書く", "v5k", :past, negative: true)
     assert_equal "書きました", text("書く", "v5k", :past, polite: true)
-    assert_equal "書いて",         text("書く", "v5k", :te)
-    assert_equal "書ける",         text("書く", "v5k", :potential)
+    assert_equal "書いて", text("書く", "v5k", :te)
+    assert_equal "書ける", text("書く", "v5k", :potential)
     assert_equal "書かれる",       text("書く", "v5k", :passive)
     assert_equal "書かせる",       text("書く", "v5k", :causative)
     assert_equal "書かせられる", text("書く", "v5k", :causative_passive)
@@ -52,8 +52,8 @@ class ConjugatorTest < Minitest::Test
     assert_equal "飲んで",  text("飲む", "v5m", :te)
     assert_equal "取って",  text("取る", "v5r", :te)
     assert_equal "買わない", text("買う", "v5u", :non_past, negative: true)
-    assert_equal "買って",   text("買う", "v5u", :te)
-    assert_equal "買おう",   text("買う", "v5u", :volitional)
+    assert_equal "買って", text("買う", "v5u", :te)
+    assert_equal "買おう", text("買う", "v5u", :volitional)
   end
 
   def test_iku_irregular_euphony
@@ -107,8 +107,8 @@ class ConjugatorTest < Minitest::Test
   def test_suru_irregular
     assert_equal "しない", text("する", "vs-i", :non_past, negative: true)
     assert_equal "できる", text("する", "vs-i", :potential)
-    assert_equal "しろ",   text("する", "vs-i", :imperative)
-    assert_equal "して",   text("する", "vs-i", :te)
+    assert_equal "しろ", text("する", "vs-i", :imperative)
+    assert_equal "して", text("する", "vs-i", :te)
   end
 
   # 来る exercises both the kanji form (constant 来) and the reading's vowel shift.
@@ -118,10 +118,10 @@ class ConjugatorTest < Minitest::Test
     assert_equal "こない", w.non_past(negative: true).reading
     assert_equal "来ます", w.non_past(polite: true).kanji
     assert_equal "きます", w.non_past(polite: true).reading
-    assert_equal "来て",   w.te.kanji
-    assert_equal "きて",   w.te.reading
-    assert_equal "来い",   w.imperative.kanji
-    assert_equal "こい",   w.imperative.reading
+    assert_equal "来て", w.te.kanji
+    assert_equal "きて", w.te.reading
+    assert_equal "来い", w.imperative.kanji
+    assert_equal "こい", w.imperative.reading
   end
 
   def test_i_adjective
@@ -173,8 +173,8 @@ class ConjugatorTest < Minitest::Test
   def test_remaining_godan_forms
     assert_equal "書き", text("書く", "v5k", :stem) # continuative / masu-stem
     assert_equal "書いたり", text("書く", "v5k", :alternative)
-    assert_equal "書こう",    text("書く", "v5k", :volitional)
-    assert_equal "書くな",    text("書く", "v5k", :imperative, negative: true) # prohibitive
+    assert_equal "書こう", text("書く", "v5k", :volitional)
+    assert_equal "書くな", text("書く", "v5k", :imperative, negative: true) # prohibitive
     assert_equal "書かれます", text("書く", "v5k", :passive, polite: true)
   end
 

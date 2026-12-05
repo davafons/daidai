@@ -56,8 +56,8 @@ class DaidaiTest < Minitest::Test
   def test_keyword_modifiers
     w = Daidai.conjugate("書く", "v5k")
     assert_equal "書く", w.non_past.to_s
-    assert_equal "書かない",         w.non_past(negative: true).to_s
-    assert_equal "書きます",         w.non_past(polite: true).to_s
+    assert_equal "書かない", w.non_past(negative: true).to_s
+    assert_equal "書きます", w.non_past(polite: true).to_s
     assert_equal "書きませんでした", w.past(negative: true, polite: true).to_s
   end
 
