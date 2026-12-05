@@ -77,6 +77,49 @@ namespace :references do
     File.write(File.join(REFERENCES_DIR, "junimorph.tsv"), junimorph)
     puts "junimorph.tsv: #{junimorph.lines.size} forms"
   end
+
+  # Yomitan's LanguageTransformer and Japanese transforms, and 10ten's
+  # deinflect.ts, at the pinned commits, under tmp/peers/. Each file is read as
+  # published but for its one import outside these files, which the runner has
+  # no use for: Yomitan's logger and 10ten's katakana-to-hiragana helper.
+  def fetch_peers
+    yomitan = "tmp/peers/yomitan-#{YOMITAN_COMMIT}"
+    tenten = "tmp/peers/tenten-#{TENTEN_COMMIT}"
+    yomitan_raw = "https://raw.githubusercontent.com/yomidevs/yomitan/#{YOMITAN_COMMIT}"
+    tenten_raw = "https://raw.githubusercontent.com/birchill/10ten-ja-reader/#{TENTEN_COMMIT}"
+    fetch_peer(yomitan, "ext/js/language/language-transformer.js", yomitan_raw,
+               "import {log} from '../core/log.js';" => "const log = {warn() {}};")
+    fetch_peer(yomitan, "ext/js/language/language-transforms.js", yomitan_raw)
+    fetch_peer(yomitan, "ext/js/language/ja/japanese-transforms.js", yomitan_raw)
+    fetch_peer(tenten, "deinflect.ts", "#{tenten_raw}/src/background",
+               "import { kanaToHiragana } from '@birchill/normal-jp';" =>
+                 "const kanaToHiragana = (text: string) => text.replace(/[\\u30a1-\\u30f6]/g, " \
+                 "(c) => String.fromCharCode(c.charCodeAt(0) - 0x60));")
+    [ yomitan, tenten ]
+  end
+
+  def fetch_peer(dir, path, base, replacements = {})
+    dest = File.join(dir, path)
+    return if File.exist?(dest)
+
+    source = fetch("#{base}/#{path}")
+    replacements.each do |from, to|
+      abort "#{base}/#{path} no longer has #{from}" unless source.include?(from)
+      source = source.sub(from, to)
+    end
+    FileUtils.mkdir_p(File.dirname(dest))
+    File.write(dest, source)
+  end
+
+  desc "Ask daidai, Yomitan and 10ten the same deinflection questions (needs bun and the network) " \
+       "[COMMON=tsv of words and JMdict codes]"
+  task :compare do
+    require "fileutils"
+
+    abort "Install bun: it runs Yomitan's and 10ten's code." unless system("bun", "--version", out: File::NULL)
+    sh "ruby", "-Ilib", "script/compare.rb", *fetch_peers,
+       ENV.fetch("COMMON", File.join(REFERENCES_DIR, "words.tsv"))
+  end
 end
 
 desc "Diff every deinflection and conjugation against another checkout: rake snapshot BASE=../daidai"

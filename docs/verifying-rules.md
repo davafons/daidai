@@ -31,9 +31,64 @@ another checkout proves only that nothing changed.
 | Peer test suites: Yomitan's and 10ten's deinflection cases (`yomitan.tsv`, `tenten.tsv`) | cases other deinflectors already know to get right | Ledgers `yomitan.txt`, `tenten.txt`; `rake references:refresh` fetches the pinned commits |
 | Oracle agreement: deinflect J-UniMorph's forms (`junimorph.tsv`) and compare lemma and features | wrong lemma or wrong label on forms written by someone else | Ledger `junimorph.txt`, per feature bundle |
 | Conjugator against J-UniMorph: its forms of 107 regular verbs must be in daidai's paradigm, in the cell their features name | a wrong conjugated form, for the classes J-UniMorph covers | Ledger `junimorph_conjugations.txt`; Wiktionary tables, for the irregular classes, still to build |
+| Peer comparison: the same surfaces through daidai, Yomitan's LanguageTransformer and 10ten's `deinflect` at their pinned commits | whether daidai reads more or less than its peers, and what it reads that no peer does | By hand: `rake references:compare` (needs bun and the network), see below |
 | Analyzer agreement: compare with Sudachi's and UniDic's lemma and 活用形 for the same surface | disagreements worth a look; neither analyzer is ground truth | To build |
 | Labels against grammar references | an English label that misnames the grammar | By hand, per release |
 | Corpus recall: real sentences whose inflected words daidai cannot reach | gaps that matter in real text | In Shirabe (`tokenizer_eval:deinflection`, Tatoeba corpus) |
+
+### Peer comparison
+
+`rake references:compare` fetches Yomitan's `language-transformer.js` and
+Japanese transforms at `YOMITAN_COMMIT`, and 10ten's `deinflect.ts` at
+`TENTEN_COMMIT`, into `tmp/peers/`, runs them with bun through
+`script/peers.mjs`, and asks each engine the same question of each surface:
+does it reach the expected word in the expected class? The engines name their
+inflections and word types differently, so only the lemma and a coarse class
+(v1, v5, vk, vs, vz, adj-i) are compared, a noun that takes する counts as
+reached through either itself or its する verb, and each engine's own
+reasons are ignored. Neither peer runs its text preprocessors here (10ten's
+own katakana folding inside `deinflect` aside). The full lists, including
+every surface exactly one engine gets right or wrong, go to
+`tmp/peers/compare/`.
+
+Only J-UniMorph is independent of all three engines. `words.tsv` asks whether
+a peer reads the forms daidai's conjugator writes, and each test suite was
+written for its own engine, so read those rows as a measure of overlap. The
+results on 2026-12-05:
+
+| Reference | Cases | daidai | Yomitan | 10ten |
+|---|---:|---:|---:|---:|
+| J-UniMorph, forms that start with the lemma's stem | 9,363 | 9,328 | 7,018 | 6,129 |
+| J-UniMorph, お〜になる, お〜する, お〜ください | 1,035 | 0 | 0 | 0 |
+| `words.tsv`, every form daidai writes (adj-na and cop left out) | 94,978 | 93,235 | 73,690 | 71,725 |
+| Yomitan's cases | 1,429 | 1,417 | 1,425 | 671 |
+| 10ten's cases | 234 | 196 | 155 | 234 |
+| JMdict common headwords (38,420) read as another of them, fewer is better | | 2,136 | 2,065 | 1,850 |
+
+No case has daidai as the only engine that answers wrong. The 8 cases only
+Yomitan gets are the historical godan volitionals daidai withdraws (行かう).
+Of the 491 only 10ten gets, 428 are forms daidai's own conjugator writes and
+the round-trip ledger already lists: the vs-s potential in しえる, which the
+rules leave out on purpose (see the 10ten ledger), the v5aru くださいなさい and
+the bare ichidan stem 見. The rest are 10ten's own cases
+(katakana endings such as 走りマス, no repeated reason in a chain, 致す and
+ござる as auxiliaries, ざるを得ない) and J-UniMorph's 25 short
+causative-passives of す verbs, 押さされる for 押す, which Yomitan's cases
+list as a chain that must not deinflect.
+
+Daidai's extra reach costs readings: it reads more common headwords as
+another than either peer does. The 135 readings no peer makes come from its
+own rules, some lexicalized and harmless (付いてくる as 付く, 読みにくい as 読む),
+others collisions in kana: the -な imperative (みな as みる, おかしな as おかす),
+the continuative of -てくる (こうてき as こう), and ない as the negative of ある,
+which carries every adjective derivation of ない to ある (なき, なげ, へん). A
+change to the rules should not move these numbers by accident: run the task
+before and after it.
+
+The last row needs a list of words; without `COMMON`, the task uses
+`words.tsv`. The 38,420 headwords were JMdict's common writings with their
+codes (`COMMON=path.tsv`, one writing and comma-separated codes a line),
+which are not committed.
 
 ### Upstream and daidai's own rules
 
