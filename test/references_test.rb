@@ -35,6 +35,12 @@ class ReferencesTest < Minitest::Test
                   References.junimorph_conjugations
   end
 
+  def test_wiktionary_conjugations
+    assert_ledger "wiktionary_conjugations",
+                  "Wiktionary's forms of the irregular classes (wiktionary.tsv) daidai's conjugator does not produce",
+                  References.wiktionary_conjugations
+  end
+
   def test_conjugation_snapshot
     path = File.join(References::DIR, "conjugations.txt")
     lines = References.conjugation_snapshot

@@ -30,7 +30,8 @@ another checkout proves only that nothing changed.
 | Yomitan drift: `rake daidai:check_transforms` | upstream rule fixes and additions daidai lacks | Automated |
 | Peer test suites: Yomitan's and 10ten's deinflection cases (`yomitan.tsv`, `tenten.tsv`) | cases other deinflectors already know to get right | Ledgers `yomitan.txt`, `tenten.txt`; `rake references:refresh` fetches the pinned commits |
 | Oracle agreement: deinflect J-UniMorph's forms (`junimorph.tsv`) and compare lemma and features | wrong lemma or wrong label on forms written by someone else | Ledger `junimorph.txt`, per feature bundle |
-| Conjugator against J-UniMorph: its forms of 107 regular verbs must be in daidai's paradigm, in the cell their features name | a wrong conjugated form, for the classes J-UniMorph covers | Ledger `junimorph_conjugations.txt`; Wiktionary tables, for the irregular classes, still to build |
+| Conjugator against J-UniMorph: its forms of 107 regular verbs must be in daidai's paradigm, in the cell their features name | a wrong conjugated form, for the classes J-UniMorph covers | Ledger `junimorph_conjugations.txt` |
+| Conjugator against Wiktionary: the modern conjugation tables of 132 words of the irregular classes J-UniMorph leaves out (vs, vs-s, vs-i, vk, v5k-s, v5aru, v5r-i, v5u-s, adj-ix, cop), from kaikki.org (`wiktionary.tsv`) | a wrong or missing form in an irregular class | Ledger `wiktionary_conjugations.txt`; `rake references:wiktionary` re-reads the tables |
 | Peer comparison: the same surfaces through daidai, Yomitan's LanguageTransformer and 10ten's `deinflect` at their pinned commits | whether daidai reads more or less than its peers, and what it reads that no peer does | By hand: `rake references:compare` (needs bun and the network), see below |
 | Analyzer agreement: compare with Sudachi's and UniDic's lemma and 活用形 for the same surface | disagreements worth a look; neither analyzer is ground truth | To build |
 | Labels against grammar references | an English label that misnames the grammar | By hand, per release |
@@ -133,9 +134,16 @@ A consumer that runs the rules elsewhere exports the merged set with
   ([paper](https://aclanthology.org/2024.sigmorphon-1.2)). It leaves out
   noun + する verbs and keeps only 来る and する as irregular, so it does not
   cover `vs`, `vs-s`, `v5k-s` or `v5aru`.
-- **Wiktionary conjugation tables**, extracted as JSON Lines by
+- **Wiktionary conjugation tables** (CC BY-SA 4.0), extracted as JSON Lines by
   [wiktextract](https://github.com/tatuylonen/wiktextract) and published at
-  [kaikki.org](https://kaikki.org/dictionary/Japanese/).
+  [kaikki.org](https://kaikki.org/dictionary/Japanese/). kaikki.org's pages are
+  not dated, so `wiktionary.tsv` records the day it read them and each file's
+  sha256. The words are those of `words.tsv` in each irregular class that have
+  a table, then JMdict's other words of the class, up to 40 a class; the
+  irregular classes are small on Wiktionary too (one v5r-i word, ある, and two
+  adj-ix). Wiktionary gives some words JMdict files as vs-i the godan forms
+  of a single-kanji verb (恋さない, しようとさない), and a word it conjugates as
+  regular godan (厭った) disagrees with JMdict's class rather than with daidai.
 - **Sudachi** through [kabosu](https://github.com/davafons/kabosu), and
   **UniDic** through MeCab ([UniDic](https://clrd.ninjal.ac.jp/unidic/)): two
   analyzers that name a surface's lemma, 活用型 and 活用形.

@@ -132,6 +132,69 @@ module References
     tally(buckets)
   end
 
+  # Wiktionary's modern conjugation tables (wiktionary.tsv) for the irregular
+  # classes J-UniMorph leaves out: a form whose tags name a cell of daidai's
+  # paradigm must be in that cell, written as the word or as one of its
+  # readings. Stems, the attributive, and the negatives in ぬ, ん and ず have no
+  # cell and are left out, and so is another spelling of a kana word (有った
+  # for ある).
+  def wiktionary_conjugations
+    buckets = Hash.new { |h, k| h[k] = { missed: 0, total: 0, examples: [] } }
+    rows("wiktionary.tsv").group_by { _1.first(2) }.each do |(lemma, code), entries|
+      words = wiktionary_readings(lemma, code, entries).filter_map { Daidai.conjugate(lemma, code, reading: _1) }
+      entries.each do |*, form, tags|
+        next if form.match?(/\p{Han}/) && !lemma.match?(/\p{Han}/)
+
+        key = wiktionary_cell(tags.split(","), form) or next
+        bucket = buckets["#{code} #{key}"]
+        bucket[:total] += 1
+        next if words.flat_map(&:forms).any? do |f|
+          [ f.kanji, f.reading ].include?(form) && form_key(f).delete_suffix(" #{f.onum}") == key
+        end
+
+        bucket[:missed] += 1
+        bucket[:examples] << form if bucket[:examples].size < 3
+      end
+    end
+    tally(buckets)
+  end
+
+  # A kanji word's readings are the kana forms its table gives for the
+  # dictionary form (行く: いく and ゆく), less する for a noun that takes it.
+  def wiktionary_readings(lemma, code, entries)
+    readings = entries.filter_map do |*, form, tags|
+      next unless %w[terminative stem,terminative].include?(tags) && lemma.match?(/\p{Han}/) && !form.match?(/\p{Han}/)
+
+      code == "vs" ? form.delete_suffix("する") : form
+    end
+    readings.empty? ? [ nil ] : readings.uniq
+  end
+
+  # Wiktionary's tags, verb and adjective tables alike, as a form of daidai's
+  # paradigm. A potential with another tag is a row wiktextract misreads
+  # (馬鹿にしない as "negative potential"), so it has none.
+  WIKTIONARY_CELLS = {
+    %w[terminative] => "non_past", %w[negative] => "non_past negative", %w[formal] => "non_past polite",
+    %w[perfective] => "past", %w[conjunctive] => "te", %w[continuative negative] => "te negative",
+    %w[conditional hypothetical] => "provisional", %w[passive] => "passive", %w[causative] => "causative",
+    %w[potential] => "potential", %w[volitional] => "volitional", %w[imperative] => "imperative",
+    %w[imperative literary] => "imperative", %w[colloquial imperative] => "imperative",
+    %w[colloquial contraction negative] => "non_past negative",
+    %w[colloquial continuative contraction negative] => "te negative",
+    %w[informal negative] => "non_past negative", %w[informal past] => "past",
+    %w[informal negative past] => "past negative", %w[formal negative] => "non_past negative polite",
+    %w[formal past] => "past polite", %w[formal negative past] => "past negative polite",
+    %w[conditional] => "provisional", %w[conditional past] => "conditional"
+  }.freeze
+
+  def wiktionary_cell(tags, form)
+    key = WIKTIONARY_CELLS[tags.sort] or return
+    return if key == "non_past negative" && !form.end_with?("ない")
+    return if key == "te negative" && !form.end_with?("くて", "ないで")
+
+    key
+  end
+
   # A J-UniMorph bundle, less negation and politeness, as the form of daidai's paradigm it names.
   CELLS = { [] => "non_past", %w[PST] => "past", %w[CAUS PASS] => "causative_passive", %w[CAUS] => "causative",
             %w[PASS] => "passive", %w[ELEV] => "passive", %w[POT] => "potential", %w[INTEN] => "volitional",

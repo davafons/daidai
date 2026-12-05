@@ -9,6 +9,11 @@ require "English"
 REFERENCES_DIR = "test/references"
 TENTEN_COMMIT = "0a8ab6b38262f9c3cc1bf30c28b094cf499c46f5"
 JUNIMORPH_COMMIT = "e349905eb318471a3ddafd3faf9b3f96c227d425"
+# kaikki.org's pages are not dated: each holds wiktextract's latest extraction
+# of English Wiktionary, so wiktionary.tsv records the day it was read and each
+# download's sha256.
+KAIKKI = "https://kaikki.org/dictionary/Japanese"
+KAIKKI_FILES = %w[verb adj].to_h { [ _1, "#{KAIKKI}/pos-#{_1}/kaikki.org-dictionary-Japanese-by-pos-#{_1}.jsonl" ] }
 YOMITAN_CASE = /\{term:\s'([^']*)',\s*source:\s'([^']*)',\s*rule:\s(?:'([^']*)'|null),\s*reasons:\s(\[[^\]]*\]|null)\}/x
 
 namespace :references do
@@ -63,7 +68,7 @@ namespace :references do
     end
   end
 
-  desc "Fetch Yomitan's, 10ten's and J-UniMorph's cases from their pinned commits"
+  desc "Fetch Yomitan's, 10ten's and J-UniMorph's cases from their pinned commits, and Wiktionary's tables"
   task :refresh do
     yomitan = "https://raw.githubusercontent.com/yomidevs/yomitan/#{YOMITAN_COMMIT}/test/language/japanese-transforms.test.js"
     write_cases "yomitan.tsv", "Yomitan test/language/japanese-transforms.test.js at #{YOMITAN_COMMIT} (GPL-3.0)",
@@ -76,6 +81,77 @@ namespace :references do
     junimorph = fetch("https://raw.githubusercontent.com/cl-tohoku/J-UniMorph/#{JUNIMORPH_COMMIT}/jpn")
     File.write(File.join(REFERENCES_DIR, "junimorph.tsv"), junimorph)
     puts "junimorph.tsv: #{junimorph.lines.size} forms"
+
+    Rake::Task["references:wiktionary"].invoke
+  end
+
+  # Whether a Wiktionary headword template is the entry daidai's class
+  # conjugates: 来る is both kuru (vk) and the archaic godan きたる.
+  def wiktionary_head?(code, head)
+    name = head["name"]
+    args = head["args"]
+    case code
+    when "vs" then name == "ja-verb-suru" || (name == "ja-verb" && args["type"] == "suru")
+    when "vs-s", "vs-i" then name == "ja-verb" && args["type"] == "suru"
+    when "vk" then name == "ja-verb" && args["type"] == "kuru"
+    when /\Av5/ then name == "ja-verb" && %w[1 1s].include?(args["type"])
+    when "adj-ix" then name == "ja-adj" && args["infl"] == "is"
+    when "cop" then name == "ja-pos" && args["1"] == "aux"
+    end
+  end
+
+  # An entry's modern conjugation table: its first, unless that is the
+  # classical (ja-conj-bungo) or the extended one (ja-conj-ex, whose ruby
+  # wiktextract runs into the forms: 来こない).
+  def wiktionary_table(forms)
+    start = forms.index { _1["tags"] == [ "table-tags" ] } or return []
+    stop = forms.each_index.find { |i| i > start && forms[i]["tags"] == [ "table-tags" ] } || forms.size
+    rows = forms[(start + 1)...stop]
+    return [] if rows.any? { _1["tags"]&.include?("inflection-template") && _1["form"].start_with?("ja-conj-") }
+
+    rows.select { _1["source"] && _1["tags"] && _1["form"].match?(/\A[\p{Han}\p{Hiragana}\p{Katakana}ー々]+\z/) }
+  end
+
+  desc "Re-read wiktionary.tsv's lemmas' conjugation tables from kaikki.org's current extraction of Wiktionary"
+  task :wiktionary do
+    require "digest"
+    require "fileutils"
+    require "json"
+
+    path = File.join(REFERENCES_DIR, "wiktionary.tsv")
+    lemmas = File.readlines(path, chomp: true).grep_v(/\A(#|\z)/).map { _1.split("\t").first(2) }.uniq
+    wanted = lemmas.group_by(&:first)
+    FileUtils.mkdir_p("tmp/kaikki")
+    sums = KAIKKI_FILES.map do |pos, url|
+      sh "curl", "-fsSL", "-o", "tmp/kaikki/#{pos}.jsonl", url
+      "#{url} sha256 #{Digest::SHA256.file("tmp/kaikki/#{pos}.jsonl").hexdigest}"
+    end
+    tables = Hash.new { |h, k| h[k] = [] }
+    KAIKKI_FILES.each_key do |pos|
+      File.foreach("tmp/kaikki/#{pos}.jsonl") do |line|
+        entry = JSON.parse(line)
+        wanted.fetch(entry["word"], []).each do |lemma, code|
+          next unless (entry["head_templates"] || []).any? { wiktionary_head?(code, _1) }
+
+          tables[[ lemma, code ]].concat(wiktionary_table(entry["forms"] || []))
+        end
+      end
+    end
+    extraction = fetch("#{KAIKKI}/index.html")[/\d{4}-\d\d-\d\d from the enwiktionary dump dated \d{4}-\d\d-\d\d/]
+    File.open(path, "w") do |out|
+      out.puts "# Wiktionary's conjugation tables (CC BY-SA 4.0) as wiktextract extracts them, from kaikki.org"
+      out.puts "# (extracted #{extraction}), read on #{Time.now.utc.strftime("%F")}:"
+      sums.each { out.puts "#   #{_1}" }
+      out.puts "# Lemmas, by JMdict class (EDRDG, CC BY-SA 4.0): words.tsv's words with a table, then JMdict's"
+      out.puts "# common writings, then the rest, up to 40 a class. `rake references:wiktionary` keeps the lemmas."
+      out.puts "# lemma\tclass\tform\ttags"
+      lemmas.each do |key|
+        rows = tables[key].map { [ _1["form"], _1["tags"].sort.join(",") ] }.uniq
+        warn "No Wiktionary table for #{key.join(" ")}" if rows.empty?
+        rows.each { |form, tags| out.puts [ *key, form, tags ].join("\t") }
+      end
+    end
+    puts "wiktionary.tsv: #{lemmas.size} lemmas"
   end
 
   # Yomitan's LanguageTransformer and Japanese transforms, and 10ten's

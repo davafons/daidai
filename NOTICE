@@ -58,3 +58,9 @@ Test references (test/references/, not shipped in the gem)
 
     junimorph.tsv is J-UniMorph's jpn file, by Matsuzaki et al., CC BY 4.0.
     https://github.com/cl-tohoku/J-UniMorph
+
+    wiktionary.tsv holds conjugation tables from English Wiktionary, by its
+    contributors, CC BY-SA 4.0, as extracted by wiktextract and published by
+    kaikki.org. https://en.wiktionary.org/wiki/Wiktionary:Main_Page
+    https://kaikki.org/dictionary/Japanese/
+    https://github.com/tatuylonen/wiktextract
