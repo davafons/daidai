@@ -708,12 +708,13 @@ class DeinflectorTest < Minitest::Test
     refute accepted?("読むべきに", "読む", "v5m")
   end
 
-  # A na-adjective takes すぎる and さ on its bare stem. Its そう is left out.
-  def test_na_adjectives_take_sugiru_and_sa
-    { "静かすぎる" => %w[静か adj-na], "静か過ぎた" => %w[静か adj-na], "便利さ" => %w[便利 adj-na] }.each do |surface, (base, pos)|
+  # A na-adjective takes すぎる on its bare stem. Its そう and さ are left out.
+  def test_na_adjectives_take_sugiru
+    { "静かすぎる" => %w[静か adj-na], "静か過ぎた" => %w[静か adj-na] }.each do |surface, (base, pos)|
       assert accepted?(surface, base, pos), surface
     end
     refute(Daidai.deinflect("かんそう").any? { _1.term == "かん" && _1.inflections == %w[-そう] })
+    refute(Daidai.deinflect("けさ").any? { _1.term == "け" && _1.inflections == %w[-さ] })
   end
 
   # とる contracts ている (行っとる); どる is its voiced twin for でいる, as とく

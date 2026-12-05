@@ -123,8 +123,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (行かなければなりませんでした, 食べてはいけませんでした), and so do
   permission and exemption without も (行っていい, 行かなくていい).
 - 読んどる, 読んどった and 泳いどる deinflect, as 行っとる already did.
-- A na-adjective's すぎる and さ deinflect: 静かすぎる and 便利さ reach their
-  na-adjective.
+- A na-adjective's すぎる deinflects: 静かすぎる reaches 静か.
 - 〜そう, 〜べき, 〜がち and 〜っぱなし deinflect before the copula:
   おいしそうです, 降りそうだった, 読むべきではない, 忘れがちだ and
   開けっぱなしだった reach their words, and so does おいしそうに.
