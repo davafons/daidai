@@ -62,8 +62,13 @@ module Daidai
     TRANSFORMS = {
       # 静かに (0.4.0).
       "adverbial" => { at: :start, rules: [ [ "に", "", [], %w[adj-na] ] ] },
-      # 静かなら: the copula's conditional.
-      "-なら" => { at: :start, rules: [ [ "なら", "だ", [], %w[copula] ], [ "ならば", "だ", [], %w[copula] ] ] },
+      # 静かなら: the copula's conditional. After ます and ません it stands in
+      # for their rare ば forms (行きますなら for 行きますれば).
+      "-なら" => { at: :start, rules: [
+        [ "なら", "だ", [], %w[copula] ], [ "ならば", "だ", [], %w[copula] ],
+        [ "ますなら", "ます", [], %w[-ます] ], [ "ますならば", "ます", [], %w[-ます] ],
+        [ "ませんなら", "ません", [], %w[-ません] ], [ "ませんならば", "ません", [], %w[-ません] ]
+      ] },
       # 勉強する reaches its noun 勉強 (0.3.0).
       "suru" => { at: :start, rules: [ [ "する", "", %w[vs], %w[vs-noun] ] ] },
       # である, the formal copula, conjugating as ある does (であった, であれば).
@@ -403,7 +408,9 @@ module Daidai
     # `after:` anchor is an upstream rule's [inflected, deinflected].
     RULES = {
       # The copula's past, conditional, te-form and negatives (0.3.0, 0.4.0).
-      "-たら" => [ { at: :start, rules: [ [ "だったら", "だ", [], %w[copula] ], [ "でしたら", "です", [], %w[copula] ] ] } ],
+      # ません takes the copula's endings too (行きませんでしたら).
+      "-たら" => [ { at: :start, rules: [ [ "だったら", "だ", [], %w[copula] ], [ "でしたら", "です", [], %w[copula] ],
+                                          [ "ませんでしたら", "ません", [], %w[-ません] ] ] } ],
       "-た" => [ { at: :start, rules: [ [ "だった", "だ", %w[-た], %w[copula] ], [ "でした", "です", %w[-た], %w[copula] ] ] } ],
       # です after an i-adjective (高いです), so also after ない and たい, and
       # after its past (高かったです). Yomitan's です is the copula's alone.
@@ -420,9 +427,10 @@ module Daidai
         # only (WITHDRAWN).
         { after: %w[ます る], rules: HONORIFIC_STEMS.map { |stem, verb| [ "#{stem}ます", verb, %w[-ます], %w[v5d] ] } }
       ],
-      "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ] ] } ],
+      "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ], [ "ませんで", "ません", [], %w[-ません] ] ] } ],
       # しましたり (0.3.0).
-      "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ], [ "だったり", "だ", [], %w[copula] ] ] } ],
+      "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ], [ "だったり", "だ", [], %w[copula] ],
+                                          [ "ませんでしたり", "ません", [], %w[-ません] ] ] } ],
       # どる for でいる (読んどる), the voiced twin of upstream's とる, as -おく
       # has どく beside とく. Only after the ん and い of a voiced て-form: a
       # bare どる → で fed the copula's で, so もどる read as も.

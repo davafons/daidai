@@ -146,6 +146,18 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -ます], chain("食べました", "食べる")
   end
 
+  # Rare but attested: ますなら stands in for the ば form ますれ, and ません
+  # takes で, でしたら and でしたり as the copula does.
+  def test_the_polite_forms_take_nara_te_tara_and_tari
+    { "行きますなら" => %w[-なら -ます], "行きますならば" => %w[-なら -ます],
+      "行きませんなら" => %w[-なら negative -ます], "行きませんならば" => %w[-なら negative -ます],
+      "行きませんで" => %w[-て negative -ます], "行きませんでしたら" => %w[-たら negative -ます],
+      "行きませんでしたり" => %w[-たり negative -ます] }.each do |surface, inflections|
+      assert_equal inflections, shortest(surface, "行く")&.inflections, surface
+      assert accepted?(surface, "行く", "v5k-s"), surface
+    end
+  end
+
   def test_dictionary_form_flag
     found = Daidai.deinflect("食べてる").find { |d| d.term == "食べる" }
 

@@ -95,6 +95,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The polite forms daidai conjugates read back: 行きますなら, 行きませんなら
+  and their ならば, 行きませんで, 行きませんでしたら and 行きませんでしたり
+  reach 行く.
 - くれ and 〜てくれ (読んでくれ) read as the imperative of くれる. They read
   as its continuative.
 - でない, でなければ and でなくて read as the copula's negative. They read as
