@@ -5,9 +5,9 @@ require_relative "word"
 
 module Daidai
   # Turns a dictionary-form word + its JMdict part-of-speech into the full
-  # conjugation paradigm. This is a faithful Ruby port of jconj's table-driven
-  # algorithm (Stuart McGraw / EDRDG; GPL) — all the linguistic knowledge lives
-  # in the vendored tables, this just applies them.
+  # conjugation paradigm. This is a Ruby port of jconj's table-driven algorithm
+  # (Stuart McGraw / EDRDG; GPL): the vendored tables, with Tables' errata,
+  # hold the grammar, and SAHEN_STEM orders a vs-s verb's negatives.
   module Conjugator
     # The four (negative?, polite?) quadrants every conjugation is generated in.
     QUADRANTS = [ [ false, false ], [ false, true ], [ true, false ], [ true, true ] ].freeze
@@ -124,7 +124,7 @@ module Daidai
       # Port of jconj `construct()`: drop `stem` trailing characters (plus one
       # more when a euphonic change applies to this script), then append the
       # euphonic stem char and the okurigana. Whether `text` is treated as kana
-      # (euphr) or kanji (euphk) is decided by its next-to-last character — the
+      # (euphr) or kanji (euphk) is decided by its next-to-last character, the
       # one that actually inflects. Katakana counts as kana, so カッコイイ takes
       # いい's よ (カッコよかった). The endings are hiragana, as a katakana word
       # is usually inflected (スゴかった), except where they repeat the word's

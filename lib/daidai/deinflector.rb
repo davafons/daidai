@@ -103,18 +103,22 @@ module Daidai
   # Both are GPL-3.0; see NOTICE. Unlike Daidai's forward tables, these rules also
   # cover colloquial contractions (てる, ちゃう, とく, …).
   module Deinflector
+    # The JMdict classes whose paradigm departs from a regular class's in a few
+    # cells (行った, not 行いた), each mapped to that class. The rules cannot tell
+    # the two apart, so matches_pos? holds these classes to the conjugator.
     IRREGULAR_POS = { "v5k-s" => "v5k", "v5u-s" => "v5u", "v5r-i" => "v5r", "v5aru" => "v5r", "v1-s" => "v1",
                       "adj-ix" => "adj-i", "vs-s" => "vs-i" }.freeze
+    # The rules whose base is a cell of the conjugator's paradigm (-た the past,
+    # -ば the provisional, short causative its second causative), so for an
+    # irregular class the base must be one of the word's forms.
     GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ば", "-たら", "-たり", "potential", "passive",
                         "causative", "short causative", "volitional", "imperative" ].freeze
 
-    # Friendly English labels for the deinflection rule names #deinflect emits.
-    # The underlying names (ported from Yomitan) are terse and sometimes symbolic
-    # ("-いる", "-て", "-ます"); these name the grammar instead ("progressive",
-    # "te-form", "polite"). This is daidai's curation, not Yomitan data — it is
-    # the single source of truth for naming an inflection, so consumers localise
-    # these rather than maintain their own map. Keyed by the rule name; see
-    # Deinflector.label for the lookup (which falls back to the name itself).
+    # English labels for the rule names #deinflect emits. The names are
+    # Yomitan's and often spell a suffix ("-いる", "-て", "-ます"); the labels
+    # name the grammar ("progressive", "te-form", "polite"). They are daidai's,
+    # not Yomitan's: a test fails on an emitted name without one, and
+    # Deinflector.label falls back to the name.
     LABELS = {
       "suru" => "suru verb", "copula" => "copula", "-なら" => "conditional (-nara)",
       "-いる" => "progressive", "-て" => "te-form", "-た" => "past",

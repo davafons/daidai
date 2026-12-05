@@ -58,7 +58,7 @@ verb.potential     # => 書ける
 verb.volitional    # => 書こう
 ```
 
-The `reading` is **optional**: conjugation only ever rewrites the okurigana, which is already in the surface form, so the kanji forms need no reading. Pass one only when you also want each form's kana:
+The `reading` is **optional**: conjugation only ever rewrites the okurigana, which is already in the surface form, so the kanji forms need no reading. Pass one when you also want each form's kana, and for a vs-s verb, whose reading decides which negative comes first (察する read さっする gives 察しない, without a reading 察さない):
 
 ```ruby
 verb = Daidai.conjugate("書く", "v5k", reading: "かく")
@@ -132,10 +132,10 @@ Daidai.conjugate("静か", "adj-na").kind    # => :na_adjective  (conjugated via
 ```ruby
 Daidai.conjugatable?("v5k")            # => true
 Daidai.conjugatable?("n")              # => false
-Daidai.conjugatable?(["n", "v1"])      # => true   - first conjugatable code wins
+Daidai.conjugatable?(["n", "v1"])      # => true
 ```
 
-When `pos` is an array, `Daidai.conjugate` likewise picks the first conjugatable code.
+When `pos` is an array, `Daidai.conjugate` conjugates by its first conjugatable code.
 
 ## Conjugate by word alone, with Sudachi
 
@@ -209,10 +209,16 @@ sides of the dictionary lookup to find スゴイ.
 
 Suru nouns and nominal predicates are dictionary candidates too: 勉強しました
 can reach 勉強 with class `vs-noun`, and 静かだった can reach 静か with classes
-`adj-na` and `n`. `matches_pos?` maps these to JMdict tags. For irregular
-subclasses it also checks supported final transformations against the forward
-paradigm. The check retains the intermediate `base_surface`, so a valid
-contraction around an irregular verb is not mistaken for a regularized form.
+`adj-na` and `n`. `matches_pos?` maps these to JMdict tags. An irregular
+class (行く, 問う, ある, くださる, くれる, いい, 愛する) is also held to its
+conjugation: the form the innermost rule started from (`base_surface`) must be
+in the word's paradigm, and an ending the paradigm does not generate must not
+sit on a stem only the regular class writes. 行った and 行っちゃう match 行く
+(v5k-s); 行いた and 行いちゃう do not.
+
+The rules also take apart words that are entries in their own right: からだ
+(体) deinflects to から with the copula. When the surface itself is an entry,
+prefer it over a candidate the rules reached.
 
 This pairs naturally with a dictionary like JMdict: deinflect the query, look up
 each candidate `term`, validate its part of speech, and you have the lemma and the named
@@ -235,16 +241,16 @@ File.write("japanese-transforms.json", JSON.pretty_generate(Daidai::Deinflector.
 
 ## Data & tables
 
-All of the *conjugation* knowledge lives in four tab-separated tables vendored under `lib/daidai/resources/`, taken from **JMdictDB** (the maintained home of these tables; jconj is the standalone reference implementation Daidai ports). (The deinflection rules live beside them as `japanese-transforms.json`; see [Deinflection](#deinflection-inflected-form-to-dictionary-form).)
+The *conjugation* knowledge lives in tab-separated tables vendored under `lib/daidai/resources/`, taken from **JMdictDB** (the maintained home of these tables; jconj is the standalone reference implementation Daidai ports). (The deinflection rules live beside them as `japanese-transforms.json`; see [Deinflection](#deinflection-inflected-form-to-dictionary-form).)
 
 | File | Contents |
 |------|----------|
 | `conj.csv` | conjugation ids and their names |
 | `conjo.csv` | okurigana rules (one per pos / conjugation / negative / polite / variant) |
-| `conotes.csv` | usage notes attached to conjugations |
+| `conotes.csv` | usage notes attached to conjugations, vendored for the drift check; daidai does not read them |
 | `kwpos.csv` | JMdict part-of-speech keywords and their numeric ids |
 
-The conjugator just applies these rules: it drops the citation-form okurigana, applies any euphonic change, and appends the conjugated ending. Nothing is hard-coded per verb, so keeping the tables current keeps the whole gem current. (Japanese conjugation grammar is stable, so these tables change rarely.)
+The conjugator just applies these rules: it drops the citation-form okurigana, applies any euphonic change, and appends the conjugated ending. Nothing is hard-coded per verb. What daidai changes in the tables lives in code beside them, so the files stay byte-identical to upstream: `Daidai::Tables::CONJO_ERRATA` corrects or adds rows, `CONJO_REMOVED` drops rows that are no form of their class, and `Daidai::Conjugator::SAHEN_STEM` orders the two negatives of a vs-s verb by its reading. (Japanese conjugation grammar is stable, so these tables change rarely.)
 
 Refresh the vendored tables from upstream with:
 

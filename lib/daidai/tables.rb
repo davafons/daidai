@@ -3,8 +3,9 @@
 module Daidai
   # The JMdictDB conjugation tables vendored under `resources/`, loaded once
   # when daidai is required and frozen. The files are tab-separated and copied
-  # verbatim from jconj (Stuart McGraw / EDRDG); see NOTICE. Keep them in sync
-  # with upstream via `rake daidai:sync`.
+  # verbatim from JMdictDB (Stuart McGraw / EDRDG); see NOTICE. Keep them in
+  # sync with upstream via `rake daidai:sync`. conotes.csv comes with them for
+  # the drift check, but nothing reads it.
   module Tables
     DIR = File.expand_path("resources", __dir__)
 
@@ -12,6 +13,11 @@ module Daidai
     Okurigana = Data.define(:stem, :okuri, :euphr, :euphk) do
       def initialize(stem:, okuri:, euphr: nil, euphk: nil) = super
     end
+
+    # The i-row kana each godan class ends its continuative in (書き, 待ち).
+    GODAN_I_ROW = { "v5aru" => "い", "v5b" => "び", "v5g" => "ぎ", "v5k" => "き", "v5k-s" => "き", "v5m" => "み",
+                    "v5n" => "に", "v5r" => "り", "v5r-i" => "り", "v5s" => "し", "v5t" => "ち", "v5u" => "い",
+                    "v5u-s" => "い" }.freeze
 
     # Corrections for known errors in the upstream JMdictDB tables, applied at
     # load so the vendored CSVs stay byte-identical to upstream (keeping
@@ -38,11 +44,6 @@ module Daidai
     #   • The -aru honorifics' continuative: upstream has only い, which they
     #     take before ます and as the imperative. Elsewhere it is the regular
     #     り (おっしゃりたい, なさりながら); Wiktionary lists both.
-    # The i-row kana each godan class ends its continuative in (書き, 待ち).
-    GODAN_I_ROW = { "v5aru" => "い", "v5b" => "び", "v5g" => "ぎ", "v5k" => "き", "v5k-s" => "き", "v5m" => "み",
-                    "v5n" => "に", "v5r" => "り", "v5r-i" => "り", "v5s" => "し", "v5t" => "ち", "v5u" => "い",
-                    "v5u-s" => "い" }.freeze
-
     CONJO_ERRATA = {
       [ "v5u", 11, true, false, 1 ] => { stem: 1, okuri: "わなかったら" },
       [ "vs-s", 1, true, false, 2 ] => { stem: 1, okuri: "ない", euphr: "し" },
@@ -66,7 +67,7 @@ module Daidai
     }.freeze
 
     # Upstream rows that are no form of the class, as JMdict code + [conj_id,
-    # onum]. Each goes in every polarity and formality.
+    # onum], removed in every polarity and formality.
     #
     #   • ある has no potential (国際交流基金 lists it among the verbs without
     #     one): あれる is 荒れる. Its short causative あらす is 荒らす, and

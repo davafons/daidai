@@ -13,8 +13,7 @@ require_relative "daidai/deinflector"
 # exposes a small, app-friendly API. Named after the bitter orange, a sibling of
 # sudachi and kabosu.
 #
-#   Daidai.conjugate(kanji: "書く", reading: "かく", pos: "v5k")
-#   #=> Daidai::Result
+#   Daidai.conjugate("書く", "v5k").past.to_s  #=> "書いた"
 #
 #   Daidai.conjugatable?("n")   #=> false
 #   Daidai.conjugatable?("v1")  #=> true
@@ -28,10 +27,11 @@ module Daidai
     #
     # `word` is the dictionary form (kanji surface or kana). `pos` is a JMdict
     # part-of-speech code ("v5k", "adj-i", …) or an array of them; the first
-    # conjugatable one wins. `reading` is optional: pass it only when you also
-    # want each form's kana (conjugation rewrites the okurigana, which is already
-    # in the surface, so the kanji forms need no reading). Returns a Daidai::Word,
-    # or nil when nothing is conjugatable. To conjugate a word whose part of
+    # conjugatable one wins. `reading` fills in each form's kana. The kanji
+    # forms need none, since conjugation rewrites only the okurigana, except for
+    # a vs-s verb: its reading decides which negative comes first (察しない for
+    # さっする, 愛さない for あいする or no reading). Returns a Daidai::Word, or nil
+    # when nothing is conjugatable. To conjugate a word whose part of
     # speech you don't know, or an inflected one, see Daidai::Sudachi.
     def conjugate(word, pos, reading: nil)
       return nil if word.nil? || word.to_s.empty?

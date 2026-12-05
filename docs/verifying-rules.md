@@ -62,7 +62,7 @@ A consumer that runs the rules elsewhere exports the merged set with
   [Tentoku](https://github.com/eridgd/tentoku) is a Python port with its own
   test module.
 - **JMdictDB and jconj**, the source of daidai's conjugation tables, with
-  conjugation notes vendored as `resources/conotes.csv`:
+  conjugation notes vendored, unread, as `resources/conotes.csv`:
   [JMdictDB](https://gitlab.com/yamagoya/jmdictdb), [jconj](https://gitlab.com/yamagoya/jconj).
 - **JMdict part-of-speech codes**, what `v5k-s`, `v5aru`, `v5r-i` and `vs-s`
   mean: [EDRDG Dictionary Codes](https://www.edrdg.org/wiki/index.php/Dictionary_Codes),
