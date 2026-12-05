@@ -369,7 +369,18 @@ module Daidai
       # しましたり (0.3.0).
       "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ], [ "だったり", "だ", [], %w[copula] ] ] } ],
       # The godan negatives of the vs-s verbs (0.4.1), beside the godan さ row.
-      "-ず" => [ { after: %w[さず す], rules: [ [ "さず", "する", [], %w[vs-s] ] ] } ],
+      "-ず" => [
+        { after: %w[さず す], rules: [ [ "さず", "する", [], %w[vs-s] ] ] },
+        # 食べずに, "without eating": upstream's ず ends the word.
+        { at: :end, rules: [
+          [ "ずに", "る", [], %w[v1] ],
+          *{ "か" => "く", "が" => "ぐ", "さ" => "す", "た" => "つ", "な" => "ぬ", "ば" => "ぶ", "ま" => "む",
+             "ら" => "る", "わ" => "う" }.map { |stem, ending| [ "#{stem}ずに", ending, [], %w[v5] ] },
+          [ "さずに", "する", [], %w[vs-s] ], [ "ぜずに", "ずる", [], %w[vz] ], [ "せずに", "する", [], %w[vs] ],
+          [ "為ずに", "為る", [], %w[vs] ], [ "こずに", "くる", [], %w[vk] ], [ "来ずに", "来る", [], %w[vk] ],
+          [ "來ずに", "來る", [], %w[vk] ]
+        ] }
+      ],
       "-ぬ" => [ { after: %w[さぬ す], rules: [ [ "さぬ", "する", [], %w[vs-s] ] ] } ],
       "negative" => [
         { at: :start, rules: [

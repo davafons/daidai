@@ -621,4 +621,13 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[presumptive], shortest("高かろう", "高い").inflections
     assert_equal [ "presumptive (-darou)" ], shortest("会うだろう", "会う").labels
   end
+
+  # 〜ずに, "without doing" (Wiktionary, ず: "-ずに: without").
+  def test_zu_ni
+    { "食べずに" => %w[食べる v1], "行かずに" => %w[行く v5k-s], "せずに" => %w[する vs-i], "来ずに" => %w[来る vk],
+      "読まずに" => %w[読む v5m], "愛さずに" => %w[愛する vs-s] }.each do |surface, (base, pos)|
+      assert_equal %w[-ず], shortest(surface, base)&.inflections, surface
+      assert accepted?(surface, base, pos), surface
+    end
+  end
 end
