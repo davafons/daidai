@@ -98,6 +98,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- 厭うた, 給うて, 賜うたり and たもうたら deinflect, as 問うた already did:
+  their past keeps the う.
 - An adjective's く before する deinflects, and so does its causative:
   高くする, 早くしろ, 高くさせる and 良くさせた reach 高い, 早い and 良い.
 - ない, なかった, なければ and the rest reach ある as its negative, and

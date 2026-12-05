@@ -146,6 +146,13 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -ます], chain("食べました", "食べる")
   end
 
+  # A v5u-s verb's past keeps the う (問うた); upstream lists only some of them.
+  def test_v5u_s_past_keeps_the_u
+    { "厭うた" => "厭う", "給うて" => "給う", "賜うたり" => "賜う", "たもうたら" => "たもう" }.each do |surface, verb|
+      assert accepted?(surface, verb, "v5u-s"), surface
+    end
+  end
+
   # 高くする is the adjective's く and する, and 高くさせる its causative.
   def test_adjective_ku_suru_and_its_causative
     assert_equal %w[suru -く], chain("高くする", "高い")

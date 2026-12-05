@@ -110,10 +110,10 @@ v5r-i past negative 1  10/100	# e.g. なかった, なかった, 用がなかっ
 v5r-i provisional negative 1  10/100	# e.g. なければ, なければ, 用がなければ
 v5r-i te negative 1  10/100	# e.g. なくて, なくて, 用がなくて
 v5r-i te negative 2  10/100	# e.g. ないで, ないで, 用がないで
-v5u-s alternative 1  6/35	# e.g. 厭うたり, たもうたり, あたえたもうたり
-v5u-s conditional 1  6/35	# e.g. 厭うたら, たもうたら, あたえたもうたら
-v5u-s past 1  6/35	# e.g. 厭うた, たもうた, あたえたもうた
-v5u-s te 1  6/35	# e.g. 厭うて, たもうて, あたえたもうて
+v5u-s alternative 1  2/35	# e.g. あたえたまうたり, うらどうたり
+v5u-s conditional 1  2/35	# e.g. あたえたまうたら, うらどうたら
+v5u-s past 1  2/35	# e.g. あたえたまうた, うらどうた
+v5u-s te 1  2/35	# e.g. あたえたまうて, うらどうて
 vs-i potential 1  1/100	# e.g. 出来る
 vs-i potential negative 1  1/100	# e.g. 出来ない
 vs-i potential negative polite 1  1/100	# e.g. 出来ません
