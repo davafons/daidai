@@ -164,6 +164,13 @@ class DeinflectorTest < Minitest::Test
     assert accepted?("良くさせる", "良い", "adj-ix")
   end
 
+  # ご座る, ござる's mixed spelling, takes its ます forms like 御座る.
+  def test_go_za_ru
+    %w[ご座います ご座いません ご座いませんでした].each do |surface|
+      assert(Daidai.deinflect(surface).any? { _1.term == "ご座る" && _1.dictionary_form? }, surface)
+    end
+  end
+
   # ざるを得ない in each spelling, back to the verb in one step.
   def test_zaru_o_enai
     { "やらざるを得ぬ" => "やる", "やらざるえぬ" => "やる", "闘わざるをえなかった" => "闘う", "闘わざる得なかった" => "闘う",

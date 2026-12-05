@@ -58,7 +58,7 @@ module Daidai
     HONORIFIC_STEMS = {
       "ください" => "くださる", "下さい" => "下さる", "なさい" => "なさる", "為さい" => "為さる",
       "いらっしゃい" => "いらっしゃる", "らっしゃい" => "らっしゃる", "おっしゃい" => "おっしゃる", "仰い" => "仰る",
-      "仰有い" => "仰有る", "ござい" => "ござる", "御座い" => "御座る"
+      "仰有い" => "仰有る", "ござい" => "ござる", "御座い" => "御座る", "ご座い" => "ご座る"
     }.freeze
 
     # v5u-s verbs upstream's past rows leave out: their past keeps the う
@@ -568,7 +568,7 @@ module Daidai
                         %w[かろう い], %w[からう い] ],
       # Replaced by suffix rules in RULES, so the honorific verbs' ます forms
       # also follow a word.
-      "-ます" => HONORIFIC_STEMS.except("らっしゃい", "為さい", "御座い").map { |stem, verb| [ "#{stem}ます", verb ] }
+      "-ます" => HONORIFIC_STEMS.except("らっしゃい", "為さい", "御座い", "ご座い").map { |stem, verb| [ "#{stem}ます", verb ] }
     }.freeze
 
     # Conditions daidai lets feed every rule of an upstream transform, keyed by
