@@ -897,6 +897,7 @@ alternative polite 1		くださいましたり
 alternative negative 1		くださらなかったり
 alternative negative polite 1		くださいませんでしたり
 stem 1		ください
+stem 2		くださり
 == 来る vk くる
 non_past 1	来る	くる
 non_past polite 1	来ます	きます

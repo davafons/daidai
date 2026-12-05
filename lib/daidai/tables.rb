@@ -35,6 +35,9 @@ module Daidai
     #   • 来る read with the wrong stem kana in seven cells: くなければ for
     #     こなければ, こなさい and こなさるな for きなさい and きなさるな, and
     #     くますなら(ば) and くませんなら(ば) for きますなら(ば), きませんなら(ば).
+    #   • The -aru honorifics' continuative: upstream has only い, which they
+    #     take before ます and as the imperative. Elsewhere it is the regular
+    #     り (おっしゃりたい, なさりながら); Wiktionary lists both.
     # The i-row kana each godan class ends its continuative in (書き, 待ち).
     GODAN_I_ROW = { "v5aru" => "い", "v5b" => "び", "v5g" => "ぎ", "v5k" => "き", "v5k-s" => "き", "v5m" => "み",
                     "v5n" => "に", "v5r" => "り", "v5r-i" => "り", "v5s" => "し", "v5t" => "ち", "v5u" => "い",
@@ -58,6 +61,7 @@ module Daidai
       [ "vk", 4, true, true, 2 ] => { stem: 1, okuri: "ませんならば", euphr: "き" },
       [ "vk", 10, false, true, 1 ] => { stem: 1, okuri: "なさい", euphr: "き" },
       [ "vk", 10, true, true, 1 ] => { stem: 1, okuri: "なさるな", euphr: "き" },
+      [ "v5aru", 13, false, false, 2 ] => { stem: 1, okuri: "り" },
       **GODAN_I_ROW.to_h { |code, kana| [ [ code, 9, true, true, 1 ], { stem: 1, okuri: "#{kana}ますまい" } ] }
     }.freeze
 

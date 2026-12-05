@@ -96,6 +96,13 @@ class ConjugatorTest < Minitest::Test
     assert_equal %w[愛します], word.variants(:non_past, polite: true).map(&:text)
   end
 
+  # The -aru honorifics take い only before ます and as the imperative; their
+  # continuative is also the regular り (おっしゃりたい, なさりながら).
+  def test_aru_honorifics_list_both_continuatives
+    assert_equal %w[おっしゃい おっしゃり], Daidai.conjugate("おっしゃる", "v5aru").variants(:stem).map(&:text)
+    assert_equal "なさい", text("なさる", "v5aru", :stem)
+  end
+
   def test_ichidan_taberu
     assert_equal "食べない", text("食べる", "v1", :non_past, negative: true)
     assert_equal "食べて", text("食べる", "v1", :te)
