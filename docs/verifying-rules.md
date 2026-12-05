@@ -141,6 +141,12 @@ A consumer that runs the rules elsewhere exports the merged set with
   the [JMdict DTD](https://www.edrdg.org/jmdict/jmdict_dtd_h.html), and the
   [editorial policy](https://www.edrdg.org/wiki/Editorial_policy.html) on when
   a verb is `vs-s`.
+- **JMdict entries themselves**, for every class an entry gives and which
+  writings share it: the [jmdict-simplified](https://github.com/scriptin/jmdict-simplified)
+  JSON release keeps entry ids, cross-references and sense notes. A verdict
+  cites the id (である, 1008340, is both `cop` and `v5r-i`; いい, 2820690,
+  points to 良い, 1605820, sense by sense), and `words.tsv` keeps one class a
+  row, so a form that passes under one of a word's classes can miss under another.
 
 ## Data to test against
 
@@ -225,8 +231,11 @@ For the English labels, the irregular classes and contested forms.
   ますなら replaces the unused ますれ and limits the imperative ませ to four
   honorific verbs; 「[ません](https://kotobank.jp/word/%E3%81%BE%E3%81%9B%E3%82%93-634402)」
   names ませんでした its past; 「[行く](https://kotobank.jp/word/%E8%A1%8C%E3%81%8F-431393)」
-  says ゆく takes no 促音便 (いった, never ゆった); 「[させる](https://kotobank.jp/word/%E3%81%95%E3%81%9B%E3%82%8B-510767)」
-  attaches only to verbs.
+  says ゆく takes no 促音便 (いった, never ゆった) and that its イ音便 ゆいて is no
+  longer in general use; 「[させる](https://kotobank.jp/word/%E3%81%95%E3%81%9B%E3%82%8B-510767)」
+  attaches only to verbs. Their class labels are coarse: both label 愛する
+  サ変, though its godan 愛さない is common, so a godan form of a サ変 verb is
+  settled by attestation, not by the label.
 - 国際交流基金 みんなの教材サイト「[可能形](https://www.kyozai.jpf.go.jp/kyozai/material/BTS00063/ja/render.do)」
   (BTS00063, 「教科書を作ろう」文法解説): the verbs with no potential, ある
   among them. This is the source `Tables::CONJO_REMOVED` cites.
