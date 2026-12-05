@@ -27,8 +27,8 @@ module Daidai
     # the whole row as it should read, added when upstream has none.
     #
     #   • v5u negative conditional (買う → 買わなかったら): upstream conjo.csv stores
-    #     "わかったら", dropping the な. Every other class is correct here (v5u-s
-    #     even has わなかったら), so this one cell is a typo. Without it every
+    #     "わかったら", dropping the な. Every other class has this cell right
+    #     (v5u-s even has わなかったら), so it is a typo. Without it every
     #     godan-u verb's negative ~tara comes out as 買わかったら / 使わかったら / ….
     #   • vs-s negatives: upstream gives only the godan negative (愛さない), which
     #     is wrong for 察する, 達する, 反する and 有する (察しない). The サ変 one
@@ -69,9 +69,11 @@ module Daidai
     # Upstream rows that are no form of the class, as JMdict code + [conj_id,
     # onum], removed in every polarity and formality.
     #
-    #   • ある has no potential (国際交流基金 lists it among the verbs without
-    #     one): あれる is 荒れる. Its short causative あらす is 荒らす, and
-    #     あらされる is 荒らされる.
+    #   • ある has no potential: 国際交流基金 みんなの教材サイト「可能形」
+    #     (BTS00063) lists it among 可能形を持たない動詞, and あれる is 荒れる.
+    #     J-UniMorph lists あれる and 有れる as its potential; it keeps a
+    #     generated form by its web hits, which 荒れる supplies. Its short
+    #     causative あらす is 荒らす, and あらされる is 荒らされる.
     CONJO_REMOVED = [
       [ "v5r-i", 5, 1 ], [ "v5r-i", 7, 2 ], [ "v5r-i", 8, 2 ]
     ].freeze

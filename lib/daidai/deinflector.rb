@@ -38,11 +38,15 @@ module Daidai
 
     private
 
-    # The deinflection classes a JMdict code accepts. A vs-s verb also takes the
-    # godan negative (愛さない), but only after its kanji: in kana, ださない is
-    # 出す and かさない is 貸す. A vs-c verb is the classical す form of a する
-    # verb (屈す), which modern Japanese conjugates as godan (屈さない, 屈した);
-    # its サ変 forms (屈しない) belong to the する entry.
+    # The deinflection classes a JMdict code accepts: every v1 and v5 subclass
+    # (v5uru included) folds into v1 or v5, the other する classes into vs, and
+    # codes the rules name alike (vk, vz, adj-i, adj-na, n) pass through. A vs
+    # code also takes a vs-noun candidate, which matches_pos? accepts before
+    # this runs. A vs-s verb also takes the godan negative (愛さない), but only
+    # after its kanji: in kana, ださない is 出す and かさない is 貸す. A vs-c verb
+    # is the classical す form of a する verb (屈す), which modern Japanese
+    # conjugates as godan (屈さない, 屈した); its サ変 forms (屈しない) belong to
+    # the する entry.
     def classes_for(code)
       case code
       when /\Av1(?:-|\z)/ then %w[v1]
@@ -106,19 +110,22 @@ module Daidai
     # The JMdict classes whose paradigm departs from a regular class's in a few
     # cells (行った, not 行いた), each mapped to that class. The rules cannot tell
     # the two apart, so matches_pos? holds these classes to the conjugator.
+    # Shirabe exports this and GENERATED_RULES to its browser extension, which
+    # runs the same check, so a change here changes that contract too.
     IRREGULAR_POS = { "v5k-s" => "v5k", "v5u-s" => "v5u", "v5r-i" => "v5r", "v5aru" => "v5r", "v1-s" => "v1",
                       "adj-ix" => "adj-i", "vs-s" => "vs-i" }.freeze
     # The rules whose base is a cell of the conjugator's paradigm (-た the past,
     # -ば the provisional, short causative its second causative), so for an
-    # irregular class the base must be one of the word's forms.
+    # irregular class the base must be one of the word's forms. "potential or
+    # passive" is left out: 察せられる is right and the paradigm has no cell for it.
     GENERATED_RULES = [ "-た", "-て", "-ます", "negative", "-ば", "-たら", "-たり", "potential", "passive",
                         "causative", "short causative", "volitional", "imperative" ].freeze
 
-    # English labels for the rule names #deinflect emits. The names are
-    # Yomitan's and often spell a suffix ("-いる", "-て", "-ます"); the labels
-    # name the grammar ("progressive", "te-form", "polite"). They are daidai's,
-    # not Yomitan's: a test fails on an emitted name without one, and
-    # Deinflector.label falls back to the name.
+    # English labels for the rule names #deinflect emits. The names come from
+    # the rules, Yomitan's and daidai's own, and often spell a suffix ("-いる",
+    # "-て", "-ます"); the labels name the grammar ("progressive", "te-form",
+    # "polite"). A test fails on an emitted name without one. The label text is
+    # an API: Shirabe builds its i18n and legend keys from it.
     LABELS = {
       "suru" => "suru verb", "copula" => "copula", "-なら" => "conditional (-nara)",
       "-いる" => "progressive", "-て" => "te-form", "-た" => "past",

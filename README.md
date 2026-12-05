@@ -189,10 +189,11 @@ d.base_surface      # => "食べて"           (surface before the final rule)
 d.to_s              # => "食べる [-いる, -て]"
 ```
 
-`inflections` are the stable rule ids (ported from Yomitan, terse by design);
-`labels` names the grammar for display. `Daidai::Deinflector.label("-いる")` does
-the single lookup (falling back to the id for anything uncurated). Localise the
-labels downstream if your app is multilingual.
+`inflections` are the stable rule ids (Yomitan's and daidai's own, terse by
+design); `labels` names the grammar for display. `Daidai::Deinflector.label("-いる")`
+does the single lookup. Every rule has a label, though a few still read as the
+id (`n-slang`), and the lookup falls back to the id for a name it does not know.
+Localise the labels downstream if your app is multilingual.
 
 Deinflection is rule-based and **dictionary-free**, so it returns *every* base
 form the rules can reach, many of which are not real words (食べてる also yields

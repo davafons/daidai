@@ -204,8 +204,9 @@ class DeinflectorTest < Minitest::Test
   # い for よ before every ending of いい but its plain non-past.
   def test_irregular_classes_reject_a_regular_stem_under_any_rule
     [
-      %w[いく いい adj-ix], %w[いさ いい adj-ix], %w[いそう いい adj-ix], %w[かっこいく かっこいい adj-ix],
-      %w[行いちゃった 行く v5k-s], %w[問っちゃう 問う v5u-s]
+      %w[いく いい adj-ix], %w[いき いい adj-ix], %w[いさ いい adj-ix], %w[いそう いい adj-ix],
+      %w[いすぎる いい adj-ix], %w[かっこいく かっこいい adj-ix], %w[かっこいそう かっこいい adj-ix],
+      %w[行いちゃった 行く v5k-s], %w[行いちゃ 行く v5k-s], %w[行いちまう 行く v5k-s], %w[問っちゃう 問う v5u-s]
     ].each { |surface, base, pos| refute accepted?(surface, base, pos), surface }
     [
       %w[行っちゃう 行く v5k-s], %w[行っちゃった 行く v5k-s], %w[行きそう 行く v5k-s], %w[おっしゃりたい おっしゃる v5aru],
