@@ -164,6 +164,14 @@ class DeinflectorTest < Minitest::Test
     assert accepted?("良くさせる", "良い", "adj-ix")
   end
 
+  # A vs-s verb's godan and ichidan forms reach the する verb, as in 10ten.
+  def test_vs_s_godan_and_ichidan_forms_reach_the_suru_verb
+    { "愛せ" => "愛する", "愛せば" => "愛する", "発そう" => "発する", "発しさせる" => "発する",
+      "発しられる" => "発する" }.each do |surface, verb|
+      assert accepted?(surface, verb, "vs-s"), surface
+    end
+  end
+
   # ご座る, ござる's mixed spelling, takes its ます forms like 御座る.
   def test_go_za_ru
     %w[ご座います ご座いません ご座いませんでした].each do |surface|

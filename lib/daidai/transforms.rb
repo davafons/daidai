@@ -137,6 +137,16 @@ module Daidai
           [ "からう", "い", [], %w[adj-i] ]
         ]
       },
+      # 愛せば, 発そう, 発しられる: a single-kanji する verb (vs-s) also
+      # conjugates as the godan 愛す and the ichidan 愛しる, and those forms
+      # reach the する verb through this rewrite. The godan side takes v5s, a
+      # bit every godan rule sets but the potential's v5d, so 着せる (its own
+      # verb) does not read as the potential of 着する.
+      "vs-s variant" => {
+        at: :start,
+        description: "A vs-s verb conjugated as godan (愛せば, 愛そう) or as ichidan (発しられる).",
+        rules: [ [ "す", "する", %w[v5s], %w[vs-s] ], [ "しる", "する", %w[v1], %w[vs-s] ] ]
+      },
       # 食べないで (0.2.2): Yomitan has no negative te-form in で. Each verb
       # class's row reaches the verb in one step, as -ず does, so the chain
       # does not also say negative.

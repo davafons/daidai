@@ -122,16 +122,16 @@ vs-i stem 1  1/100	# e.g. 為
 vs-s alternative negative 1  19/100	# e.g. あいさなかったり, たいさなかったり, かさなかったり
 vs-s alternative negative 2  28/100	# e.g. かんさなかったり, さっさなかったり, せっさなかったり
 vs-s causative 1  28/100	# e.g. かんしさせる, さっしさせる, せっしさせる
-vs-s causative 3  72/100	# e.g. あいしさせる, 愛しさせる, 対しさせる
+vs-s causative 3  19/100	# e.g. あいしさせる, たいしさせる, かしさせる
 vs-s causative negative 1  28/100	# e.g. かんしさせない, さっしさせない, せっしさせない
-vs-s causative negative 3  72/100	# e.g. あいしさせない, 愛しさせない, 対しさせない
+vs-s causative negative 3  19/100	# e.g. あいしさせない, たいしさせない, かしさせない
 vs-s causative negative polite 1  28/100	# e.g. かんしさせません, さっしさせません, せっしさせません
-vs-s causative negative polite 3  72/100	# e.g. あいしさせません, 愛しさせません, 対しさせません
+vs-s causative negative polite 3  19/100	# e.g. あいしさせません, たいしさせません, かしさせません
 vs-s causative polite 1  28/100	# e.g. かんしさせます, さっしさせます, せっしさせます
-vs-s causative polite 3  72/100	# e.g. あいしさせます, 愛しさせます, 対しさせます
+vs-s causative polite 3  19/100	# e.g. あいしさせます, たいしさせます, かしさせます
 vs-s conditional negative 1  19/100	# e.g. あいさなかったら, たいさなかったら, かさなかったら
 vs-s conditional negative 2  28/100	# e.g. かんさなかったら, さっさなかったら, せっさなかったら
-vs-s imperative 3  100/100	# e.g. あいせ, 愛せ, 対せ
+vs-s imperative 3  47/100	# e.g. あいせ, たいせ, かんせ
 vs-s non_past negative 1  19/100	# e.g. あいさない, たいさない, かさない
 vs-s non_past negative 2  28/100	# e.g. かんさない, さっさない, せっさない
 vs-s past negative 1  19/100	# e.g. あいさなかった, たいさなかった, かさなかった
@@ -149,11 +149,11 @@ vs-s potential negative polite 3  100/100	# e.g. あいしえません, 愛し�
 vs-s potential polite 1  72/100	# e.g. あいせます, 愛せます, 対せます
 vs-s potential polite 2  28/100	# e.g. かんしえます, さっしえます, せっしえます
 vs-s potential polite 3  100/100	# e.g. あいしえます, 愛しえます, 対しえます
-vs-s provisional 2  100/100	# e.g. あいせば, 愛せば, 対せば
+vs-s provisional 2  47/100	# e.g. あいせば, たいせば, かんせば
 vs-s provisional negative 1  19/100	# e.g. あいさなければ, たいさなければ, かさなければ
 vs-s provisional negative 2  28/100	# e.g. かんさなければ, さっさなければ, せっさなければ
 vs-s te negative 1  19/100	# e.g. あいさなくて, たいさなくて, かさなくて
 vs-s te negative 2  19/100	# e.g. あいさないで, たいさないで, かさないで
 vs-s te negative 3  28/100	# e.g. かんさなくて, さっさなくて, せっさなくて
 vs-s te negative 4  28/100	# e.g. かんさないで, さっさないで, せっさないで
-vs-s volitional 2  100/100	# e.g. あいそう, 愛そう, 対そう
+vs-s volitional 2  47/100	# e.g. あいそう, たいそう, かんそう

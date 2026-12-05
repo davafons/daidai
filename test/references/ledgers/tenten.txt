@@ -3,11 +3,6 @@
 # finding until it has a verdict: append "\t# verdict: <who is wrong, and the source>" by hand.
 misses しえる -> する	# deinflects -得る	# verdict: daidai leaves it out: a kana える after the continuative read 見える as 見る and 支援 as する; うる and 得る deinflect
 misses 到着になります -> 到着	# deinflects になる as respectful speech	# verdict: daidai leaves it out: a bare stem before になる read 頼りになる as 頼る and 代わりになる as 代わる (78 such readings over JMdict), so the stem needs its お or ご
-misses 愛せ -> 愛する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
-misses 愛せば -> 愛する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
-misses 発しさせる -> 発する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
-misses 発しられる -> 発する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
-misses 発そう -> 発する	# deinflects additional forms of special class suru-verbs	# verdict: daidai lacks it: vs-s godan forms (愛せる, 愛せば) reach 愛す, not 愛する
 misses 見えになります -> 見える	# deinflects になる as respectful speech	# verdict: daidai leaves it out: a bare stem before になる read 頼りになる as 頼る and 代わりになる as 代わる (78 such readings over JMdict), so the stem needs its お or ご
 misses 読みになります -> 読む	# deinflects になる as respectful speech	# verdict: daidai leaves it out: a bare stem before になる read 頼りになる as 頼る and 代わりになる as 代わる (78 such readings over JMdict), so the stem needs its お or ご
 misses 走っタ -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise

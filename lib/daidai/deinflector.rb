@@ -130,7 +130,8 @@ module Daidai
     # API: consumers key translations on it (Shirabe builds its i18n and legend
     # keys from it), so renaming a label is a breaking change.
     LABELS = {
-      "suru" => "suru verb", "copula" => "copula", "-である" => "formal copula (-dearu)", "-なら" => "conditional (-nara)",
+      "suru" => "suru verb", "vs-s variant" => "suru verb variant",
+      "copula" => "copula", "-である" => "formal copula (-dearu)", "-なら" => "conditional (-nara)",
       "-いる" => "ongoing or resulting state (-teiru)", "-て" => "te-form", "-た" => "past",
       "-ます" => "polite", "negative" => "negative", "passive" => "passive",
       "potential" => "potential", "potential or passive" => "potential / passive",
