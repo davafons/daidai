@@ -716,4 +716,14 @@ class DeinflectorTest < Minitest::Test
     end
     assert accepted?("学生でなければ", "学生", "n")
   end
+
+  # くれ is くれる's imperative, not its continuative (Wikipedia, Japanese
+  # irregular verbs: "〜くれ rather than the expected ×くれろ"). Only the bare
+  # verb and the て-form auxiliary take the rule: かくれ is still 隠れる's stem.
+  def test_kure_is_the_imperative_of_kureru
+    assert_equal %w[imperative], shortest("くれ", "くれる").inflections
+    assert_equal %w[imperative -てくれる -て], shortest("読んでくれ", "読む").inflections
+    assert_equal %w[imperative -てくれる -て], shortest("待ってくれ", "待つ").inflections
+    refute(Daidai.deinflect("かくれ").any? { _1.term == "かくれる" && _1.inflections == %w[imperative] })
+  end
 end

@@ -16,7 +16,8 @@ module Daidai
   # An anchor that a new upstream commit no longer has fails at load.
   #
   # A rule is [inflected, deinflected, conditions in, conditions out], a suffix
-  # rule as Yomitan's suffixInflection takes it.
+  # rule as Yomitan's suffixInflection takes it, or a whole word with
+  # "wholeWord" after them.
   module Transforms
     FILE = File.expand_path("resources/japanese-transforms.json", __dir__)
 
@@ -470,7 +471,11 @@ module Daidai
       # the honorific verbs take, so it needs their い stem.
       "imperative" => [ { at: :start, rules: [
         *HONORIFIC_STEMS.map { |stem, verb| [ stem, verb, [], %w[v5] ] },
-        [ "いませ", "います", [], %w[-ます] ]
+        [ "いませ", "います", [], %w[-ます] ],
+        # くれ, not くれろ: the bare verb and the auxiliary only, as a suffix
+        # くれ would make an imperative of かくれ and おくれ too.
+        [ "くれ", "くれる", [], %w[v1], "wholeWord" ], [ "呉れ", "呉れる", [], %w[v1], "wholeWord" ],
+        [ "てくれ", "てくれる", [], %w[v1] ], [ "でくれ", "でくれる", [], %w[v1] ]
       ] } ]
     }.freeze
 
@@ -526,13 +531,13 @@ module Daidai
 
       def merge_transforms(upstream)
         transforms = upstream.map do |id, transform|
-          added = RULES.fetch(id, []).flat_map { |insertion| suffix_rules(insertion[:rules]).map { [ _1, insertion ] } }
+          added = RULES.fetch(id, []).flat_map { |insertion| rule_hashes(insertion[:rules]).map { [ _1, insertion ] } }
           rules = withdraw(transform.fetch("rules"), WITHDRAWN.fetch(id, []))
           rules = place(rules, added) { _1.values_at("inflected", "deinflected") }
           [ id, transform.merge("rules" => feed(rules, CONDITIONS_IN.fetch(id, []))) ]
         end
         added = TRANSFORMS.map do |id, transform|
-          rules = suffix_rules(transform[:rules])
+          rules = rule_hashes(transform[:rules])
           [ [ id, { "name" => id, "description" => transform[:description], "rules" => rules }.compact ], transform ]
         end
         place(transforms, added, &:first).to_h
@@ -550,9 +555,9 @@ module Daidai
         rules.reject { withdrawn.include?(_1.values_at("inflected", "deinflected")) }
       end
 
-      def suffix_rules(rows)
-        rows.map do |inflected, deinflected, conditions_in, conditions_out|
-          { "type" => "suffix", "conditionsIn" => conditions_in, "conditionsOut" => conditions_out,
+      def rule_hashes(rows)
+        rows.map do |inflected, deinflected, conditions_in, conditions_out, type = "suffix"|
+          { "type" => type, "conditionsIn" => conditions_in, "conditionsOut" => conditions_out,
             "inflected" => inflected, "deinflected" => deinflected }
         end
       end

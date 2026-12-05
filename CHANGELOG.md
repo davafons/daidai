@@ -36,6 +36,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- くれ and 〜てくれ (読んでくれ) read as the imperative of くれる. They read
+  as its continuative.
 - でない, でなければ and でなくて read as the copula's negative. They read as
   the negative of the progressive, through でる for でいる.
 - The polite past of obligation and prohibition deinflects
