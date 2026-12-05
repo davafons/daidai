@@ -6,14 +6,14 @@ adj-i causative 1  100/100	# e.g. 好くさせる, 良くさせる, えくさせ
 adj-i conditional 1  2/100	# e.g. スゴかったら, スッゴかったら
 adj-i conditional negative 1  2/100	# e.g. スゴくなかったら, スッゴくなかったら
 adj-i non_past negative 1  2/100	# e.g. スゴくない, スッゴくない
-adj-i non_past negative polite 1  100/100	# e.g. 好くないです, 良くないです, えくないです
+adj-i non_past negative polite 1  2/100	# e.g. スゴくないです, スッゴくないです
 adj-i non_past negative polite 2  2/100	# e.g. スゴくありません, スッゴくありません
-adj-i non_past polite 1  100/100	# e.g. 好いです, 良いです, えいです
+adj-i non_past polite 1  2/100	# e.g. スゴイです, スッゴイです
 adj-i past 1  2/100	# e.g. スゴかった, スッゴかった
 adj-i past negative 1  2/100	# e.g. スゴくなかった, スッゴくなかった
-adj-i past negative polite 1  100/100	# e.g. 好くなかったです, 良くなかったです, えくなかったです
+adj-i past negative polite 1  2/100	# e.g. スゴくなかったです, スッゴくなかったです
 adj-i past negative polite 2  2/100	# e.g. スゴくありませんでした, スッゴくありませんでした
-adj-i past polite 1  100/100	# e.g. 好かったです, 良かったです, えかったです
+adj-i past polite 1  2/100	# e.g. スゴかったです, スッゴかったです
 adj-i provisional 1  2/100	# e.g. スゴければ, スッゴければ
 adj-i provisional negative 1  2/100	# e.g. スゴくなければ, スッゴくなければ
 adj-i te 1  2/100	# e.g. スゴくて, スッゴくて
@@ -25,14 +25,14 @@ adj-ix causative 1  100/100	# e.g. よくさせる, 方がよくさせる, ほ�
 adj-ix conditional 1  46/100	# e.g. よかったら, 方がよかったら, ほうがよかったら
 adj-ix conditional negative 1  46/100	# e.g. よくなかったら, 方がよくなかったら, ほうがよくなかったら
 adj-ix non_past negative 1  46/100	# e.g. よくない, 方がよくない, ほうがよくない
-adj-ix non_past negative polite 1  100/100	# e.g. よくないです, 方がよくないです, ほうが良くないです
+adj-ix non_past negative polite 1  46/100	# e.g. よくないです, 方がよくないです, ほうがよくないです
 adj-ix non_past negative polite 2  46/100	# e.g. よくありません, 方がよくありません, ほうがよくありません
-adj-ix non_past polite 1  100/100	# e.g. いいです, 方がよいです, ほうが良いです
+adj-ix non_past polite 1  1/100	# e.g. カッコイイです
 adj-ix past 1  46/100	# e.g. よかった, 方がよかった, ほうがよかった
 adj-ix past negative 1  46/100	# e.g. よくなかった, 方がよくなかった, ほうがよくなかった
-adj-ix past negative polite 1  100/100	# e.g. よくなかったです, 方がよくなかったです, ほうが良くなかったです
+adj-ix past negative polite 1  46/100	# e.g. よくなかったです, 方がよくなかったです, ほうがよくなかったです
 adj-ix past negative polite 2  46/100	# e.g. よくありませんでした, 方がよくありませんでした, ほうがよくありませんでした
-adj-ix past polite 1  100/100	# e.g. よかったです, 方がよかったです, ほうが良かったです
+adj-ix past polite 1  46/100	# e.g. よかったです, 方がよかったです, ほうがよかったです
 adj-ix provisional 1  46/100	# e.g. よければ, 方がよければ, ほうがよければ
 adj-ix provisional negative 1  46/100	# e.g. よくなければ, 方がよくなければ, ほうがよくなければ
 adj-ix te 1  46/100	# e.g. よくて, 方がよくて, ほうがよくて
@@ -42,8 +42,6 @@ adj-ix volitional polite 1  100/100	# e.g. いいでしょう, 方がよいで�
 adj-na alternative 1  100/100	# e.g. そうだったり, まだだったり, いまだだったり
 adj-na conditional negative polite 1  100/100	# e.g. そうではありませんでしたら, まだではありませんでしたら, いまだではありませんでしたら
 adj-na conditional negative polite 2  100/100	# e.g. そうじゃありませんでしたら, まだじゃありませんでしたら, いまだじゃありませんでしたら
-adj-na non_past negative polite 2  100/100	# e.g. そうではないです, まだではないです, いまだではないです
-adj-na non_past negative polite 4  100/100	# e.g. そうじゃないです, まだじゃないです, いまだじゃないです
 adj-na provisional 2  100/100	# e.g. そうならば, まだならば, いまだならば
 adj-na volitional 1  100/100	# e.g. そうだろう, まだだろう, いまだだろう
 adj-na volitional polite 1  100/100	# e.g. そうでしょう, まだでしょう, いまだでしょう
@@ -74,9 +72,9 @@ cop non_past negative 1  5/9	# e.g. ではない, でない, 様ではない
 cop non_past negative 2  4/8	# e.g. じゃない, 様じゃない, ようじゃない
 cop non_past negative 3  4/8	# e.g. でない, 様でない, ようでない
 cop non_past negative polite 1  2/9	# e.g. ではありません, でありません
-cop non_past negative polite 2  8/8	# e.g. ではないです, 様ではないです, ようではないです
+cop non_past negative polite 2  4/8	# e.g. ではないです, 様ではないです, ようではないです
 cop non_past negative polite 3  1/8	# e.g. じゃありません
-cop non_past negative polite 4  8/8	# e.g. じゃないです, 様じゃないです, ようじゃないです
+cop non_past negative polite 4  4/8	# e.g. じゃないです, 様じゃないです, ようじゃないです
 cop non_past polite 1  2/6	# e.g. です, であります
 cop passive 1  1/1	# e.g. であられる
 cop passive negative 1  1/1	# e.g. であられない

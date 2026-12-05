@@ -334,7 +334,13 @@ module Daidai
       # The copula's past, conditional, te-form and negatives (0.3.0, 0.4.0).
       "-たら" => [ { at: :start, rules: [ [ "だったら", "だ", [], %w[copula] ], [ "でしたら", "です", [], %w[copula] ] ] } ],
       "-た" => [ { at: :start, rules: [ [ "だった", "だ", [], %w[copula] ], [ "でした", "です", [], %w[copula] ] ] } ],
-      "-ます" => [ { at: :start, rules: [ [ "です", "だ", %w[copula], %w[copula] ] ] } ],
+      # です after an i-adjective (高いです), so also after ない and たい, and
+      # after its past (高かったです). Yomitan's です is the copula's alone.
+      "-ます" => [ { at: :start, rules: [
+        [ "です", "だ", %w[copula], %w[copula] ],
+        [ "いです", "い", [], %w[adj-i] ],
+        [ "かったです", "かった", [], %w[-た] ]
+      ] } ],
       "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ] ] } ],
       # しましたり (0.3.0).
       "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ] ] } ],

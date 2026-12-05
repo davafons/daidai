@@ -30,9 +30,7 @@ regular FORM;IMP;POL;NEG  1/1	# e.g. されないでください (disagrees)	# v
 regular IMP;NEG;COL  1/106	# e.g. 有らないで (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
 regular IMP;POL;NEG  1/103	# e.g. 有らないでください (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
 regular NEG  2/212	# e.g. 有らない (misses), 有らなかった (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
-regular OPT;POL  200/200	# e.g. 会いたいです (misses), 会いたかったです (misses), 開きたいです (misses)	# verdict: daidai lacks it: です after an い-form (たいです, ないです) has no rule
-regular OPT;POL;NEG  165/165	# e.g. 会いたくないです (misses), 会いたくなかったです (misses), 開きたくないです (misses)	# verdict: daidai lacks it: です after an い-form (たいです, ないです) has no rule
-regular POL;NEG;COL  206/206	# e.g. 会わないです (misses), 会わなかったです (misses), 開かないです (misses)	# verdict: daidai lacks it: です after an い-form (たいです, ないです) has no rule
+regular POL;NEG;COL  1/206	# e.g. 有らないです (misses)	# verdict: J-UniMorph is wrong: ja.wiktionary ある says 現代では「*あらない」は使われない (https://ja.wiktionary.org/wiki/ある)
 regular POT  4/213	# e.g. 有れる (misses), 有れた (misses), あれる (misses)	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
 regular POT;NEG  4/209	# e.g. 有れない (misses), 有れなかった (misses), あれない (misses)	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check
 regular POT;POL;FOREG  3/209	# e.g. 有れます (misses), あれます (misses), あれました (misses)	# verdict: disputed: en.wiktionary ある lists あれる, ja.wiktionary does not; daidai removed it (CONJO_REMOVED) citing 国際交流基金 with no reference to check

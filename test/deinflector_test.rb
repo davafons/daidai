@@ -582,4 +582,16 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-かねない], shortest("なりかねません", "なる").inflections
     assert_equal [ "might well (-kanenai)" ], shortest("言いかねない", "言う").labels
   end
+
+  # です after an i-adjective, or after ない and たい, which are i-adjectives too:
+  # the polite form a learner meets first (高いです, 食べたいです).
+  def test_desu_after_an_i_adjective
+    { "高いです" => %w[高い adj-i], "高かったです" => %w[高い adj-i], "高くないです" => %w[高い adj-i],
+      "食べないです" => %w[食べる v1], "食べなかったです" => %w[食べる v1], "食べたいです" => %w[食べる v1],
+      "食べたかったです" => %w[食べる v1], "じゃないです" => %w[だ cop] }.each do |surface, (base, pos)|
+      assert accepted?(surface, base, pos), surface
+    end
+    assert_equal %w[-ます], shortest("高いです", "高い").inflections
+    assert_equal %w[-ます -た], shortest("高かったです", "高い").inflections
+  end
 end

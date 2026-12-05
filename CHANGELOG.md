@@ -23,6 +23,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- です after an i-adjective deinflects: 高いです, 高かったです and
+  高くないです reach 高い, and 食べないです and 食べたいです reach 食べる.
 - 分かりかねます, 分かりかねた and the other inflected forms of 〜かねる
   deinflect. Its rules took no inflection after them, so only the bare
   分かりかねる resolved.
