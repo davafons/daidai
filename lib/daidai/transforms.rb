@@ -407,6 +407,10 @@ module Daidai
       "-て" => [ { at: :start, rules: [ [ "で", "だ", %w[-て], %w[copula] ] ] } ],
       # しましたり (0.3.0).
       "-たり" => [ { at: :start, rules: [ [ "ましたり", "ます", [], %w[-ます] ], [ "だったり", "だ", [], %w[copula] ] ] } ],
+      # どる for でいる (読んどる), the voiced twin of upstream's とる, as -おく
+      # has どく beside とく. Only after the ん and い of a voiced て-form: a
+      # bare どる → で fed the copula's で, so もどる read as も.
+      "-いる" => [ { after: %w[とる て], rules: [ [ "んどる", "んで", %w[v5], %w[-て] ], [ "いどる", "いで", %w[v5], %w[-て] ] ] } ],
       # The godan negatives of the vs-s verbs (0.4.1), beside the godan さ row.
       "-ず" => [
         { after: %w[さず す], rules: [ [ "さず", "する", [], %w[vs-s] ] ] },

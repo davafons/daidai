@@ -668,4 +668,12 @@ class DeinflectorTest < Minitest::Test
     end
     refute(Daidai.deinflect("かんそう").any? { _1.term == "かん" && _1.inflections == %w[-そう] })
   end
+
+  # とる contracts ている (行っとる); どる is its voiced twin for でいる, as とく
+  # and どく are for ておく and でおく.
+  def test_voiced_toru_contraction
+    assert_equal %w[-いる -て], chain("読んどる", "読む")
+    assert_equal %w[-た -いる -て], chain("読んどった", "読む")
+    assert accepted?("飲んどります", "飲む", "v5m")
+  end
 end

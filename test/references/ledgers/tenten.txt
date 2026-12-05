@@ -26,8 +26,6 @@ misses 発そう -> 発する	# deinflects additional forms of special class sur
 misses 考え得る -> 考える	# deinflects -得る	# verdict: daidai lacks it: 得る after a stem (あり得る) has no rule
 misses 見えになります -> 見える	# deinflects になる as respectful speech	# verdict: daidai lacks it: no rule for 〜いたします or 〜になります after a stem
 misses 読みになります -> 読む	# deinflects になる as respectful speech	# verdict: daidai lacks it: no rule for 〜いたします or 〜になります after a stem
-misses 読んどり -> 読む	# deinflects humble or Kansai dialect continuous forms	# verdict: daidai lacks it: どる for でいる (読んどる); upstream Yomitan lacks it too
-misses 読んどる -> 読む	# deinflects humble or Kansai dialect continuous forms	# verdict: daidai lacks it: どる for でいる (読んどる); upstream Yomitan lacks it too
 misses 走っタ -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
 misses 走りまス -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise
 misses 走りマス -> 走る	# deinflects kana variations	# verdict: out of scope: katakana okurigana (走りマス) is the caller's to normalise

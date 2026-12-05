@@ -31,6 +31,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- 読んどる, 読んどった and 泳いどる deinflect, as 行っとる already did.
 - A na-adjective's すぎる and さ deinflect: 静かすぎる and 便利さ reach their
   na-adjective.
 - 〜そう, 〜べき, 〜がち and 〜っぱなし deinflect before the copula:
