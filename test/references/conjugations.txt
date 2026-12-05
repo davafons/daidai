@@ -974,7 +974,7 @@ te negative 2	為ないで	しないで
 te negative polite 1	為ませんで	しませんで
 provisional 1	為れば	すれば
 provisional polite 1	為ますなら	しますなら
-provisional polite 2	為ますなれば	しますなれば
+provisional polite 2	為ますならば	しますならば
 provisional negative 1	為なければ	しなければ
 provisional negative polite 1	為ませんなら	しませんなら
 provisional negative polite 2	為ませんならば	しませんならば
@@ -1036,7 +1036,7 @@ te negative 4		あいしないで
 te negative polite 1		あいしませんで
 provisional 1		あいすれば
 provisional polite 1		あいしますなら
-provisional polite 2		あいしますなれば
+provisional polite 2		あいしますならば
 provisional negative 1		あいさなければ
 provisional negative 2		あいしなければ
 provisional negative polite 1		あいしませんなら
@@ -1098,7 +1098,7 @@ te negative 2	ちゃんとしないで	ちゃんとしないで
 te negative polite 1	ちゃんとしませんで	ちゃんとしませんで
 provisional 1	ちゃんとすれば	ちゃんとすれば
 provisional polite 1	ちゃんとしますなら	ちゃんとしますなら
-provisional polite 2	ちゃんとしますなれば	ちゃんとしますなれば
+provisional polite 2	ちゃんとしますならば	ちゃんとしますならば
 provisional negative 1	ちゃんとしなければ	ちゃんとしなければ
 provisional negative polite 1	ちゃんとしませんなら	ちゃんとしませんなら
 provisional negative polite 2	ちゃんとしませんならば	ちゃんとしませんならば

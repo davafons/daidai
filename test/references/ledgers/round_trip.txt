@@ -258,7 +258,7 @@ vs imperative negative 1  100/100	# e.g. ちゃんとするな, 仕事するな,
 vs provisional negative polite 1  100/100	# e.g. ちゃんとしませんなら, 仕事しませんなら, しごとしませんなら
 vs provisional negative polite 2  100/100	# e.g. ちゃんとしませんならば, 仕事しませんならば, しごとしませんならば
 vs provisional polite 1  100/100	# e.g. ちゃんとしますなら, 仕事しますなら, しごとしますなら
-vs provisional polite 2  100/100	# e.g. ちゃんとしますなれば, 仕事しますなれば, しごとしますなれば
+vs provisional polite 2  100/100	# e.g. ちゃんとしますならば, 仕事しますならば, しごとしますならば
 vs te negative polite 1  100/100	# e.g. ちゃんとしませんで, 仕事しませんで, しごとしませんで
 vs-i alternative negative polite 1  100/100	# e.g. 為ませんでしたり, しませんでしたり, としませんでしたり
 vs-i conditional negative polite 1  100/100	# e.g. 為ませんでしたら, しませんでしたら, としませんでしたら
@@ -270,7 +270,7 @@ vs-i potential polite 1  1/100	# e.g. 出来ます
 vs-i provisional negative polite 1  100/100	# e.g. 為ませんなら, しませんなら, としませんなら
 vs-i provisional negative polite 2  100/100	# e.g. 為ませんならば, しませんならば, としませんならば
 vs-i provisional polite 1  100/100	# e.g. 為ますなら, しますなら, としますなら
-vs-i provisional polite 2  100/100	# e.g. 為ますなれば, しますなれば, としますなれば
+vs-i provisional polite 2  100/100	# e.g. 為ますならば, しますならば, としますならば
 vs-i stem 1  1/100	# e.g. 為
 vs-i te negative polite 1  100/100	# e.g. 為ませんで, しませんで, としませんで
 vs-s alternative negative 1  19/100	# e.g. あいさなかったり, たいさなかったり, かさなかったり
@@ -294,7 +294,7 @@ vs-s provisional negative 2  28/100	# e.g. かんさなければ, さっさな�
 vs-s provisional negative polite 1  100/100	# e.g. あいしませんなら, 愛しませんなら, 対しませんなら
 vs-s provisional negative polite 2  100/100	# e.g. あいしませんならば, 愛しませんならば, 対しませんならば
 vs-s provisional polite 1  100/100	# e.g. あいしますなら, 愛しますなら, 対しますなら
-vs-s provisional polite 2  100/100	# e.g. あいしますなれば, 愛しますなれば, 対しますなれば
+vs-s provisional polite 2  100/100	# e.g. あいしますならば, 愛しますならば, 対しますならば
 vs-s te negative 1  19/100	# e.g. あいさなくて, たいさなくて, かさなくて
 vs-s te negative 2  19/100	# e.g. あいさないで, たいさないで, かさないで
 vs-s te negative 3  28/100	# e.g. かんさなくて, さっさなくて, せっさなくて

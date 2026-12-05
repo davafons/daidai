@@ -125,6 +125,13 @@ class ConjugatorTest < Minitest::Test
     assert_equal "なさるな", text("なさる", "v5aru", :imperative, negative: true)
   end
 
+  def test_suru_polite_provisional_ends_in_naraba_like_every_class
+    { %w[する vs-i] => "しますならば", %w[愛する vs-s] => "愛しますならば", %w[勉強 vs] => "勉強しますならば" }.each do |(word, pos), form|
+      variants = Daidai.conjugate(word, pos).variants(:provisional, polite: true).map(&:text)
+      assert_equal [ form.delete_suffix("ば"), form ], variants
+    end
+  end
+
   def test_ichidan_taberu
     assert_equal "食べない", text("食べる", "v1", :non_past, negative: true)
     assert_equal "食べて", text("食べる", "v1", :te)

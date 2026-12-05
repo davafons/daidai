@@ -49,6 +49,8 @@ module Daidai
     #     and くださいなさるな. 日本国語大辞典「ます」 gives these verbs the
     #     imperative ませ (くださいませ, なさいませ). No source gives a negative
     #     for that cell, so it goes.
+    #   • する's second polite provisional: "ますなれば" in the vs-i and vs-s
+    #     rows, where every other class has ますならば beside ますなら.
     CONJO_ERRATA = {
       [ "v5u", 11, true, false, 1 ] => { stem: 1, okuri: "わなかったら" },
       [ "vs-s", 1, true, false, 2 ] => { stem: 1, okuri: "ない", euphr: "し" },
@@ -70,6 +72,8 @@ module Daidai
       [ "v5aru", 13, false, false, 2 ] => { stem: 1, okuri: "り" },
       [ "v5aru", 10, false, true, 1 ] => { stem: 1, okuri: "いませ" },
       [ "v5aru", 10, true, true, 1 ] => nil,
+      [ "vs-i", 4, false, true, 2 ] => { stem: 1, okuri: "ますならば", euphr: "し" },
+      [ "vs-s", 4, false, true, 2 ] => { stem: 1, okuri: "ますならば", euphr: "し" },
       **GODAN_I_ROW.to_h { |code, kana| [ [ code, 9, true, true, 1 ], { stem: 1, okuri: "#{kana}ますまい" } ] }
     }.freeze
 
