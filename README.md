@@ -202,6 +202,11 @@ entry's JMdict part-of-speech codes. `dictionary_form?` checks the grammatical
 shape, not whether the word exists. For example, かかなかった produces かかる as
 an ichidan candidate; it must not match a godan かかる entry.
 
+A katakana adjective conjugates with hiragana endings, as it is usually
+written (スゴイ: スゴかった, カッコイイ: カッコよかった), so its forms deinflect
+to a mixed spelling: スゴかった reaches スゴい. Fold katakana to hiragana on both
+sides of the dictionary lookup to find スゴイ.
+
 Suru nouns and nominal predicates are dictionary candidates too: 勉強しました
 can reach 勉強 with class `vs-noun`, and 静かだった can reach 静か with classes
 `adj-na` and `n`. `matches_pos?` maps these to JMdict tags. For irregular

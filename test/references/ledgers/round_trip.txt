@@ -5,7 +5,6 @@ adj-i alternative 1  2/100	# e.g. スゴかったり, スッゴかったり
 adj-i causative 1  100/100	# e.g. 好くさせる, 良くさせる, えくさせる
 adj-i conditional 1  2/100	# e.g. スゴかったら, スッゴかったら
 adj-i conditional negative 1  2/100	# e.g. スゴくなかったら, スッゴくなかったら
-adj-i non_past 1  2/2	# e.g. スゴい, スッゴい
 adj-i non_past negative 1  2/100	# e.g. スゴくない, スッゴくない
 adj-i non_past negative polite 1  100/100	# e.g. 好くないです, 良くないです, えくないです
 adj-i non_past negative polite 2  2/100	# e.g. スゴくありません, スッゴくありません
@@ -25,7 +24,6 @@ adj-ix alternative 1  46/100	# e.g. よかったり, 方がよかったり, ほ�
 adj-ix causative 1  100/100	# e.g. よくさせる, 方がよくさせる, ほうが良くさせる
 adj-ix conditional 1  46/100	# e.g. よかったら, 方がよかったら, ほうがよかったら
 adj-ix conditional negative 1  46/100	# e.g. よくなかったら, 方がよくなかったら, ほうがよくなかったら
-adj-ix non_past 1  1/1	# e.g. カッコイい
 adj-ix non_past negative 1  46/100	# e.g. よくない, 方がよくない, ほうがよくない
 adj-ix non_past negative polite 1  100/100	# e.g. よくないです, 方がよくないです, ほうが良くないです
 adj-ix non_past negative polite 2  46/100	# e.g. よくありません, 方がよくありません, ほうがよくありません

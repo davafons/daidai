@@ -125,16 +125,24 @@ module Daidai
       # more when a euphonic change applies to this script), then append the
       # euphonic stem char and the okurigana. Whether `text` is treated as kana
       # (euphr) or kanji (euphk) is decided by its next-to-last character — the
-      # one that actually inflects.
+      # one that actually inflects. Katakana counts as kana, so カッコイイ takes
+      # いい's よ (カッコよかった). The endings are hiragana, as a katakana word
+      # is usually inflected (スゴかった), except where they repeat the word's
+      # own ending: スゴイ stays スゴイ, and its polite form is スゴイです.
       def construct(text, stem, okuri, euphr, euphk)
         return nil if text.length < 2
 
-        kana = text[-2] > "あ" && text[-2] <= "ん"
+        inflecting = text[-2]
+        kana = (inflecting > "あ" && inflecting <= "ん") || (inflecting > "ア" && inflecting <= "ン")
         euph = kana ? euphr : euphk
         stem += 1 if euph
         cut = text.length - stem
         return nil if cut.negative?
 
+        if euph.nil? && cut < text.length && text[cut].between?("ァ", "ン")
+          own = text[cut..].tr("ァ-ン", "ぁ-ん")
+          okuri = text[cut..] + okuri.delete_prefix(own) if okuri.start_with?(own)
+        end
         text[0, cut] + (euph || "") + okuri
       end
     end

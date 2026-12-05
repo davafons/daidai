@@ -144,6 +144,18 @@ class ConjugatorTest < Minitest::Test
     assert_equal "よかった", text("いい", "adj-ix", :past)
   end
 
+  # A katakana adjective keeps its own spelling where a form repeats its
+  # dictionary ending, and takes hiragana endings elsewhere, as it is usually
+  # written (スゴかった, カッコよかった).
+  def test_katakana_adjectives
+    assert_equal "スゴイ", text("スゴイ", "adj-i", :non_past)
+    assert_equal "スゴイです", text("スゴイ", "adj-i", :non_past, polite: true)
+    assert_equal "スゴかった", text("スゴイ", "adj-i", :past)
+    assert_equal "カッコイイ", text("カッコイイ", "adj-ix", :non_past)
+    assert_equal "カッコよかった", text("カッコイイ", "adj-ix", :past)
+    assert_equal "カッコよくない", text("カッコイイ", "adj-ix", :non_past, negative: true)
+  end
+
   def test_na_adjective_via_copula
     assert_equal "静かだ", text("静か", "adj-na", :non_past)
     assert_equal "静かです", text("静か", "adj-na", :non_past, polite: true)
