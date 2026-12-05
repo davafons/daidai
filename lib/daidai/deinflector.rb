@@ -126,7 +126,7 @@ module Daidai
     # "polite"). A test fails on an emitted name without one. The label text is
     # an API: Shirabe builds its i18n and legend keys from it.
     LABELS = {
-      "suru" => "suru verb", "copula" => "copula", "-なら" => "conditional (-nara)",
+      "suru" => "suru verb", "copula" => "copula", "-である" => "formal copula (-dearu)", "-なら" => "conditional (-nara)",
       "-いる" => "progressive", "-て" => "te-form", "-た" => "past",
       "-ます" => "polite", "negative" => "negative", "passive" => "passive",
       "potential" => "potential", "potential or passive" => "potential / passive",

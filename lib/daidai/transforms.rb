@@ -65,6 +65,9 @@ module Daidai
       "-なら" => { at: :start, rules: [ [ "なら", "だ", [], %w[copula] ], [ "ならば", "だ", [], %w[copula] ] ] },
       # 勉強する reaches its noun 勉強 (0.3.0).
       "suru" => { at: :start, rules: [ [ "する", "", %w[vs], %w[vs-noun] ] ] },
+      # である, the formal copula, conjugating as ある does (であった, であれば).
+      # Without it である read as the resultant state of the copula's で.
+      "-である" => { at: :start, rules: [ [ "である", "だ", %w[v5], %w[copula] ] ] },
       # 静かだ reaches 静か (0.3.0).
       "copula" => { at: :start, rules: [ [ "だ", "", %w[copula], %w[adj-na n] ] ] },
       # The casual imperative, -なさい with なさい cut to な (食べな). Yomitan has

@@ -698,4 +698,14 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-てほしい -ないで negative], chain("行かないでほしい", "行く")
     assert_equal [ "wanting someone to (-tehoshii)", "te-form" ], shortest("読んでほしい", "読む").labels
   end
+
+  # である is the formal copula (Wiktionary, である: "the copula, with the same
+  # function as だ"), not the resultant state of a て-form, and it conjugates as
+  # ある does.
+  def test_dearu_is_the_formal_copula
+    assert_equal %w[-である], shortest("である", "だ").inflections
+    assert_equal %w[-た -である copula], shortest("学生であった", "学生").inflections
+    assert_equal %w[-ば -である copula], shortest("静かであれば", "静か").inflections
+    assert_equal [ "formal copula (-dearu)" ], shortest("である", "だ").labels
+  end
 end

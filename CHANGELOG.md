@@ -8,6 +8,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `-である`, the formal copula, labelled `formal copula (-dearu)`: である,
+  学生であった and 静かであれば read as the copula instead of as the resultant
+  state (-tearu) of its て-form.
 - `-てほしい`, labelled `wanting someone to (-tehoshii)`: 読んでほしい and
   行かないでほしい deinflect.
 - `-ていらっしゃる` (待っていらっしゃる, 待ってらっしゃる), labelled `honorific
