@@ -134,6 +134,8 @@ A consumer that runs the rules elsewhere exports the merged set with
 - **JMdictDB and jconj**, the source of daidai's conjugation tables, with
   conjugation notes vendored, unread, as `resources/conotes.csv`:
   [JMdictDB](https://gitlab.com/yamagoya/jmdictdb), [jconj](https://gitlab.com/yamagoya/jconj).
+  The [history of `conjo.csv`](https://gitlab.com/yamagoya/jmdictdb/-/commits/master/jmdictdb/data/conjo.csv)
+  shows when upstream last fixed a cell, and so whether an erratum is still needed.
 - **JMdict part-of-speech codes**, what `v5k-s`, `v5aru`, `v5r-i` and `vs-s`
   mean: [EDRDG Dictionary Codes](https://www.edrdg.org/wiki/index.php/Dictionary_Codes),
   the [JMdict DTD](https://www.edrdg.org/jmdict/jmdict_dtd_h.html), and the
@@ -147,7 +149,12 @@ A consumer that runs the rules elsewhere exports the merged set with
   covering honorifics, politeness, causative, passive, negation and aspect
   ([paper](https://aclanthology.org/2024.sigmorphon-1.2)). It leaves out
   noun + する verbs and keeps only 来る and する as irregular, so it does not
-  cover `vs`, `vs-s`, `v5k-s` or `v5aru`.
+  cover `vs`, `vs-s`, `v5k-s` or `v5aru`. It keeps a generated form when an
+  exact-match web search finds it, and
+  [`jpn_with_hits.txt`](https://github.com/cl-tohoku/J-UniMorph/blob/master/jpn_with_hits.txt)
+  holds the forms before that filter with their hit counts: 有れる has 49,600,
+  mostly 荒れる, so a listed form is not proof it is used. The pinned commits of
+  J-UniMorph, Yomitan and 10ten are in `tasks/references.rake`.
 - **Wiktionary conjugation tables** (CC BY-SA 4.0), extracted as JSON Lines by
   [wiktextract](https://github.com/tatuylonen/wiktextract) and published at
   [kaikki.org](https://kaikki.org/dictionary/Japanese/). kaikki.org's pages are
@@ -158,13 +165,30 @@ A consumer that runs the rules elsewhere exports the merged set with
   adj-ix). Wiktionary gives some words JMdict files as vs-i the godan forms
   of a single-kanji verb (恋さない, しようとさない), and a word it conjugates as
   regular godan (厭った) disagrees with JMdict's class rather than with daidai.
+  The tables are generated from the class, so they list forms nobody uses
+  (あらす for ある).
+- **Wiktionary entries for the endings themselves** (な, ず, そう, べき, まい,
+  ます, である), at `https://en.wiktionary.org/wiki/<word>`: their usage notes
+  settle labels, and `?action=raw` returns the wikitext to quote exactly
+  ([な](https://en.wiktionary.org/wiki/%E3%81%AA?action=raw) gives the
+  prohibitive).
 - **Sudachi** through [kabosu](https://github.com/davafons/kabosu), and
   **UniDic** through MeCab ([UniDic](https://clrd.ninjal.ac.jp/unidic/)): two
   analyzers that name a surface's lemma, 活用型 and 活用形.
 - **BCCWJ**, the balanced corpus of written Japanese, searchable through
   [NINJAL-LWP for BCCWJ](https://nlb.ninjal.ac.jp/) and
   [中納言](https://chunagon.ninjal.ac.jp/): whether a form is attested, and how
-  often.
+  often. 中納言 needs a login; [少納言](https://shonagon.ninjal.ac.jp/) is
+  the free string search, after accepting its terms of use.
+- **Aozora Bunko** as one file,
+  [globis-university/aozorabunko-clean](https://huggingface.co/datasets/globis-university/aozorabunko-clean)
+  (16,951 works, 240 MB gzipped JSON Lines): a string search over it settles
+  whether a rare form is written at all (45 ませんでしたら, 203 ますなら). Its
+  works are out of copyright, so an absence there says less about Japanese today.
+- **Japanese Wikipedia's search**: a quoted phrase in
+  [the search API](https://ja.wikipedia.org/w/api.php?action=query&list=search&srsearch=%22%E3%81%A7%E3%81%82%E3%82%8C%E3%82%8B%22)
+  finds modern written uses, such as 〜であれる in a 2025 newspaper headline.
+  It rate-limits bursts of queries.
 
 ## Grammar references
 
@@ -178,6 +202,8 @@ For the English labels, the irregular classes and contested forms.
 - [Imabi](https://imabi.org/) and [Tae Kim's Guide](https://guidetojapanese.org/learn/grammar):
   learner-facing explanations, useful for checking a label reads the way a
   learner meets the grammar.
+- Wikipedia, [Honorific speech in Japanese](https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese),
+  for お〜になる and the other prefixed honorific forms.
 - 文化審議会『[敬語の指針](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf)』(2007):
   the five-way classification of honorific language, for the v5aru verbs and
   humble forms.
@@ -187,4 +213,27 @@ For the English labels, the irregular classes and contested forms.
 - 田野村忠温 on the negative of single-kanji する verbs (国立国語研究所論集,
   2001 and 2009): the source of the vs-s rule in `Conjugator::SAHEN_STEM`.
 - [Japanese conjugation](https://en.wikipedia.org/wiki/Japanese_conjugation)
-  on Wikipedia, for an overview of the classes and forms.
+  on Wikipedia, for an overview of the classes and forms, and
+  [Japanese irregular verbs](https://en.wikipedia.org/wiki/Japanese_irregular_verbs)
+  for the irregular classes: the copula's polite negatives, the v5aru polite
+  forms, 問うて and 請うて, the single-kanji する verbs and 〜得る. The
+  [sci.lang.japan FAQ on suru verbs](https://www.sljfaq.org/afaq/suru-verbs.html)
+  is its source for 愛せる.
+- デジタル大辞泉 and 精選版 日本国語大辞典 through [Kotobank](https://kotobank.jp/):
+  the dictionary entries of the auxiliaries, with usage notes that settle rare
+  forms. 「[ます](https://kotobank.jp/word/%E3%81%BE%E3%81%99-635604)」 says
+  ますなら replaces the unused ますれ and limits the imperative ませ to four
+  honorific verbs; 「[ません](https://kotobank.jp/word/%E3%81%BE%E3%81%9B%E3%82%93-634402)」
+  names ませんでした its past; 「[行く](https://kotobank.jp/word/%E8%A1%8C%E3%81%8F-431393)」
+  says ゆく takes no 促音便 (いった, never ゆった); 「[させる](https://kotobank.jp/word/%E3%81%95%E3%81%9B%E3%82%8B-510767)」
+  attaches only to verbs.
+- 国際交流基金 みんなの教材サイト「[可能形](https://www.kyozai.jpf.go.jp/kyozai/material/BTS00063/ja/render.do)」
+  (BTS00063, 「教科書を作ろう」文法解説): the verbs with no potential, ある
+  among them. This is the source `Tables::CONJO_REMOVED` cites.
+- 国語審議会『[これからの敬語](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html)』(1952),
+  section 7: 大きいです and 小さいです accepted as plain polite forms.
+- The short causative-passive, which J-UniMorph gives for す-verbs (話さされる):
+  Tae Kim's [causative-passive page](http://guidetojapanese.org/learn/grammar/causepass)
+  and [Imabi](https://imabi.org/causative-passive/) both rule it out;
+  the [sci.lang.japan FAQ](https://www.sljfaq.org/afaq/causative-passive.html)
+  explains the godan -sareru forms.

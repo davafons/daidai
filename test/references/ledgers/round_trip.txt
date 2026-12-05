@@ -1,45 +1,45 @@
 # Known disagreements: forms of words.tsv that do not deinflect back to their word and class.
 # Written by UPDATE_REFERENCES=1 rake test, one disagreement a line. A disagreement is not a
 # finding until it has a verdict: append "\t# verdict: <who is wrong, and the source>" by hand.
-adj-i alternative 1  2/100	# e.g. スゴかったり, スッゴかったり
-adj-i causative 1  2/100	# e.g. スゴくさせる, スッゴくさせる
-adj-i conditional 1  2/100	# e.g. スゴかったら, スッゴかったら
-adj-i conditional negative 1  2/100	# e.g. スゴくなかったら, スッゴくなかったら
-adj-i non_past negative 1  2/100	# e.g. スゴくない, スッゴくない
-adj-i non_past negative polite 1  2/100	# e.g. スゴくないです, スッゴくないです
-adj-i non_past negative polite 2  2/100	# e.g. スゴくありません, スッゴくありません
-adj-i non_past polite 1  2/100	# e.g. スゴイです, スッゴイです
-adj-i past 1  2/100	# e.g. スゴかった, スッゴかった
-adj-i past negative 1  2/100	# e.g. スゴくなかった, スッゴくなかった
-adj-i past negative polite 1  2/100	# e.g. スゴくなかったです, スッゴくなかったです
-adj-i past negative polite 2  2/100	# e.g. スゴくありませんでした, スッゴくありませんでした
-adj-i past polite 1  2/100	# e.g. スゴかったです, スッゴかったです
-adj-i provisional 1  2/100	# e.g. スゴければ, スッゴければ
-adj-i provisional negative 1  2/100	# e.g. スゴくなければ, スッゴくなければ
-adj-i te 1  2/100	# e.g. スゴくて, スッゴくて
-adj-i te negative 1  2/100	# e.g. スゴくなくて, スッゴくなくて
-adj-i volitional 1  2/100	# e.g. スゴかろう, スッゴかろう
-adj-i volitional polite 1  2/100	# e.g. スゴイでしょう, スッゴイでしょう
-adj-ix alternative 1  46/100	# e.g. よかったり, 方がよかったり, ほうがよかったり
-adj-ix causative 1  46/100	# e.g. よくさせる, 方がよくさせる, ほうがよくさせる
-adj-ix conditional 1  46/100	# e.g. よかったら, 方がよかったら, ほうがよかったら
-adj-ix conditional negative 1  46/100	# e.g. よくなかったら, 方がよくなかったら, ほうがよくなかったら
-adj-ix non_past negative 1  46/100	# e.g. よくない, 方がよくない, ほうがよくない
-adj-ix non_past negative polite 1  46/100	# e.g. よくないです, 方がよくないです, ほうがよくないです
-adj-ix non_past negative polite 2  46/100	# e.g. よくありません, 方がよくありません, ほうがよくありません
-adj-ix non_past polite 1  1/100	# e.g. カッコイイです
-adj-ix past 1  46/100	# e.g. よかった, 方がよかった, ほうがよかった
-adj-ix past negative 1  46/100	# e.g. よくなかった, 方がよくなかった, ほうがよくなかった
-adj-ix past negative polite 1  46/100	# e.g. よくなかったです, 方がよくなかったです, ほうがよくなかったです
-adj-ix past negative polite 2  46/100	# e.g. よくありませんでした, 方がよくありませんでした, ほうがよくありませんでした
-adj-ix past polite 1  46/100	# e.g. よかったです, 方がよかったです, ほうがよかったです
-adj-ix provisional 1  46/100	# e.g. よければ, 方がよければ, ほうがよければ
-adj-ix provisional negative 1  46/100	# e.g. よくなければ, 方がよくなければ, ほうがよくなければ
-adj-ix te 1  46/100	# e.g. よくて, 方がよくて, ほうがよくて
-adj-ix te negative 1  46/100	# e.g. よくなくて, 方がよくなくて, ほうがよくなくて
-adj-ix volitional 1  46/100	# e.g. よかろう, 方がよかろう, ほうがよかろう
-adj-ix volitional polite 1  46/100	# e.g. いいでしょう, 方がいいでしょう, ほうがいいでしょう
-cop alternative 1  5/9	# e.g. じゃったり, であったり, 様だったり
+adj-i alternative 1  2/100	# e.g. スゴかったり, スッゴかったり	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i causative 1  2/100	# e.g. スゴくさせる, スッゴくさせる	# verdict: daidai's deinflector lacks a rule for a real string the conjugator labels loosely: 〜くさせる is common (Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 146 〜しくさせ and 13 よくさせ, 「心を楽しくさせる」, 「機嫌をよくさせれば」), but it is the adverbial く + させる, which デジタル大辞泉 (https://kotobank.jp/word/%E3%81%95%E3%81%9B%E3%82%8B-510767) attaches only to verbs, and en.wiktionary 高い has no causative; read it back as -く + causative of する, or drop the cell
+adj-i conditional 1  2/100	# e.g. スゴかったら, スッゴかったら	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i conditional negative 1  2/100	# e.g. スゴくなかったら, スッゴくなかったら	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i non_past negative 1  2/100	# e.g. スゴくない, スッゴくない	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i non_past negative polite 1  2/100	# e.g. スゴくないです, スッゴくないです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard: 国語審議会『これからの敬語』(1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html): 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」; en.wiktionary 高い lists 高いです, 高くないです, 高かったです, 高くなかったです
+adj-i non_past negative polite 2  2/100	# e.g. スゴくありません, スッゴくありません	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i non_past polite 1  2/100	# e.g. スゴイです, スッゴイです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard: 国語審議会『これからの敬語』(1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html): 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」; en.wiktionary 高い lists 高いです, 高くないです, 高かったです, 高くなかったです
+adj-i past 1  2/100	# e.g. スゴかった, スッゴかった	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i past negative 1  2/100	# e.g. スゴくなかった, スッゴくなかった	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i past negative polite 1  2/100	# e.g. スゴくなかったです, スッゴくなかったです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard: 国語審議会『これからの敬語』(1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html): 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」; en.wiktionary 高い lists 高いです, 高くないです, 高かったです, 高くなかったです
+adj-i past negative polite 2  2/100	# e.g. スゴくありませんでした, スッゴくありませんでした	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i past polite 1  2/100	# e.g. スゴかったです, スッゴかったです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard: 国語審議会『これからの敬語』(1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html): 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」; en.wiktionary 高い lists 高いです, 高くないです, 高かったです, 高くなかったです
+adj-i provisional 1  2/100	# e.g. スゴければ, スッゴければ	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i provisional negative 1  2/100	# e.g. スゴくなければ, スッゴくなければ	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i te 1  2/100	# e.g. スゴくて, スッゴくて	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i te negative 1  2/100	# e.g. スゴくなくて, スッゴくなくて	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i volitional 1  2/100	# e.g. スゴかろう, スッゴかろう	# verdict: neither is wrong about Japanese: the headword is written スゴイ (JMdict, words.tsv), the conjugator inflects it by replacing the katakana イ (スゴかった, a mixed spelling), and the deinflector returns スゴい, which is not the headword's spelling; the round trip compares spellings that a dictionary lookup by reading would match
+adj-i volitional polite 1  2/100	# e.g. スゴイでしょう, スッゴイでしょう	# verdict: daidai's deinflector lacks a rule: でしょう after a predicate is the polite probability form (Tae Kim, http://guidetojapanese.org/learn/grammar/certainty: "「だろう」 means essentially the same thing as 「でしょう」"), the gap J-UniMorph's PROSP lines show
+adj-ix alternative 1  46/100	# e.g. よかったり, 方がよかったり, ほうがよかったり	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix causative 1  46/100	# e.g. よくさせる, 方がよくさせる, ほうがよくさせる	# verdict: daidai's deinflector lacks a rule for a real string the conjugator labels loosely: 〜くさせる is common (Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 146 〜しくさせ and 13 よくさせ, 「心を楽しくさせる」, 「機嫌をよくさせれば」), but it is the adverbial く + させる, which デジタル大辞泉 (https://kotobank.jp/word/%E3%81%95%E3%81%9B%E3%82%8B-510767) attaches only to verbs, and en.wiktionary 高い has no causative; read it back as -く + causative of する, or drop the cell
+adj-ix conditional 1  46/100	# e.g. よかったら, 方がよかったら, ほうがよかったら	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix conditional negative 1  46/100	# e.g. よくなかったら, 方がよくなかったら, ほうがよくなかったら	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix non_past negative 1  46/100	# e.g. よくない, 方がよくない, ほうがよくない	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix non_past negative polite 1  46/100	# e.g. よくないです, 方がよくないです, ほうがよくないです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard (国語審議会『これからの敬語』, 1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html: 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」), and for いい words it would also need the よい → いい step (ja.wiktionary いい)
+adj-ix non_past negative polite 2  46/100	# e.g. よくありません, 方がよくありません, ほうがよくありません	# verdict: daidai's deinflector is wrong: the rules reach よい from よくありません, but its irregular-form check rejects the chain because よくあります is not a cell of the adj-ix table; the form is the standard polite negative (Tae Kim, http://guidetojapanese.org/learn/grammar/polite: 「かわいくない」 actually becomes 「かわいくありません」), and for いい words the よい → いい step is missing too (ja.wiktionary いい)
+adj-ix non_past polite 1  1/100	# e.g. カッコイイです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard (国語審議会『これからの敬語』, 1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html: 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」), and for いい words it would also need the よい → いい step (ja.wiktionary いい)
+adj-ix past 1  46/100	# e.g. よかった, 方がよかった, ほうがよかった	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix past negative 1  46/100	# e.g. よくなかった, 方がよくなかった, ほうがよくなかった	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix past negative polite 1  46/100	# e.g. よくなかったです, 方がよくなかったです, ほうがよくなかったです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard (国語審議会『これからの敬語』, 1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html: 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」), and for いい words it would also need the よい → いい step (ja.wiktionary いい)
+adj-ix past negative polite 2  46/100	# e.g. よくありませんでした, 方がよくありませんでした, ほうがよくありませんでした	# verdict: daidai's deinflector is wrong: the rules reach よい from よくありません, but its irregular-form check rejects the chain because よくあります is not a cell of the adj-ix table; the form is the standard polite negative (Tae Kim, http://guidetojapanese.org/learn/grammar/polite: 「かわいくない」 actually becomes 「かわいくありません」), and for いい words the よい → いい step is missing too (ja.wiktionary いい)
+adj-ix past polite 1  46/100	# e.g. よかったです, 方がよかったです, ほうがよかったです	# verdict: daidai's deinflector lacks a rule: です after an i-adjective is standard (国語審議会『これからの敬語』, 1952, https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/01/tosin06/04.html: 「『大きいです』『小さいです』などは、平明・簡素な形として認めてよい」), and for いい words it would also need the よい → いい step (ja.wiktionary いい)
+adj-ix provisional 1  46/100	# e.g. よければ, 方がよければ, ほうがよければ	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix provisional negative 1  46/100	# e.g. よくなければ, 方がよくなければ, ほうがよくなければ	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix te 1  46/100	# e.g. よくて, 方がよくて, ほうがよくて	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix te negative 1  46/100	# e.g. よくなくて, 方がよくなくて, ほうがよくなくて	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix volitional 1  46/100	# e.g. よかろう, 方がよかろう, ほうがよかろう	# verdict: daidai's deinflector lacks a way back to いい: ja.wiktionary いい (https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%84): 「終止形『いい』と連体形『いい』の他は欠くので、『よい』の活用形をもってこれに代える」, so よかった is the past of いい, but the rules reach only よい; the one カッコイイ word in the bucket is the conjugator's error (カッコイかった for カッコよかった)
+adj-ix volitional polite 1  46/100	# e.g. いいでしょう, 方がいいでしょう, ほうがいいでしょう	# verdict: daidai's deinflector lacks a rule: でしょう after a predicate is the polite probability form (Tae Kim, http://guidetojapanese.org/learn/grammar/certainty: "「だろう」 means essentially the same thing as 「でしょう」"), the gap J-UniMorph's PROSP lines show
+cop alternative 1  5/9	# e.g. じゃったり, であったり, 様だったり	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら); and daidai's deinflector lacks a rule: Tae Kim (http://guidetojapanese.org/learn/grammar/compound): 簡単 → 簡単だった → 簡単だったり, 「この大学の授業は簡単だったり、難しかったりする」
 cop alternative negative 1  1/1	# e.g. でなかったり
 cop alternative negative polite 1  1/1	# e.g. でありませんでしたり
 cop alternative polite 1  1/1	# e.g. でありましたり
@@ -51,76 +51,76 @@ cop causative_passive 1  1/1	# e.g. であらせられる
 cop causative_passive negative 1  1/1	# e.g. であらせられない
 cop causative_passive negative polite 1  1/1	# e.g. であらせられません
 cop causative_passive polite 1  1/1	# e.g. であらせられます
-cop conditional 1  5/9	# e.g. じゃったら, であったら, 様だったら
-cop conditional negative 1  5/9	# e.g. ではなかったら, でなかったら, 様ではなかったら
+cop conditional 1  5/9	# e.g. じゃったら, であったら, 様だったら	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop conditional negative 1  5/9	# e.g. ではなかったら, でなかったら, 様ではなかったら	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop conditional negative 2  4/8	# e.g. じゃなかったら, 様じゃなかったら, ようじゃなかったら
-cop conditional negative polite 1  2/9	# e.g. ではありませんでしたら, でありませんでしたら
+cop conditional negative polite 1  2/9	# e.g. ではありませんでしたら, でありませんでしたら	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら); and daidai's deinflector lacks a rule: ませんでした is the past of ません (デジタル大辞泉「ません」, https://kotobank.jp/word/%E3%81%BE%E3%81%9B%E3%82%93-634402: 「現代語では、『ませんでした』が『ません』の過去の意を表す」) and takes -たら like any past; Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 45, e.g. 「その時にわたくしがここへ参りませんでしたら」
 cop conditional negative polite 2  1/8	# e.g. じゃありませんでしたら
-cop conditional polite 1  2/9	# e.g. でしたら, でありましたら
-cop imperative 1  5/9	# e.g. であれ, であれ, 様であれ
+cop conditional polite 1  2/9	# e.g. でしたら, でありましたら	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop imperative 1  5/9	# e.g. であれ, であれ, 様であれ	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop imperative negative 1  1/1	# e.g. であるな
 cop imperative negative polite 1  1/1	# e.g. でありなさるな
 cop imperative polite 1  1/1	# e.g. でありなさい
-cop non_past 1  3/3	# e.g. 様だ, ようだ, だ
-cop non_past negative 1  5/9	# e.g. ではない, でない, 様ではない
+cop non_past 1  3/3	# e.g. 様だ, ようだ, だ	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop non_past negative 1  5/9	# e.g. ではない, でない, 様ではない	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop non_past negative 2  4/8	# e.g. じゃない, 様じゃない, ようじゃない
 cop non_past negative 3  4/8	# e.g. でない, 様でない, ようでない
-cop non_past negative polite 1  2/9	# e.g. ではありません, でありません
-cop non_past negative polite 2  4/8	# e.g. ではないです, 様ではないです, ようではないです
+cop non_past negative polite 1  2/9	# e.g. ではありません, でありません	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop non_past negative polite 2  4/8	# e.g. ではないです, 様ではないです, ようではないです	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら); and daidai's deinflector lacks a rule: ではないです is a polite negative of the copula (https://en.wikipedia.org/wiki/Japanese_irregular_verbs, copula table: "じゃないです ja nai desu" beside じゃありません; ja.wiktionary ある: 丁寧な否定は「ありません」または「ないです」)
 cop non_past negative polite 3  1/8	# e.g. じゃありません
 cop non_past negative polite 4  4/8	# e.g. じゃないです, 様じゃないです, ようじゃないです
-cop non_past polite 1  2/6	# e.g. です, であります
+cop non_past polite 1  2/6	# e.g. です, であります	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop passive 1  1/1	# e.g. であられる
 cop passive negative 1  1/1	# e.g. であられない
 cop passive negative polite 1  1/1	# e.g. であられません
 cop passive polite 1  1/1	# e.g. であられます
-cop past 1  5/9	# e.g. じゃった, であった, 様だった
-cop past negative 1  5/9	# e.g. ではなかった, でなかった, 様ではなかった
+cop past 1  5/9	# e.g. じゃった, であった, 様だった	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop past negative 1  5/9	# e.g. ではなかった, でなかった, 様ではなかった	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop past negative 2  4/8	# e.g. じゃなかった, 様じゃなかった, ようじゃなかった
-cop past negative polite 1  2/9	# e.g. ではありませんでした, でありませんでした
+cop past negative polite 1  2/9	# e.g. ではありませんでした, でありませんでした	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop past negative polite 2  1/8	# e.g. じゃありませんでした
-cop past polite 1  2/9	# e.g. でした, でありました
-cop provisional 1  5/9	# e.g. なら, であれば, 様なら
-cop provisional 2  4/8	# e.g. ならば, 様ならば, ようならば
-cop provisional 3  4/8	# e.g. であれば, 様であれば, ようであれば
+cop past polite 1  2/9	# e.g. でした, でありました	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop provisional 1  5/9	# e.g. なら, であれば, 様なら	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop provisional 2  4/8	# e.g. ならば, 様ならば, ようならば	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら); and daidai's deinflector lacks a rule: Tae Kim (http://guidetojapanese.org/learn/grammar/conditionals): "You can also decide to use 「ならば」 instead of just 「なら」. This means exactly the same thing except that it has a more formal nuance"
+cop provisional 3  4/8	# e.g. であれば, 様であれば, ようであれば	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop provisional negative 1  1/1	# e.g. でなければ
 cop provisional negative polite 1  1/1	# e.g. でありませんなら
 cop provisional negative polite 2  1/1	# e.g. でありませんならば
 cop provisional polite 1  1/1	# e.g. でありますなら
 cop provisional polite 2  1/1	# e.g. でありますならば
 cop stem 1  1/1	# e.g. であり
-cop te 1  5/9	# e.g. で, であって, 様で
-cop te negative 1  5/9	# e.g. ではなくて, でなくて, 様ではなくて
+cop te 1  5/9	# e.g. で, であって, 様で	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop te negative 1  5/9	# e.g. ではなくて, でなくて, 様ではなくて	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
 cop te negative 2  5/9	# e.g. じゃなくて, でないで, 様じゃなくて
 cop te negative polite 1  1/1	# e.g. でありませんで
-cop te polite 1  5/9	# e.g. でありまして, でありまして, 様でありまして
-cop volitional 1  5/9	# e.g. じゃろう, であろう, 様だろう
+cop te polite 1  5/9	# e.g. でありまして, でありまして, 様でありまして	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら)
+cop volitional 1  5/9	# e.g. じゃろう, であろう, 様だろう	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら); and daidai's deinflector lacks a rule: だろう after a nominal or na-adjective is the plain probability form (Tae Kim, http://guidetojapanese.org/learn/grammar/certainty: "「だろう」 means essentially the same thing as 「でしょう」")
 cop volitional negative 1  1/1	# e.g. であるまい
 cop volitional negative polite 1  1/1	# e.g. でありますまい
-cop volitional polite 1  5/9	# e.g. でしょう, でありましょう, 様でしょう
-v1 stem 1  6/100	# e.g. 居, 視, 観
-v5k-s alternative 1  2/74	# e.g. でったり, てったり
-v5k-s conditional 1  2/74	# e.g. でったら, てったら
-v5k-s past 1  2/74	# e.g. でった, てった
-v5k-s te 1  2/74	# e.g. でって, てって
-v5r-i alternative negative 1  10/100	# e.g. なかったり, なかったり, 用がなかったり
-v5r-i conditional negative 1  10/100	# e.g. なかったら, なかったら, 用がなかったら
-v5r-i non_past negative 1  10/100	# e.g. ない, ない, 用がない
-v5r-i past negative 1  10/100	# e.g. なかった, なかった, 用がなかった
-v5r-i provisional negative 1  10/100	# e.g. なければ, なければ, 用がなければ
-v5r-i te negative 1  10/100	# e.g. なくて, なくて, 用がなくて
-v5r-i te negative 2  10/100	# e.g. ないで, ないで, 用がないで
-v5u-s alternative 1  2/35	# e.g. あたえたまうたり, うらどうたり
-v5u-s conditional 1  2/35	# e.g. あたえたまうたら, うらどうたら
-v5u-s past 1  2/35	# e.g. あたえたまうた, うらどうた
-v5u-s te 1  2/35	# e.g. あたえたまうて, うらどうて
-vs-i potential 1  1/100	# e.g. 出来る
-vs-i potential negative 1  1/100	# e.g. 出来ない
-vs-i potential negative polite 1  1/100	# e.g. 出来ません
-vs-i potential polite 1  1/100	# e.g. 出来ます
-vs-i stem 1  1/100	# e.g. 為
-vs-s alternative negative 1  19/100	# e.g. あいさなかったり, たいさなかったり, かさなかったり
-vs-s alternative negative 2  28/100	# e.g. かんさなかったり, さっさなかったり, せっさなかったり
+cop volitional polite 1  5/9	# e.g. でしょう, でありましょう, 様でしょう	# verdict: daidai's conjugator is wrong for 27 of the 28 cop words: it gives each one だ's own paradigm (ようだ → だった, である → だった, 也 → だった), while ようだ conjugates on its own stem (ja.wiktionary ようだ, https://ja.wiktionary.org/wiki/%E3%82%88%E3%81%86%E3%81%A0: 連用形 ようだっ・ようで, 仮定形 ようなら); and daidai's deinflector lacks a rule: でしょう after a predicate is the polite probability form (Tae Kim, http://guidetojapanese.org/learn/grammar/certainty: "「だろう」 means essentially the same thing as 「でしょう」"), the gap J-UniMorph's PROSP lines show
+v1 stem 1  6/100	# e.g. 居, 視, 観	# verdict: daidai's deinflector lacks a rule: its v1 continuative rules need a kana ending, so a kanji-only or katakana stem (見, 居, 出, キメ) misses; the form is real: ja.wiktionary みる (https://ja.wiktionary.org/wiki/%E3%81%BF%E3%82%8B) gives 上一段 with 語幹無し and 連用形 み
+v5k-s alternative 1  2/74	# e.g. でったり, てったり	# verdict: daidai's conjugator is wrong: デジタル大辞泉「行く」 (https://kotobank.jp/word/%E8%A1%8C%E3%81%8F-431393): 「促音便形は『ゆく』のほうは用いられず、『いく』を用いて『いって』『いった』となる」; Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works)'s ゆった and ゆって are all 結う and 揺る (「茶筌にゆった髪」, 「地震がゆった」)
+v5k-s conditional 1  2/74	# e.g. でったら, てったら	# verdict: daidai's conjugator is wrong: デジタル大辞泉「行く」 (https://kotobank.jp/word/%E8%A1%8C%E3%81%8F-431393): 「促音便形は『ゆく』のほうは用いられず、『いく』を用いて『いって』『いった』となる」; Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works)'s ゆった and ゆって are all 結う and 揺る (「茶筌にゆった髪」, 「地震がゆった」)
+v5k-s past 1  2/74	# e.g. でった, てった	# verdict: daidai's conjugator is wrong: デジタル大辞泉「行く」 (https://kotobank.jp/word/%E8%A1%8C%E3%81%8F-431393): 「促音便形は『ゆく』のほうは用いられず、『いく』を用いて『いって』『いった』となる」; Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works)'s ゆった and ゆって are all 結う and 揺る (「茶筌にゆった髪」, 「地震がゆった」)
+v5k-s te 1  2/74	# e.g. でって, てって	# verdict: daidai's conjugator is wrong: デジタル大辞泉「行く」 (https://kotobank.jp/word/%E8%A1%8C%E3%81%8F-431393): 「促音便形は『ゆく』のほうは用いられず、『いく』を用いて『いって』『いった』となる」; Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works)'s ゆった and ゆって are all 結う and 揺る (「茶筌にゆった髪」, 「地震がゆった」)
+v5r-i alternative negative 1  10/100	# e.g. なかったり, なかったり, 用がなかったり	# verdict: daidai's deinflector lacks a rule: ない is ある's negative (Tae Kim, http://guidetojapanese.org/learn/grammar/negativeverbs: "the negative of 「ある」 is 「ない」"; ja.wiktionary ある, https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8B: 「『ある』の否定に『*あらない』は使われない。形容詞の『ない』を用いる」); a lookup also finds ない as its own adjective
+v5r-i conditional negative 1  10/100	# e.g. なかったら, なかったら, 用がなかったら	# verdict: daidai's deinflector lacks a rule: ない is ある's negative (Tae Kim, http://guidetojapanese.org/learn/grammar/negativeverbs: "the negative of 「ある」 is 「ない」"; ja.wiktionary ある, https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8B: 「『ある』の否定に『*あらない』は使われない。形容詞の『ない』を用いる」); a lookup also finds ない as its own adjective
+v5r-i non_past negative 1  10/100	# e.g. ない, ない, 用がない	# verdict: daidai's deinflector lacks a rule: ない is ある's negative (Tae Kim, http://guidetojapanese.org/learn/grammar/negativeverbs: "the negative of 「ある」 is 「ない」"; ja.wiktionary ある, https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8B: 「『ある』の否定に『*あらない』は使われない。形容詞の『ない』を用いる」); a lookup also finds ない as its own adjective
+v5r-i past negative 1  10/100	# e.g. なかった, なかった, 用がなかった	# verdict: daidai's deinflector lacks a rule: ない is ある's negative (Tae Kim, http://guidetojapanese.org/learn/grammar/negativeverbs: "the negative of 「ある」 is 「ない」"; ja.wiktionary ある, https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8B: 「『ある』の否定に『*あらない』は使われない。形容詞の『ない』を用いる」); a lookup also finds ない as its own adjective
+v5r-i provisional negative 1  10/100	# e.g. なければ, なければ, 用がなければ	# verdict: daidai's deinflector lacks a rule: ない is ある's negative (Tae Kim, http://guidetojapanese.org/learn/grammar/negativeverbs: "the negative of 「ある」 is 「ない」"; ja.wiktionary ある, https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8B: 「『ある』の否定に『*あらない』は使われない。形容詞の『ない』を用いる」); a lookup also finds ない as its own adjective
+v5r-i te negative 1  10/100	# e.g. なくて, なくて, 用がなくて	# verdict: daidai's deinflector lacks a rule: ない is ある's negative (Tae Kim, http://guidetojapanese.org/learn/grammar/negativeverbs: "the negative of 「ある」 is 「ない」"; ja.wiktionary ある, https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8B: 「『ある』の否定に『*あらない』は使われない。形容詞の『ない』を用いる」); a lookup also finds ない as its own adjective
+v5r-i te negative 2  10/100	# e.g. ないで, ないで, 用がないで	# verdict: daidai's deinflector lacks a rule: ない is ある's negative (Tae Kim, http://guidetojapanese.org/learn/grammar/negativeverbs: "the negative of 「ある」 is 「ない」"; ja.wiktionary ある, https://ja.wiktionary.org/wiki/%E3%81%82%E3%82%8B: 「『ある』の否定に『*あらない』は使われない。形容詞の『ない』を用いる」); a lookup also finds ない as its own adjective
+v5u-s alternative 1  2/35	# e.g. あたえたまうたり, うらどうたり	# verdict: daidai's deinflector lacks a rule: Yomitan's v5u-s rules list only 問う, 訪う, 請う, 乞う, 恋う, 宣う, 曰う, 給う, 賜う, 揺蕩う and kana こう, とう (たもう goes to たまう), so 厭うた, うらどうた and a たもう headword miss; the forms are real: Wikipedia (https://en.wikipedia.org/wiki/Japanese_irregular_verbs#Euphony): 問う "conjugates to 問うて・訪うて toute, not *totte", and Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 15 厭うた, 78 厭うて, 94 たもうた, 9 たまうた
+v5u-s conditional 1  2/35	# e.g. あたえたまうたら, うらどうたら	# verdict: daidai's deinflector lacks a rule: Yomitan's v5u-s rules list only 問う, 訪う, 請う, 乞う, 恋う, 宣う, 曰う, 給う, 賜う, 揺蕩う and kana こう, とう (たもう goes to たまう), so 厭うた, うらどうた and a たもう headword miss; the forms are real: Wikipedia (https://en.wikipedia.org/wiki/Japanese_irregular_verbs#Euphony): 問う "conjugates to 問うて・訪うて toute, not *totte", and Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 15 厭うた, 78 厭うて, 94 たもうた, 9 たまうた
+v5u-s past 1  2/35	# e.g. あたえたまうた, うらどうた	# verdict: daidai's deinflector lacks a rule: Yomitan's v5u-s rules list only 問う, 訪う, 請う, 乞う, 恋う, 宣う, 曰う, 給う, 賜う, 揺蕩う and kana こう, とう (たもう goes to たまう), so 厭うた, うらどうた and a たもう headword miss; the forms are real: Wikipedia (https://en.wikipedia.org/wiki/Japanese_irregular_verbs#Euphony): 問う "conjugates to 問うて・訪うて toute, not *totte", and Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 15 厭うた, 78 厭うて, 94 たもうた, 9 たまうた
+v5u-s te 1  2/35	# e.g. あたえたまうて, うらどうて	# verdict: daidai's deinflector lacks a rule: Yomitan's v5u-s rules list only 問う, 訪う, 請う, 乞う, 恋う, 宣う, 曰う, 給う, 賜う, 揺蕩う and kana こう, とう (たもう goes to たまう), so 厭うた, うらどうた and a たもう headword miss; the forms are real: Wikipedia (https://en.wikipedia.org/wiki/Japanese_irregular_verbs#Euphony): 問う "conjugates to 問うて・訪うて toute, not *totte", and Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 15 厭うた, 78 厭うて, 94 たもうた, 9 たまうた
+vs-i potential 1  1/100	# e.g. 出来る	# verdict: daidai's deinflector reaches する, not the spelling 為る: 出来る is する's suppletive potential (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: its table gives できる as する's potential and calls it suppletive), so only the kanji headword 為る misses
+vs-i potential negative 1  1/100	# e.g. 出来ない	# verdict: daidai's deinflector reaches する, not the spelling 為る: 出来る is する's suppletive potential (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: its table gives できる as する's potential and calls it suppletive), so only the kanji headword 為る misses
+vs-i potential negative polite 1  1/100	# e.g. 出来ません	# verdict: daidai's deinflector reaches する, not the spelling 為る: 出来る is する's suppletive potential (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: its table gives できる as する's potential and calls it suppletive), so only the kanji headword 為る misses
+vs-i potential polite 1  1/100	# e.g. 出来ます	# verdict: daidai's deinflector reaches する, not the spelling 為る: 出来る is する's suppletive potential (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: its table gives できる as する's potential and calls it suppletive), so only the kanji headword 為る misses
+vs-i stem 1  1/100	# e.g. 為	# verdict: daidai's deinflector lacks a rule for a rare spelling: 為 is し, the 連用形 of する【為る】 (ja.wiktionary する, https://ja.wiktionary.org/wiki/%E3%81%99%E3%82%8B), and the rules know only 為ます → 為る, not a bare 為
+vs-s alternative negative 1  19/100	# e.g. あいさなかったり, たいさなかったり, かさなかったり	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s alternative negative 2  28/100	# e.g. かんさなかったり, さっさなかったり, せっさなかったり	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
 vs-s causative 1  28/100	# e.g. かんしさせる, さっしさせる, せっしさせる
 vs-s causative 3  19/100	# e.g. あいしさせる, たいしさせる, かしさせる
 vs-s causative negative 1  28/100	# e.g. かんしさせない, さっしさせない, せっしさせない
@@ -129,31 +129,31 @@ vs-s causative negative polite 1  28/100	# e.g. かんしさせません, さっ
 vs-s causative negative polite 3  19/100	# e.g. あいしさせません, たいしさせません, かしさせません
 vs-s causative polite 1  28/100	# e.g. かんしさせます, さっしさせます, せっしさせます
 vs-s causative polite 3  19/100	# e.g. あいしさせます, たいしさせます, かしさせます
-vs-s conditional negative 1  19/100	# e.g. あいさなかったら, たいさなかったら, かさなかったら
-vs-s conditional negative 2  28/100	# e.g. かんさなかったら, さっさなかったら, せっさなかったら
+vs-s conditional negative 1  19/100	# e.g. あいさなかったら, たいさなかったら, かさなかったら	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s conditional negative 2  28/100	# e.g. かんさなかったら, さっさなかったら, せっさなかったら	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
 vs-s imperative 3  47/100	# e.g. あいせ, たいせ, かんせ
-vs-s non_past negative 1  19/100	# e.g. あいさない, たいさない, かさない
-vs-s non_past negative 2  28/100	# e.g. かんさない, さっさない, せっさない
-vs-s past negative 1  19/100	# e.g. あいさなかった, たいさなかった, かさなかった
-vs-s past negative 2  28/100	# e.g. かんさなかった, さっさなかった, せっさなかった
-vs-s potential 1  72/100	# e.g. あいせる, 愛せる, 対せる
-vs-s potential 2  28/100	# e.g. かんしえる, さっしえる, せっしえる
+vs-s non_past negative 1  19/100	# e.g. あいさない, たいさない, かさない	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s non_past negative 2  28/100	# e.g. かんさない, さっさない, せっさない	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s past negative 1  19/100	# e.g. あいさなかった, たいさなかった, かさなかった	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s past negative 2  28/100	# e.g. かんさなかった, さっさなかった, せっさなかった	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s potential 1  72/100	# e.g. あいせる, 愛せる, 対せる	# verdict: daidai's deinflector lacks a rule: 〜得る after the continuative is real (https://en.wikipedia.org/wiki/Japanese_irregular_verbs, Alternative roots: "〜得る 〜うる -uru '... possible', 〜得ない 〜えない -enai '...impossible', and 〜得ます 〜えます -emasu"); Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 873 しうる, 128 〜しえない and 4 〜しえる (「自覚しえる人間」)
+vs-s potential 2  28/100	# e.g. かんしえる, さっしえる, せっしえる	# verdict: daidai's deinflector lacks a rule: 〜得る after the continuative is real (https://en.wikipedia.org/wiki/Japanese_irregular_verbs, Alternative roots: "〜得る 〜うる -uru '... possible', 〜得ない 〜えない -enai '...impossible', and 〜得ます 〜えます -emasu"); Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 873 しうる, 128 〜しえない and 4 〜しえる (「自覚しえる人間」)
 vs-s potential 3  72/100	# e.g. あいしえる, 愛しえる, 対しえる
 vs-s potential 4  28/100	# e.g. かんせる, さっせる, せっせる
-vs-s potential negative 1  72/100	# e.g. あいせない, 愛せない, 対せない
+vs-s potential negative 1  72/100	# e.g. あいせない, 愛せない, 対せない	# verdict: daidai's deinflector lacks a rule: 〜得る after the continuative is real (https://en.wikipedia.org/wiki/Japanese_irregular_verbs, Alternative roots: "〜得る 〜うる -uru '... possible', 〜得ない 〜えない -enai '...impossible', and 〜得ます 〜えます -emasu"); Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 873 しうる, 128 〜しえない and 4 〜しえる (「自覚しえる人間」)
 vs-s potential negative 2  28/100	# e.g. かんしえない, さっしえない, せっしえない
 vs-s potential negative 3  100/100	# e.g. あいしえない, 愛しえない, 対しえない
-vs-s potential negative polite 1  72/100	# e.g. あいせません, 愛せません, 対せません
+vs-s potential negative polite 1  72/100	# e.g. あいせません, 愛せません, 対せません	# verdict: daidai's deinflector lacks a rule: 〜得る after the continuative is real (https://en.wikipedia.org/wiki/Japanese_irregular_verbs, Alternative roots: "〜得る 〜うる -uru '... possible', 〜得ない 〜えない -enai '...impossible', and 〜得ます 〜えます -emasu"); Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 873 しうる, 128 〜しえない and 4 〜しえる (「自覚しえる人間」)
 vs-s potential negative polite 2  28/100	# e.g. かんしえません, さっしえません, せっしえません
 vs-s potential negative polite 3  100/100	# e.g. あいしえません, 愛しえません, 対しえません
-vs-s potential polite 1  72/100	# e.g. あいせます, 愛せます, 対せます
+vs-s potential polite 1  72/100	# e.g. あいせます, 愛せます, 対せます	# verdict: daidai's deinflector lacks a rule: 〜得る after the continuative is real (https://en.wikipedia.org/wiki/Japanese_irregular_verbs, Alternative roots: "〜得る 〜うる -uru '... possible', 〜得ない 〜えない -enai '...impossible', and 〜得ます 〜えます -emasu"); Aozora Bunko (globis-university/aozorabunko-clean, 16,951 works) has 873 しうる, 128 〜しえない and 4 〜しえる (「自覚しえる人間」)
 vs-s potential polite 2  28/100	# e.g. かんしえます, さっしえます, せっしえます
 vs-s potential polite 3  100/100	# e.g. あいしえます, 愛しえます, 対しえます
 vs-s provisional 2  47/100	# e.g. あいせば, たいせば, かんせば
-vs-s provisional negative 1  19/100	# e.g. あいさなければ, たいさなければ, かさなければ
-vs-s provisional negative 2  28/100	# e.g. かんさなければ, さっさなければ, せっさなければ
-vs-s te negative 1  19/100	# e.g. あいさなくて, たいさなくて, かさなくて
-vs-s te negative 2  19/100	# e.g. あいさないで, たいさないで, かさないで
-vs-s te negative 3  28/100	# e.g. かんさなくて, さっさなくて, せっさなくて
-vs-s te negative 4  28/100	# e.g. かんさないで, さっさないで, せっさないで
+vs-s provisional negative 1  19/100	# e.g. あいさなければ, たいさなければ, かさなければ	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s provisional negative 2  28/100	# e.g. かんさなければ, さっさなければ, せっさなければ	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s te negative 1  19/100	# e.g. あいさなくて, たいさなくて, かさなくて	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s te negative 2  19/100	# e.g. あいさないで, たいさないで, かさないで	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s te negative 3  28/100	# e.g. かんさなくて, さっさなくて, せっさなくて	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
+vs-s te negative 4  28/100	# e.g. かんさないで, さっさないで, せっさないで	# verdict: daidai's deinflector refuses it on purpose: Deinflection#classes_for accepts the godan negative of a vs-s verb only after a kanji, since in kana ださない is 出す and かさない is 貸す; the godan negative is a real form of the class (https://en.wikipedia.org/wiki/Japanese_irregular_verbs: "the negative form is 愛さない ai-sanai rather than 愛しない ai-shinai"), so this is a precision trade, not an error in either side
 vs-s volitional 2  47/100	# e.g. あいそう, たいそう, かんそう
