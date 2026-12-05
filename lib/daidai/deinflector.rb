@@ -263,12 +263,15 @@ module Daidai
 
             next if rule.not_after&.include?(current.trace.first&.transform)
 
-            step = Step.new(transform: transform.id, rule_index:, text: current.text)
-            next if current.trace.include?(step)
+            # The same rule on the same text again would loop.
+            next if current.trace.any? do |seen|
+              seen.rule_index == rule_index && seen.transform == transform.id && seen.text == current.text
+            end
 
             text = rule.apply(current.text)
             next if rule.kanji_stem && !KANJI_STEM.match?(text)
 
+            step = Step.new(transform: transform.id, rule_index:, text: current.text)
             results << Reached.new(text:, conditions: rule.conditions_out, trace: [ step, *current.trace ].freeze)
           end
           i += 1
@@ -281,7 +284,9 @@ module Daidai
       # Yomitan tries them in.
       def candidates(text)
         found = WHOLE_WORD.fetch(text, EMPTY).dup
-        1.upto([ text.length, MAX_SUFFIX ].min) do |length|
+        SUFFIX_LENGTHS.fetch(text[-1], EMPTY).each do |length|
+          break if length > text.length
+
           found.concat(SUFFIXES.fetch(text[-length..], EMPTY))
         end
         prefixed = false
@@ -293,9 +298,13 @@ module Daidai
         end
         # The suffix half of a circumfix needs its prefix in front.
         if prefixed
-          1.upto([ text.length, MAX_AWAITING ].min) { |length| found.concat(AWAITING.fetch(text[-length..], EMPTY)) }
+          AWAITING_LENGTHS.fetch(text[-1], EMPTY).each do |length|
+            break if length > text.length
+
+            found.concat(AWAITING.fetch(text[-length..], EMPTY))
+          end
         end
-        found.sort_by! { |transform, rule_index, _rule| [ transform.position, rule_index ] } if found.size > 1
+        found.sort_by!(&:last) if found.size > 1
         found
       end
 
@@ -375,10 +384,17 @@ module Daidai
         end.freeze
       end
 
+      def suffix_lengths(index)
+        index.keys.group_by { _1[-1] }.transform_values { |keys| keys.map(&:length).uniq.sort.freeze }.freeze
+      end
+
       def index(type)
         TRANSFORMS.each_with_object(Hash.new { |hash, key| hash[key] = [] }) do |transform, index|
           transform.rules.each_with_index do |rule, rule_index|
-            index[rule.inflected] << [ transform, rule_index, rule ].freeze if rule.type == type
+            next unless rule.type == type
+
+            # The last element orders entries as Yomitan tries them: by transform, then rule.
+            index[rule.inflected] << [ transform, rule_index, rule, (transform.position * 10_000) + rule_index ].freeze
           end
         end.transform_values(&:freeze).to_h.freeze
       end
@@ -397,8 +413,10 @@ module Daidai
     PREFIXES = index(:prefix)
     AWAITING = index(:awaiting)
     PREFIX_RULES = PREFIXES.to_a.freeze
-    MAX_SUFFIX = SUFFIXES.keys.map(&:length).max
-    MAX_AWAITING = AWAITING.keys.map(&:length).max || 0
+    # The lengths of the suffixes ending in each character, shortest first, so
+    # a lookup slices the text only at lengths some rule could match.
+    SUFFIX_LENGTHS = suffix_lengths(SUFFIXES)
+    AWAITING_LENGTHS = suffix_lengths(AWAITING)
     # The first characters of the prefixes, so text that cannot carry one
     # skips the scan.
     PREFIX_HEADS = PREFIXES.keys.to_set { _1[0] }.freeze
@@ -420,7 +438,7 @@ module Daidai
       [ mask, classes.keys.map(&:-@).freeze ]
     end.freeze
     private_constant :DATA, :CONDITION_FLAGS, :DICTIONARY_MASK, :TRANSFORMS, :TRANSFORMS_BY_ID, :SUFFIXES, :WHOLE_WORD,
-                     :PREFIXES, :PREFIX_RULES, :AWAITING, :MAX_SUFFIX, :MAX_AWAITING, :PREFIX_HEADS, :NOT_AWAITING,
-                     :NAMES, :EMPTY, :KANJI_STEM, :WORD_CLASSES
+                     :PREFIXES, :PREFIX_RULES, :AWAITING, :SUFFIX_LENGTHS, :AWAITING_LENGTHS, :PREFIX_HEADS,
+                     :NOT_AWAITING, :NAMES, :EMPTY, :KANJI_STEM, :WORD_CLASSES
   end
 end

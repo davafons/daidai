@@ -138,11 +138,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Performance
 
-- `Daidai.deinflect` is about 13 times faster: 25 µs a call on average
-  instead of 326 µs, measured on 39 surfaces from 食べてる to
-  勉強していました. Rules are looked up by the suffix of the text instead of
-  matching every rule's pattern, and candidates come back in the same order
-  as before (identical on 64,787 inputs).
+- `Daidai.deinflect` is about 9 times faster: 50 µs a call on average
+  instead of 438 µs, over the 12,122 surfaces of the Yomitan, 10ten and
+  J-UniMorph cases, while returning a third more candidates than before the
+  new rules. Rules are looked up by the suffix of the text instead of
+  matching every rule's pattern, only at suffix lengths some rule ending in
+  that character has, and candidates come back in Yomitan's order.
 - `Daidai.conjugate` is about twice as fast (116 µs instead of 247 µs for
   書く): each part of speech's paradigm rows are laid out once at load.
 
