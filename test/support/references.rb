@@ -156,11 +156,14 @@ module References
       features.include?("OPT") == inflections.include?("-たい")
   end
 
-  # Every form of the most frequent word of each class, kanji and reading, so a
-  # change to a table or to the conjugator shows as a readable diff.
+  # Every form of the most frequent conjugatable word of each class, kanji and
+  # reading, so a change to a table or to the conjugator shows as a readable diff.
   def conjugation_snapshot
-    words.uniq { _2 }.flat_map do |text, code, reading|
+    conjugated = words.filter_map do |text, code, reading|
       word = Daidai.conjugate(text, code, reading: reading.empty? ? nil : reading)
+      [ text, code, reading, word ] if word
+    end
+    conjugated.uniq { _2 }.flat_map do |text, code, reading, word|
       [ "== #{text} #{code} #{reading}" ] + word.forms.map do |form|
         "#{form_key(form)}\t#{form.kanji}\t#{form.reading}"
       end

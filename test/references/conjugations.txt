@@ -1208,27 +1208,52 @@ conditional negative 1		そうではなかったら
 conditional negative polite 1		そうではありませんでしたら
 alternative 1		そうだったり
 adverbial 1		そうに
-== じゃ cop じゃ
-non_past 1		だ
-non_past polite 1		です
-non_past negative 1		ではない
-non_past negative polite 1		ではありません
-non_past negative polite 2		ではないです
-past 1		だった
-past polite 1		でした
-past negative 1		ではなかった
-past negative polite 1		ではありませんでした
-te 1		で
+== である cop である
+non_past 1		である
+non_past polite 1		であります
+non_past negative 1		でない
+non_past negative polite 1		でありません
+past 1		であった
+past polite 1		でありました
+past negative 1		でなかった
+past negative polite 1		でありませんでした
+te 1		であって
 te polite 1		でありまして
-te negative 1		ではなくて
-provisional 1		なら
-provisional 2		ならば
-provisional 3		であれば
-volitional 1		だろう
-volitional polite 1		でしょう
+te negative 1		でなくて
+te negative 2		でないで
+te negative polite 1		でありませんで
+provisional 1		であれば
+provisional polite 1		でありますなら
+provisional polite 2		でありますならば
+provisional negative 1		でなければ
+provisional negative polite 1		でありませんなら
+provisional negative polite 2		でありませんならば
+passive 1		であられる
+passive polite 1		であられます
+passive negative 1		であられない
+passive negative polite 1		であられません
+causative 1		であらせる
+causative polite 1		であらせます
+causative negative 1		であらせない
+causative negative polite 1		であらせません
+causative_passive 1		であらせられる
+causative_passive polite 1		であらせられます
+causative_passive negative 1		であらせられない
+causative_passive negative polite 1		であらせられません
+volitional 1		であろう
+volitional polite 1		でありましょう
+volitional negative 1		であるまい
+volitional negative polite 1		でありますまい
 imperative 1		であれ
-conditional 1		だったら
-conditional polite 1		でしたら
-conditional negative 1		ではなかったら
-conditional negative polite 1		ではありませんでしたら
-alternative 1		だったり
+imperative polite 1		でありなさい
+imperative negative 1		であるな
+imperative negative polite 1		でありなさるな
+conditional 1		であったら
+conditional polite 1		でありましたら
+conditional negative 1		でなかったら
+conditional negative polite 1		でありませんでしたら
+alternative 1		であったり
+alternative polite 1		でありましたり
+alternative negative 1		でなかったり
+alternative negative polite 1		でありませんでしたり
+stem 1		であり

@@ -174,6 +174,22 @@ class ConjugatorTest < Minitest::Test
     assert_nil Daidai.conjugate("だ", "cop")[:adverbial]
   end
 
+  # A copula word keeps what comes before its だ or です (ja.wiktionary ようだ:
+  # ようだっ, ようで, ようなら), and である conjugates as ある.
+  def test_copula_words_keep_their_own_head
+    assert_equal "ようだった", text("ようだ", "cop", :past)
+    assert_equal "ようで", text("ようだ", "cop", :te)
+    assert_equal "ようなら", text("ようだ", "cop", :provisional)
+    assert_equal "様だった", text("様だ", "cop", :past)
+    assert_equal "みたいではない", text("みたいだ", "cop", :non_past, negative: true)
+    assert_equal "ようでした", text("ようです", "cop", :past, polite: true)
+    assert_equal "であった", text("である", "cop", :past)
+    assert_equal "でない", text("である", "cop", :non_past, negative: true)
+    assert_equal "であります", text("である", "cop", :non_past, polite: true)
+    assert_equal "であれば", text("である", "cop", :provisional)
+    assert_nil Daidai.conjugate("也", "cop")
+  end
+
   def test_standalone_copula
     assert_equal "だ", text("だ", "cop", :non_past)
     assert_equal "です", text("だ", "cop", :non_past, polite: true)

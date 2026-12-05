@@ -123,7 +123,10 @@ Daidai.conjugate("食べる", "v1").kind     # => :ichidan
 Daidai.conjugate("来る", "vk").kind        # => :kuru          (来る / くる both handled)
 Daidai.conjugate("高い", "adj-i").kind     # => :i_adjective
 Daidai.conjugate("静か", "adj-na").kind    # => :na_adjective  (conjugated via the copula だ)
+Daidai.conjugate("ようだ", "cop").past     # => ようだった
 ```
+
+A copula (`cop`) conjugates when it ends in だ or です, keeping what comes before it, or is である, which conjugates as ある (であった, でない). The others, such as 也 and じゃ, return `nil`.
 
 ### Checking conjugatability
 
