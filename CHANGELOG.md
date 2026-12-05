@@ -34,42 +34,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   ending is the dictionary form of every godan-u verb whose stem ends in that
   kana, so もらう read as the volitional of 盛る and 向かう of 向く.
 
-### Fixed
-
-- くれ and 〜てくれ (読んでくれ) read as the imperative of くれる. They read
-  as its continuative.
-- でない, でなければ and でなくて read as the copula's negative. They read as
-  the negative of the progressive, through でる for でいる.
-- The polite past of obligation and prohibition deinflects
-  (行かなければなりませんでした, 食べてはいけませんでした), and so do
-  permission and exemption without も (行っていい, 行かなくていい).
-- 読んどる, 読んどった and 泳いどる deinflect, as 行っとる already did.
-- A na-adjective's すぎる and さ deinflect: 静かすぎる and 便利さ reach their
-  na-adjective.
-- 〜そう, 〜べき, 〜がち and 〜っぱなし deinflect before the copula:
-  おいしそうです, 降りそうだった, 読むべきではない, 忘れがちだ and
-  開けっぱなしだった reach their words, and so does おいしそうに.
-- The honorific verbs' ます forms deinflect after another word:
-  読んでくださいます, でございます, and 御座います, 為さいます and
-  らっしゃいます, which had no ます rule at all. Their ませ imperative
-  (いらっしゃいませ, くださいませ) deinflects, and so do いらして and いらした,
-  labelled `contracted (irassharu)`.
-- 〜ずに deinflects: 食べずに, 行かずに, せずに and 来ずに reach their verbs.
-- The copula's だったり and ならば deinflect (静かだったり, 学生ならば), and
-  so does だった before だろう (静かだっただろう).
-- です after an i-adjective deinflects: 高いです, 高かったです and
-  高くないです reach 高い, and 食べないです and 食べたいです reach 食べる.
-- 分かりかねます, 分かりかねた and the other inflected forms of 〜かねる
-  deinflect. Its rules took no inflection after them, so only the bare
-  分かりかねる resolved.
-- The negative imperative 行くな deinflects, labelled `negative imperative
-  (-na)`, and so does the casual imperative 食べな, labelled `imperative
-  (-na)`. Every verb class's 〜な form now reads back to its verb.
-- なさそう, よさそう and なさすぎる deinflect to ない and よい, and so do
-  知らなさそう and 食べなさすぎる to their verbs. ない and よい keep a さ
-  before そう and すぎる, which Yomitan's rules miss, so なさそう read as なさい
-  and offered なす.
-
 ### Changed
 
 - Eight inflection labels name the grammar instead of the shape, with
@@ -128,6 +92,42 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   as before (identical on 64,787 inputs).
 - `Daidai.conjugate` is about twice as fast (116 µs instead of 247 µs for
   書く): each part of speech's paradigm rows are laid out once at load.
+
+### Fixed
+
+- くれ and 〜てくれ (読んでくれ) read as the imperative of くれる. They read
+  as its continuative.
+- でない, でなければ and でなくて read as the copula's negative. They read as
+  the negative of the progressive, through でる for でいる.
+- The polite past of obligation and prohibition deinflects
+  (行かなければなりませんでした, 食べてはいけませんでした), and so do
+  permission and exemption without も (行っていい, 行かなくていい).
+- 読んどる, 読んどった and 泳いどる deinflect, as 行っとる already did.
+- A na-adjective's すぎる and さ deinflect: 静かすぎる and 便利さ reach their
+  na-adjective.
+- 〜そう, 〜べき, 〜がち and 〜っぱなし deinflect before the copula:
+  おいしそうです, 降りそうだった, 読むべきではない, 忘れがちだ and
+  開けっぱなしだった reach their words, and so does おいしそうに.
+- The honorific verbs' ます forms deinflect after another word:
+  読んでくださいます, でございます, and 御座います, 為さいます and
+  らっしゃいます, which had no ます rule at all. Their ませ imperative
+  (いらっしゃいませ, くださいませ) deinflects, and so do いらして and いらした,
+  labelled `contracted (irassharu)`.
+- 〜ずに deinflects: 食べずに, 行かずに, せずに and 来ずに reach their verbs.
+- The copula's だったり and ならば deinflect (静かだったり, 学生ならば), and
+  so does だった before だろう (静かだっただろう).
+- です after an i-adjective deinflects: 高いです, 高かったです and
+  高くないです reach 高い, and 食べないです and 食べたいです reach 食べる.
+- 分かりかねます, 分かりかねた and the other inflected forms of 〜かねる
+  deinflect. Its rules took no inflection after them, so only the bare
+  分かりかねる resolved.
+- The negative imperative 行くな deinflects, labelled `negative imperative
+  (-na)`, and so does the casual imperative 食べな, labelled `imperative
+  (-na)`. Every verb class's 〜な form now reads back to its verb.
+- なさそう, よさそう and なさすぎる deinflect to ない and よい, and so do
+  知らなさそう and 食べなさすぎる to their verbs. ない and よい keep a さ
+  before そう and すぎる, which Yomitan's rules miss, so なさそう read as なさい
+  and offered なす.
 
 ## [0.4.1] - 2026-11-18
 
