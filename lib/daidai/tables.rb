@@ -19,6 +19,12 @@ module Daidai
                     "v5n" => "に", "v5r" => "り", "v5r-i" => "り", "v5s" => "し", "v5t" => "ち", "v5u" => "い",
                     "v5u-s" => "い" }.freeze
 
+    # The じゃ variant of each of the copula's では rows, as [conj_id, polite?,
+    # onum] => what follows じゃ.
+    COPULA_JA = { [ 1, false, 2 ] => "ない", [ 1, true, 3 ] => "ありません", [ 1, true, 4 ] => "ないです",
+                  [ 2, false, 2 ] => "なかった", [ 2, true, 2 ] => "ありませんでした", [ 3, false, 2 ] => "なくて",
+                  [ 11, false, 2 ] => "なかったら", [ 11, true, 2 ] => "ありませんでしたら" }.freeze
+
     # Corrections for known errors in the upstream JMdictDB tables, applied at
     # load so the vendored CSVs stay byte-identical to upstream (keeping
     # `rake daidai:check_resources` green) while daidai still emits the right
@@ -51,6 +57,11 @@ module Daidai
     #     for that cell, so it goes.
     #   • する's second polite provisional: "ますなれば" in the vs-i and vs-s
     #     rows, where every other class has ますならば beside ますなら.
+    #   • The copula's negatives: upstream has only では (ではない). Speech
+    #     contracts it to じゃ (Tae Kim, "Attach じゃない to the noun or
+    #     na-adjective"; Wiktionary's だ marks じゃない "colloquial contraction"),
+    #     and writing drops the は (Wikipedia, Japanese grammar: 静かで(は)ない),
+    #     so each では row gets its じゃ variant and the plain one its でない.
     CONJO_ERRATA = {
       [ "v5u", 11, true, false, 1 ] => { stem: 1, okuri: "わなかったら" },
       [ "vs-s", 1, true, false, 2 ] => { stem: 1, okuri: "ない", euphr: "し" },
@@ -74,6 +85,8 @@ module Daidai
       [ "v5aru", 10, true, true, 1 ] => nil,
       [ "vs-i", 4, false, true, 2 ] => { stem: 1, okuri: "ますならば", euphr: "し" },
       [ "vs-s", 4, false, true, 2 ] => { stem: 1, okuri: "ますならば", euphr: "し" },
+      [ "cop", 1, true, false, 3 ] => { stem: 0, okuri: "でない" },
+      **COPULA_JA.to_h { |(conj, fml, onum), ja| [ [ "cop", conj, true, fml, onum ], { stem: 0, okuri: "じゃ#{ja}" } ] },
       **GODAN_I_ROW.to_h { |code, kana| [ [ code, 9, true, true, 1 ], { stem: 1, okuri: "#{kana}ますまい" } ] }
     }.freeze
 

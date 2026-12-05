@@ -219,6 +219,25 @@ class ConjugatorTest < Minitest::Test
     assert_nil Daidai.conjugate("也", "cop")
   end
 
+  # では contracts to じゃ in speech (Tae Kim: "Attach じゃない to the noun or
+  # na-adjective"), so each では form has a じゃ variant; writing also drops the
+  # は (静かでない).
+  def test_copula_negatives_have_a_ja_variant
+    assert_equal %w[ではない じゃない でない], Daidai.conjugate("だ", "cop").variants(:non_past, negative: true).map(&:text)
+    assert_equal %w[静かではありません 静かではないです 静かじゃありません 静かじゃないです],
+                 Daidai.conjugate("静か", "adj-na").variants(:non_past, negative: true, polite: true).map(&:text)
+    assert_equal %w[静かではなかった 静かじゃなかった], Daidai.conjugate("静か", "adj-na").variants(:past, negative: true).map(&:text)
+    assert_equal %w[ではなくて じゃなくて], Daidai.conjugate("だ", "cop").variants(:te, negative: true).map(&:text)
+  end
+
+  # じゃ is western Japan's だ: its table is だ's with じゃ for だ (en.wiktionary).
+  def test_ja_conjugates_as_da_with_ja
+    word = Daidai.conjugate("じゃ", "cop")
+    assert_equal %w[じゃ じゃった じゃろう です], [ word.non_past, word.past, word.volitional, word.polite.non_past ].map(&:text)
+    assert_includes word.variants(:non_past, negative: true).map(&:text), "じゃない"
+    assert_nil Daidai.conjugate("や", "cop")
+  end
+
   def test_standalone_copula
     assert_equal "だ", text("だ", "cop", :non_past)
     assert_equal "です", text("だ", "cop", :non_past, polite: true)

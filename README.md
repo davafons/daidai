@@ -126,7 +126,7 @@ Daidai.conjugate("静か", "adj-na").kind    # => :na_adjective  (conjugated via
 Daidai.conjugate("ようだ", "cop").past     # => ようだった
 ```
 
-A copula (`cop`) conjugates when it ends in だ or です, keeping what comes before it, or is である, which conjugates as ある (であった, でない). The others, such as 也 and じゃ, return `nil`.
+A copula (`cop`) conjugates when it ends in だ or です, keeping what comes before it, or is である, which conjugates as ある (であった, でない). じゃ conjugates as だ with じゃ where だ heads a form (じゃった, じゃろう). The others, such as 也 and や, return `nil`.
 
 ### Checking conjugatability
 

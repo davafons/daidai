@@ -41,11 +41,13 @@ adj-ix volitional 1  46/100	# e.g. よかろう, 方がよかろう, ほうが�
 adj-ix volitional polite 1  100/100	# e.g. いいでしょう, 方がよいでしょう, ほうが良いでしょう
 adj-na alternative 1  100/100	# e.g. そうだったり, まだだったり, いまだだったり
 adj-na conditional negative polite 1  100/100	# e.g. そうではありませんでしたら, まだではありませんでしたら, いまだではありませんでしたら
+adj-na conditional negative polite 2  100/100	# e.g. そうじゃありませんでしたら, まだじゃありませんでしたら, いまだじゃありませんでしたら
 adj-na non_past negative polite 2  100/100	# e.g. そうではないです, まだではないです, いまだではないです
+adj-na non_past negative polite 4  100/100	# e.g. そうじゃないです, まだじゃないです, いまだじゃないです
 adj-na provisional 2  100/100	# e.g. そうならば, まだならば, いまだならば
 adj-na volitional 1  100/100	# e.g. そうだろう, まだだろう, いまだだろう
 adj-na volitional polite 1  100/100	# e.g. そうでしょう, まだでしょう, いまだでしょう
-cop alternative 1  8/8	# e.g. であったり, 様だったり, ようだったり
+cop alternative 1  9/9	# e.g. じゃったり, であったり, 様だったり
 cop alternative negative 1  1/1	# e.g. でなかったり
 cop alternative negative polite 1  1/1	# e.g. でありませんでしたり
 cop alternative polite 1  1/1	# e.g. でありましたり
@@ -57,45 +59,53 @@ cop causative_passive 1  1/1	# e.g. であらせられる
 cop causative_passive negative 1  1/1	# e.g. であらせられない
 cop causative_passive negative polite 1  1/1	# e.g. であらせられません
 cop causative_passive polite 1  1/1	# e.g. であらせられます
-cop conditional 1  4/8	# e.g. であったら, 様だったら, ようだったら
-cop conditional negative 1  4/8	# e.g. でなかったら, 様ではなかったら, ようではなかったら
-cop conditional negative polite 1  8/8	# e.g. でありませんでしたら, 様ではありませんでしたら, ようではありませんでしたら
-cop conditional polite 1  1/8	# e.g. でありましたら
-cop imperative 1  4/8	# e.g. であれ, 様であれ, ようであれ
+cop conditional 1  5/9	# e.g. じゃったら, であったら, 様だったら
+cop conditional negative 1  5/9	# e.g. ではなかったら, でなかったら, 様ではなかったら
+cop conditional negative 2  4/8	# e.g. じゃなかったら, 様じゃなかったら, ようじゃなかったら
+cop conditional negative polite 1  9/9	# e.g. ではありませんでしたら, でありませんでしたら, 様ではありませんでしたら
+cop conditional negative polite 2  8/8	# e.g. じゃありませんでしたら, 様じゃありませんでしたら, ようじゃありませんでしたら
+cop conditional polite 1  2/9	# e.g. でしたら, でありましたら
+cop imperative 1  5/9	# e.g. であれ, であれ, 様であれ
 cop imperative negative 1  1/1	# e.g. であるな
 cop imperative negative polite 1  1/1	# e.g. でありなさるな
 cop imperative polite 1  1/1	# e.g. でありなさい
 cop non_past 1  3/3	# e.g. 様だ, ようだ, だ
-cop non_past negative 1  4/8	# e.g. でない, 様ではない, ようではない
-cop non_past negative polite 1  1/8	# e.g. でありません
-cop non_past negative polite 2  7/7	# e.g. 様ではないです, ようではないです, 様ではないです
-cop non_past polite 1  1/5	# e.g. であります
+cop non_past negative 1  5/9	# e.g. ではない, でない, 様ではない
+cop non_past negative 2  4/8	# e.g. じゃない, 様じゃない, ようじゃない
+cop non_past negative 3  4/8	# e.g. でない, 様でない, ようでない
+cop non_past negative polite 1  2/9	# e.g. ではありません, でありません
+cop non_past negative polite 2  8/8	# e.g. ではないです, 様ではないです, ようではないです
+cop non_past negative polite 3  1/8	# e.g. じゃありません
+cop non_past negative polite 4  8/8	# e.g. じゃないです, 様じゃないです, ようじゃないです
+cop non_past polite 1  2/6	# e.g. です, であります
 cop passive 1  1/1	# e.g. であられる
 cop passive negative 1  1/1	# e.g. であられない
 cop passive negative polite 1  1/1	# e.g. であられません
 cop passive polite 1  1/1	# e.g. であられます
-cop past 1  4/8	# e.g. であった, 様だった, ようだった
-cop past negative 1  4/8	# e.g. でなかった, 様ではなかった, ようではなかった
-cop past negative polite 1  1/8	# e.g. でありませんでした
-cop past polite 1  1/8	# e.g. でありました
-cop provisional 1  4/8	# e.g. であれば, 様なら, ようなら
-cop provisional 2  7/7	# e.g. 様ならば, ようならば, 様ならば
-cop provisional 3  3/7	# e.g. 様であれば, ようであれば, であれば
+cop past 1  5/9	# e.g. じゃった, であった, 様だった
+cop past negative 1  5/9	# e.g. ではなかった, でなかった, 様ではなかった
+cop past negative 2  4/8	# e.g. じゃなかった, 様じゃなかった, ようじゃなかった
+cop past negative polite 1  2/9	# e.g. ではありませんでした, でありませんでした
+cop past negative polite 2  1/8	# e.g. じゃありませんでした
+cop past polite 1  2/9	# e.g. でした, でありました
+cop provisional 1  5/9	# e.g. なら, であれば, 様なら
+cop provisional 2  8/8	# e.g. ならば, 様ならば, ようならば
+cop provisional 3  4/8	# e.g. であれば, 様であれば, ようであれば
 cop provisional negative 1  1/1	# e.g. でなければ
 cop provisional negative polite 1  1/1	# e.g. でありませんなら
 cop provisional negative polite 2  1/1	# e.g. でありませんならば
 cop provisional polite 1  1/1	# e.g. でありますなら
 cop provisional polite 2  1/1	# e.g. でありますならば
 cop stem 1  1/1	# e.g. であり
-cop te 1  4/8	# e.g. であって, 様で, ようで
-cop te negative 1  4/8	# e.g. でなくて, 様ではなくて, ようではなくて
-cop te negative 2  1/1	# e.g. でないで
+cop te 1  5/9	# e.g. で, であって, 様で
+cop te negative 1  5/9	# e.g. ではなくて, でなくて, 様ではなくて
+cop te negative 2  5/9	# e.g. じゃなくて, でないで, 様じゃなくて
 cop te negative polite 1  1/1	# e.g. でありませんで
-cop te polite 1  4/8	# e.g. でありまして, 様でありまして, ようでありまして
-cop volitional 1  8/8	# e.g. であろう, 様だろう, ようだろう
+cop te polite 1  5/9	# e.g. でありまして, でありまして, 様でありまして
+cop volitional 1  9/9	# e.g. じゃろう, であろう, 様だろう
 cop volitional negative 1  1/1	# e.g. であるまい
 cop volitional negative polite 1  1/1	# e.g. でありますまい
-cop volitional polite 1  8/8	# e.g. でありましょう, 様でしょう, ようでしょう
+cop volitional polite 1  9/9	# e.g. でしょう, でありましょう, 様でしょう
 v1 alternative negative polite 1  100/100	# e.g. いませんでしたり, 居ませんでしたり, 視ませんでしたり
 v1 conditional negative polite 1  100/100	# e.g. いませんでしたら, 居ませんでしたら, 視ませんでしたら
 v1 imperative negative 1  100/100	# e.g. いるな, 居るな, 視るな
