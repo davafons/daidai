@@ -199,6 +199,34 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -てくる -て], chain("帰ってきた", "帰る")
   end
 
+  # てく, the spoken ていく, in its own forms and through 行く's っ (持ってった),
+  # but never on the stem き, which is てくる's (行ってきます).
+  def test_te_ku_is_spoken_te_iku
+    { %w[持ってく 持つ] => %w[-ていく -て], %w[持ってった 持つ] => %w[-た -ていく -て],
+      %w[飛んでって 飛ぶ] => %w[-て -ていく -て], %w[持ってかない 持つ] => %w[negative -ていく -て],
+      %w[持ってっちゃう 持つ] => %w[-ちゃう -ていく -て], %w[持ってったって 持つ] => %w[-たって -ていく -て] }
+      .each do |(surface, verb), steps|
+      assert_includes Daidai.deinflect(surface).select { _1.term == verb }.map(&:inflections), steps, surface
+    end
+    assert_includes Daidai.deinflect("てった").map(&:term), "てく"
+    %w[行ってきます 持ってきたい 帰ってきながら 食べていた ことになっていて 書いていちゃう].each do |surface|
+      refute(Daidai.deinflect(surface).any? { _1.inflections.include?("-ていく") }, surface)
+    end
+  end
+
+  # Transforms::KI_STEM and I_STEM name every transform that reads a godan stem
+  # in き or い as く, the stems てく must not follow.
+  def test_ki_and_i_stems_list_every_transform_reading_them_as_ku
+    { "き" => Daidai::Transforms::KI_STEM, "い" => Daidai::Transforms::I_STEM }.each do |stem, listed|
+      reads = lambda do |rule|
+        rule["inflected"].start_with?(stem) && rule["deinflected"] == "く" &&
+          rule["conditionsOut"].any? { |condition| condition.start_with?("v5") }
+      end
+      found = Daidai::Deinflector.rules["transforms"].select { |_id, transform| transform["rules"].any?(&reads) }
+      assert_equal found.keys.sort, listed.sort, stem
+    end
+  end
+
   # The concessive たって: the past plus って, or an i-adjective's く plus たって.
   def test_concessive_tatte
     { "行ったって" => "行く", "読んだって" => "読む", "食べたって" => "食べる", "泳いだって" => "泳ぐ", "来たって" => "来る",

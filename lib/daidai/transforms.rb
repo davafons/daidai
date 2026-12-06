@@ -78,9 +78,27 @@ module Daidai
     # (厭うた, 給うて), as 問うた does.
     UTA_VERBS = %w[厭う 給う 賜う たもう].freeze
 
+    # The transforms that read a godan verb's stem in き back to く (書きたい,
+    # 書きながら, 書きます), where てく would collide
+    # with てくる. A test recomputes it from the merged rules.
+    KI_STEM = %w[continuative -ます -たい -そう -すぎる -過ぎる -なさい -なさる -な -ながら -つつ -やすい -にくい -がち
+                 -っぱなし -得る -かねる -かねない -いたす -やがる -やしない -やしません -はじめる -始める -つづける
+                 -続ける -おわる -終わる].freeze
+
     def self.uta(ending, conditions_in, after)
       { after: after, rules: UTA_VERBS.map { [ "#{_1}#{ending}", _1, conditions_in, %w[v5] ] } }
     end
+
+    # てく and でく, the spoken ていく (持ってく; JMdict's てく, v5k-s), take
+    # 行く's っ where a godan く takes い (持ってった, 飛んでって, 持ってっちゃう),
+    # each read back to てく or でく by a transform of its own that keeps the
+    # name of the one it twins, so the chain still reads -た or -ちゃう.
+    TEKU = { "-た" => %w[-た], "-て" => %w[-て], "-たら" => [], "-たり" => [], "-たって" => [], "-ちゃう" => %w[v5],
+             "-ちまう" => %w[v5], "-ちゃ" => %w[v5] }.freeze
+
+    # The transforms that read a godan stem in い back to く (書いた, 書いちゃう):
+    # ていた and ていちゃう are ている's, never てく's. A test recomputes it.
+    I_STEM = TEKU.keys.freeze
 
     CONDITIONS = {
       # Nominal predicates (0.3.0). Yomitan leaves nouns to its dictionary;
@@ -320,11 +338,19 @@ module Daidai
         description: "Resultant state.\nUsage: attach ある to the て-form of a verb.",
         rules: te("ある", %w[v5])
       },
+      # Its spoken く (持ってく, 持ってかない) is never read on the stem き:
+      # 行ってきます and 持ってきたい are てくる's.
       "-ていく" => {
         at: :end,
-        description: "Progression away.\nUsage: attach いく to the て-form of a verb.",
-        rules: te("いく", %w[v5])
+        description: "Progression away.\nUsage: attach いく to the て-form of a verb, or its spoken く (持ってく).",
+        rules: te("いく", %w[v5]) + te("く", %w[v5]).map { [ *_1, { not_after: KI_STEM + I_STEM } ] }
       },
+      **TEKU.to_h do |id, conditions_in|
+        ending = id.delete_prefix("-").sub(/\A[たちて]/) { "っ#{_1}" }
+        # An anchor names an upstream transform; -たって is daidai's, after -たら.
+        rules = %w[て で].map { [ "#{_1}#{ending}", "#{_1}く", conditions_in, %w[v5] ] }
+        [ "#{id} (てく)", { after: id == "-たって" ? "-たら" : id, name: id, rules: rules } ]
+      end,
       # Never after a bare continuative: through くる's き it read every kana
       # word in てき as a verb's て-form (こうてき as こう, かいてき as かく),
       # and 〜てき is not looked up alone.
@@ -712,7 +738,8 @@ module Daidai
         end
         added = TRANSFORMS.map do |id, transform|
           rules = rule_hashes(transform[:rules])
-          [ [ id, { "name" => id, "description" => transform[:description], "rules" => rules }.compact ], transform ]
+          hash = { "name" => transform.fetch(:name, id), "description" => transform[:description], "rules" => rules }
+          [ [ id, hash.compact ], transform ]
         end
         place(transforms, added, &:first).to_h
       end

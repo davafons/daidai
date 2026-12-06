@@ -12,6 +12,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   読んだって, 来たって) and an i-adjective's く plus たって (高くたって,
   行かなくたって) read as "even if". A noun's だって (子供だって) is left to the
   particle.
+- てく and でく, the spoken ていく: 持ってく and 持ってかない read as
+  `-ていく`, and their pasts, te-forms and other forms on 行く's っ (持ってった,
+  飛んでって, 持ってっちゃう) reach the verb, and JMdict's てく itself. Never on
+  the stems き and い, which are てくる's and ている's (行ってきます, 食べていた).
+  An overlay transform can now carry a `name:` other than its id.
 
 - `conjugate("や", "cop")`: Kansai's copula conjugates on だ's rows with や for
   だ and for the じゃ of じゃない (やった, やろう, やったら, やない, やなくて), and
