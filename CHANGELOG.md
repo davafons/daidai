@@ -24,6 +24,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The kana たまう keeps its う in the past like 給う (あたえたまうた,
+  たまうて), as 9 たまうた in Aozora Bunko have it.
 - A vs-s verb's passive and potential also come as しられる (察しられる,
   愛しられない), and its causative also as せさせる (察せさせる), as
   Wikipedia's Japanese conjugation gives them; its causatives list せさせる

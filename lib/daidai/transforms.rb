@@ -75,8 +75,8 @@ module Daidai
     }.freeze
 
     # v5u-s verbs upstream's past rows leave out: their past keeps the う
-    # (厭うた, 給うて), as 問うた does.
-    UTA_VERBS = %w[厭う 給う 賜う たもう].freeze
+    # (厭うた, 給うて, the kana たまうた), as 問うた does.
+    UTA_VERBS = %w[厭う 給う 賜う たもう たまう].freeze
 
     # The transforms that read a godan verb's stem in き back to く (書きたい,
     # 書きながら, 書きます), where てく would collide
