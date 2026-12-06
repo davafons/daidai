@@ -6,6 +6,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-06
+
 ### Added
 
 - `-たって`, labelled `concessive (-tatte)`: the past plus って (行ったって,
@@ -17,7 +19,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   飛んでって, 持ってっちゃう) reach the verb, and JMdict's てく itself. Never on
   the stems き and い, which are てくる's and ている's (行ってきます, 食べていた).
   An overlay transform can now carry a `name:` other than its id.
-
 - `conjugate("や", "cop")`: Kansai's copula conjugates on だ's rows with や for
   だ and for the じゃ of じゃない (やった, やろう, やったら, やない, やなくて), and
   without the では and でない forms, as Wiktionary's や gives it.
