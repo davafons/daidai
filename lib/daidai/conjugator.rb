@@ -26,7 +26,7 @@ module Daidai
     }.freeze
 
     COPULA_POS = 15  # the copula だ — na-adjectives conjugate through it
-    COPULA_END = /(?:だ|です|じゃ)\z/
+    COPULA_END = /(?:だ|です|じゃ|や)\z/
     SURU_POS   = 48  # vs-i (する) — `vs` nouns conjugate by appending する
 
     # A vs-s stem whose reading has a 促音, 撥音 or long vowel keeps the サ変
@@ -126,9 +126,18 @@ module Daidai
           # The rows are だ's own forms, so a copula word keeps what comes
           # before its だ or です (ようだった). じゃ is western Japan's だ and
           # puts itself where だ heads a form (じゃった, じゃろう; Wiktionary's
-          # じゃ). Any other copula (也, や) is not conjugated.
+          # じゃ). や, Kansai's, also stands for the じゃ of じゃない and keeps
+          # none of the では or でない forms its table leaves out (やない,
+          # やなくて, and no ではない; Wiktionary's や). Any other copula (也) is not conjugated.
           head = text[COPULA_END] or return nil
-          text.delete_suffix(head) + (head == "じゃ" ? row.okuri.sub(/\Aだ/, head) : row.okuri)
+          text.delete_suffix(head) + case head
+                                     when "じゃ" then row.okuri.sub(/\Aだ/, head)
+                                     when "や"
+                                       return nil if row.okuri.start_with?("では", "でな", "じゃあ")
+
+                                       row.okuri.sub(/\A(?:だ|じゃ(?=な))/, head)
+                                     else row.okuri
+                                     end
         elsif strat[:suffix]
           # Copula forms are whole suffixes appended to the citation form
           # (静か → 静かだ / 静かではない); no stem stripping or euphony.

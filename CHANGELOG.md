@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `conjugate("や", "cop")`: Kansai's copula conjugates on だ's rows with や for
+  だ and for the じゃ of じゃない (やった, やろう, やったら, やない, やなくて), and
+  without the では and でない forms, as Wiktionary's や gives it.
+
 ### Fixed
 
 - A vs-s verb's passive and potential also come as しられる (察しられる,

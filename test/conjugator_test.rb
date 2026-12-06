@@ -261,7 +261,17 @@ class ConjugatorTest < Minitest::Test
     word = Daidai.conjugate("じゃ", "cop")
     assert_equal %w[じゃ じゃった じゃろう です], [ word.non_past, word.past, word.volitional, word.polite.non_past ].map(&:text)
     assert_includes word.variants(:non_past, negative: true).map(&:text), "じゃない"
-    assert_nil Daidai.conjugate("や", "cop")
+  end
+
+  # や is Kansai's だ: Wiktionary's table gives や, やった, やろう, やったら, で,
+  # です, and the negatives やない and やなくて, with no ではない.
+  def test_ya_conjugates_as_da_with_ya
+    word = Daidai.conjugate("や", "cop")
+    forms = [ word.non_past, word.past, word.volitional, word.conditional, word.te, word.polite.non_past ]
+    assert_equal %w[や やった やろう やったら で です], forms.map(&:text)
+    assert_equal %w[やない], word.variants(:non_past, negative: true).map(&:text)
+    assert_equal %w[やなくて], word.variants(:te, negative: true).map(&:text)
+    assert_nil Daidai.conjugate("也", "cop")
   end
 
   def test_standalone_copula
