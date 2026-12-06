@@ -110,26 +110,28 @@ class ConjugatorTest < Minitest::Test
   end
 
   # A vs-s verb also conjugates as the godan す verb (ja.wiktionary 愛する: 五段動詞
-  # 愛す のようにも活用する), and its potential is せられる or the godan せる
-  # (Wikipedia, Japanese conjugation: aiseru, aise(ra)reru; sasse(ra)reru).
+  # 愛す のようにも活用する), and its potential is せられる, しられる or the godan
+  # せる (Wikipedia, Japanese conjugation: aiseru, aise(ra)reru, aishi(ra)reru;
+  # aisareru, aiserareru, aishirareru; aisaseru, aisesaseru, aishisaseru).
   def test_special_suru_verbs_also_take_the_godan_forms
     word = Daidai.conjugate("愛する", "vs-s", reading: "あいする")
-    assert_equal %w[愛せる 愛せられる 愛しえる 愛しうる], word.variants(:potential).map(&:text)
-    assert_equal %w[愛せない 愛せられない 愛しえない], word.variants(:potential, negative: true).map(&:text)
+    assert_equal %w[愛せる 愛せられる 愛しえる 愛しうる 愛しられる], word.variants(:potential).map(&:text)
+    assert_equal %w[愛せない 愛せられない 愛しえない 愛しられない], word.variants(:potential, negative: true).map(&:text)
     assert_equal %w[愛しよう 愛そう], word.variants(:volitional).map(&:text)
     assert_equal %w[愛すれば 愛せば], word.variants(:provisional).map(&:text)
     assert_equal %w[愛しろ 愛せよ 愛せ], word.variants(:imperative).map(&:text)
-    assert_equal %w[愛させる 愛さす 愛しさせる], word.variants(:causative).map(&:text)
-    assert_equal %w[愛される 愛せられる], word.variants(:passive).map(&:text)
+    assert_equal %w[愛させる 愛さす 愛せさせる 愛しさせる], word.variants(:causative).map(&:text)
+    assert_equal %w[愛される 愛せられる 愛しられる], word.variants(:passive).map(&:text)
   end
 
   # A stem that keeps the サ変 negative keeps the サ変 forms first: 察せられる
-  # (ja.wiktionary 察する), 察しさせる (Wikipedia: sassesaseru, sasshisaseru).
+  # (ja.wiktionary 察する), 察せさせる (Wikipedia: sasserareru, sasshirareru;
+  # sassesaseru, sasshisaseru).
   def test_special_suru_verbs_that_keep_sahen_lead_with_it
     word = Daidai.conjugate("察する", "vs-s", reading: "さっする")
     assert_equal "察せられる", word.potential.text
-    assert_equal "察せられる", word.passive.text
-    assert_equal "察しさせる", word.causative.text
+    assert_equal %w[察せられる 察しられる 察される], word.variants(:passive).map(&:text)
+    assert_equal %w[察せさせる 察しさせる 察させる 察さす], word.variants(:causative).map(&:text)
     assert_equal "察しよう", word.volitional.text
   end
 

@@ -95,7 +95,8 @@ module Daidai
 
       # Construct the inflected kanji + reading of every row defined for this
       # pos. `sahen_first` puts a vs-s verb's サ変 forms, on し or on せ before
-      # られる (察しない, 察せられる), ahead of its godan ones (察さない, 察せる).
+      # られる or させる (察しない, 察せられる, 察せさせる), ahead of its godan
+      # ones (察さない, 察せる, 察させる).
       def build(strat, kanji, reading, sahen_first: false)
         if strat[:append]
           kanji = (kanji || reading) + strat[:append]
@@ -114,7 +115,9 @@ module Daidai
         end
       end
 
-      def sahen?(row) = row.euphr&.start_with?("し") || row.okuri.start_with?("られ")
+      def sahen?(row)
+        row.euphr&.start_with?("し") || row.okuri.start_with?("られ") || (row.euphr == "せ" && row.okuri.start_with?("させ"))
+      end
 
       def inflect(strat, text, row)
         return nil if text.nil? || text.empty?

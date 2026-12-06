@@ -28,14 +28,15 @@ module Daidai
     # A vs-s verb's forms upstream lacks, as [conj_id, negative?, polite?, onum]
     # => the stem kana and what follows it, built on the ichidan ending of each
     # quadrant: the godan potential, volitional, provisional and imperative
-    # (愛せる, 愛そう, 愛せば, 愛せ), the サ変 potential and passive せられる,
-    # and the causative しさせる.
+    # (愛せる, 愛そう, 愛せば, 愛せ), the サ変 potential and passive せられる
+    # and しられる, and the causatives せさせる and しさせる, in Wikipedia's order.
     SAHEN_ROWS = begin
       rows = { [ false, false ] => "る", [ false, true ] => "ます", [ true, false ] => "ない", [ true, true ] => "ません" }
              .flat_map do |(neg, fml), ending|
                [ [ 5, neg, fml, 1, "せ", ending ], [ 5, neg, fml, 2, "せ", "られ#{ending}" ],
                  [ 5, neg, fml, 3, "しえ", ending ], [ 6, neg, fml, 2, "せ", "られ#{ending}" ],
-                 [ 7, neg, fml, 3, "し", "させ#{ending}" ] ]
+                 [ 7, neg, fml, 3, "せ", "させ#{ending}" ], [ 7, neg, fml, 4, "し", "させ#{ending}" ],
+                 [ 5, neg, fml, 5, "し", "られ#{ending}" ], [ 6, neg, fml, 3, "し", "られ#{ending}" ] ]
              end
       rows += [ [ 5, false, false, 4, "しう", "る" ], [ 9, false, false, 2, "そ", "う" ], [ 4, false, false, 2, "せ", "ば" ],
                 [ 10, false, false, 3, "せ", "" ] ]
@@ -81,8 +82,12 @@ module Daidai
     #     gives 愛する aiseru, aiseba, aise. Its potential is せられる for every
     #     vs-s verb (Wikipedia: aise(ra)reru, sasse(ra)reru; ja.wiktionary
     #     察する: 察せられる, also its passive), where upstream has only the
-    #     literary しえる and しうる, and Wikipedia adds the causative
-    #     しさせる (aishisaseru, sasshisaseru). The サ変 volitional, provisional
+    #     literary しえる and しうる. Wikipedia's table gives every vs-s verb
+    #     the passive and potential しられる and the causatives せさせる and
+    #     しさせる as well (aishirareru, sasshirareru, tasshirareru;
+    #     aisesaseru before aishisaseru, sassesaseru before sasshisaseru). It also gives
+    #     the provisional しれば, but only for the verbs that have an ichidan
+    #     twin (察しる), which the class cannot tell apart. The サ変 volitional, provisional
     #     and imperative stay first: ja.wiktionary calls the godan conjugation
     #     an also, and Wikipedia lists aisureba before aiseba.
     #     Conjugator::SAHEN_STEM orders the other cells.

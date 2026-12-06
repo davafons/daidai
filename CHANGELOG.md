@@ -6,6 +6,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- A vs-s verb's passive and potential also come as しられる (察しられる,
+  愛しられない), and its causative also as せさせる (察せさせる), as
+  Wikipedia's Japanese conjugation gives them; its causatives list せさせる
+  before しさせる, in that table's order, so 察する's first causative is now
+  察せさせる.
+
 ## [0.5.0] - 2026-12-06
 
 ### Added

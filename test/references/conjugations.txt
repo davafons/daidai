@@ -1046,35 +1046,47 @@ potential 1		あいせる
 potential 2		あいせられる
 potential 3		あいしえる
 potential 4		あいしうる
+potential 5		あいしられる
 potential polite 1		あいせます
 potential polite 2		あいせられます
 potential polite 3		あいしえます
+potential polite 4		あいしられます
 potential negative 1		あいせない
 potential negative 2		あいせられない
 potential negative 3		あいしえない
+potential negative 4		あいしられない
 potential negative polite 1		あいせません
 potential negative polite 2		あいせられません
 potential negative polite 3		あいしえません
+potential negative polite 4		あいしられません
 passive 1		あいされる
 passive 2		あいせられる
+passive 3		あいしられる
 passive polite 1		あいされます
 passive polite 2		あいせられます
+passive polite 3		あいしられます
 passive negative 1		あいされない
 passive negative 2		あいせられない
+passive negative 3		あいしられない
 passive negative polite 1		あいされません
 passive negative polite 2		あいせられません
+passive negative polite 3		あいしられません
 causative 1		あいさせる
 causative 2		あいさす
-causative 3		あいしさせる
+causative 3		あいせさせる
+causative 4		あいしさせる
 causative polite 1		あいさせます
 causative polite 2		あいさします
-causative polite 3		あいしさせます
+causative polite 3		あいせさせます
+causative polite 4		あいしさせます
 causative negative 1		あいさせない
 causative negative 2		あいささない
-causative negative 3		あいしさせない
+causative negative 3		あいせさせない
+causative negative 4		あいしさせない
 causative negative polite 1		あいさせません
 causative negative polite 2		あいさしません
-causative negative polite 3		あいしさせません
+causative negative polite 3		あいせさせません
+causative negative polite 4		あいしさせません
 causative_passive 1		あいさせられる
 causative_passive polite 1		あいさせられます
 causative_passive negative 1		あいさせられない
