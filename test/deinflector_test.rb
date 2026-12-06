@@ -199,6 +199,16 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -てくる -て], chain("帰ってきた", "帰る")
   end
 
+  # The concessive たって: the past plus って, or an i-adjective's く plus たって.
+  def test_concessive_tatte
+    { "行ったって" => "行く", "読んだって" => "読む", "食べたって" => "食べる", "泳いだって" => "泳ぐ", "来たって" => "来る",
+      "勉強したって" => "勉強する", "高くたって" => "高い" }.each do |surface, base|
+      assert_equal %w[-たって], chain(surface, base), surface
+    end
+    assert_equal %w[-たって negative], chain("行かなくたって", "行く")
+    assert_empty(Daidai.deinflect("子供だって").select { _1.inflections.include?("-たって") })
+  end
+
   # お〜になる, お〜する (いたす) and お〜ください, with お, 御 or ご: the
   # suffix leaves a stem waiting for its prefix, and the prefix step adds no
   # name to the chain.

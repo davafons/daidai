@@ -184,6 +184,29 @@ module Daidai
         rules: NAI_STEMS.map { |stem, ending, condition| [ "#{stem}ないで", ending, %w[-て], [ condition ] ] } +
                [ [ "ないで", "ある", %w[-て], %w[v5] ] ]
       },
+      # Concessive, "even if": the past's た or だ plus って (行ったって,
+      # 読んだって), or an i-adjective's く plus たって (高くたって, 行かなくたって).
+      # Yomitan has none. A noun's だって is the particle (子供だって), and
+      # 高かったって is the past quoted, so neither is read here.
+      "-たって" => {
+        after: "-たら",
+        description:
+          "Concessive: even if.\n" \
+          "Usage: attach って to the plain past of a verb (行ったって, 読んだって), or たって to " \
+          "the く of an i-adjective (高くたって, 行かなくたって).",
+        rules: [
+          [ "たって", "る", [], %w[v1] ],
+          *{ "いた" => %w[く], "いだ" => %w[ぐ], "した" => %w[す], "った" => %w[う つ る], "んだ" => %w[ぬ ぶ む] }
+            .flat_map { |past, endings| endings.map { [ "#{past}って", _1, [], %w[v5] ] } },
+          [ "じたって", "ずる", [], %w[vz] ], [ "したって", "する", [], %w[vs] ], [ "為たって", "為る", [], %w[vs] ],
+          [ "きたって", "くる", [], %w[vk] ], [ "来たって", "来る", [], %w[vk] ], [ "來たって", "來る", [], %w[vk] ],
+          *%w[い 行 逝 往].map { [ "#{_1}ったって", "#{_1}く", [], %w[v5] ] },
+          *(%w[こう とう 請う 乞う 恋う 問う 訪う 宣う 曰う 揺蕩う] + UTA_VERBS).map { [ "#{_1}たって", _1, [], %w[v5] ] },
+          [ "のたもうたって", "のたまう", [], %w[v5] ], [ "たもうたって", "たまう", [], %w[v5] ],
+          [ "たゆとうたって", "たゆたう", [], %w[v5] ],
+          [ "くたって", "い", [], %w[adj-i] ], [ "なくたって", "ない", [], %w[adj-i -ない] ]
+        ]
+      },
       # Must, must not, may, need not (0.2.3, 0.2.4). Yomitan reads them as
       # grammar, not inflection. Each strips only its helper and hands the rest
       # to a rule that already exists, so the chain shows the derivation. The

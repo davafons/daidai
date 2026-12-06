@@ -152,7 +152,7 @@ module Daidai
       "presumptive" => "presumptive (-darou)",
       "imperative" => "imperative", "continuative" => "continuative", "adverbial" => "adverbial (-ni)",
       "-たい" => "desiderative (-tai)", "-たら" => "conditional (-tara)",
-      "-たり" => "listing (-tari)", "-ば" => "conditional (-ba)",
+      "-たり" => "listing (-tari)", "-たって" => "concessive (-tatte)", "-ば" => "conditional (-ba)",
       "-ゃ" => "conditional contraction (-ya)", "-ちゃ" => "-te wa contraction (-cha)",
       "-ちゃう" => "completive (-chau)", "-ちまう" => "completive (-chimau)",
       "-しまう" => "completive (-shimau)", "-おく" => "preparatory (-oku)",

@@ -8,6 +8,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `-たって`, labelled `concessive (-tatte)`: the past plus って (行ったって,
+  読んだって, 来たって) and an i-adjective's く plus たって (高くたって,
+  行かなくたって) read as "even if". A noun's だって (子供だって) is left to the
+  particle.
+
 - `conjugate("や", "cop")`: Kansai's copula conjugates on だ's rows with や for
   だ and for the じゃ of じゃない (やった, やろう, やったら, やない, やなくて), and
   without the では and でない forms, as Wiktionary's や gives it.
