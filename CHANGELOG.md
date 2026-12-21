@@ -6,6 +6,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-21
+
 ### Fixed
 
 - A する noun with no known reading now leaves the reading empty for every
