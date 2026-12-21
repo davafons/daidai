@@ -99,8 +99,8 @@ module Daidai
       # ones (察さない, 察せる, 察させる).
       def build(strat, kanji, reading, sahen_first: false)
         if strat[:append]
-          kanji = (kanji || reading) + strat[:append]
-          reading += strat[:append]
+          kanji += strat[:append] if kanji
+          reading += strat[:append] unless reading.empty?
         end
 
         PARADIGMS.fetch(strat[:pos_id]).flat_map do |name, negative, polite, rows|
@@ -142,7 +142,7 @@ module Daidai
           # Copula forms are whole suffixes appended to the citation form
           # (静か → 静かだ / 静かではない); no stem stripping or euphony.
           text + row.okuri
-        elsif text.end_with?("ゆく") && row.okuri.start_with?("っ")
+        elsif row.okuri.start_with?("っ") && text.match?(/[ゆユ][くク]\z/)
           # Only 行く's rows end in っ after く. Read ゆく it has no 促音便: its
           # past and te-form are いった and いって (デジタル大辞泉「行く」).
           nil

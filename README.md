@@ -67,6 +67,8 @@ verb.past.reading  # => "かいた"
 
 # A kana-only word is its own reading:
 Daidai.conjugate("する", "vs-i").past.to_s   # => "した"
+Daidai.conjugate("コピー", "vs", reading: "こぴー").past.to_s  # => "コピーした"
+Daidai.conjugate("勉強", "vs").past.reading                   # => nil
 ```
 
 ### Negative & polite
@@ -152,12 +154,18 @@ sudachi.conjugate("食べている").word   # => "食べる"   (progressive → 
 sudachi.conjugate("行った").word       # => "行く"     (irregular v5k-s, correctly identified)
 sudachi.conjugate("高くない").word     # => "高い"     (negative adjective → adj-i)
 sudachi.conjugate("勉強した").word     # => "勉強"     (noun + する → vs)
+sudachi.conjugate("サボった").past.text  # => "サボった"
+sudachi.resolve("サボった").reading      # => "さぼる"
 sudachi.conjugate("猫")               # => nil        (not conjugatable)
 
 sudachi.resolve("来た")   # => #<data Daidai::Sudachi::Resolution word="来る", pos="vk", reading="くる">
 ```
 
 The reading is the dictionary form's own, so 来た resolves to くる, not the き it is read with. `Daidai::Sudachi.jmdict_pos(part_of_speech, dictionary_form)` is the mapping on its own, for an app that already tokenizes.
+
+When Sudachi gives 信ずる for 信じた, `resolve` returns the class `vz`.
+Daidai can deinflect these verbs but has no conjugation table for them, so
+`conjugate` returns `nil`.
 
 Daidai does not depend on kabosu or load it. The tokenizer is anything whose `tokenize` returns morphemes answering `surface`, `part_of_speech`, `dictionary_form` and `dictionary_form_morpheme`, as kabosu 0.7's do. A `Daidai::Sudachi` holds nothing but the tokenizer, so build it once beside the tokenizer and share both across threads.
 
@@ -210,7 +218,10 @@ an ichidan candidate; it must not match a godan かかる entry.
 A katakana adjective conjugates with hiragana endings, as it is usually
 written (スゴイ: スゴかった, カッコイイ: カッコよかった), so its forms deinflect
 to a mixed spelling: スゴかった reaches スゴい. Fold katakana to hiragana on both
-sides of the dictionary lookup to find スゴイ.
+sides of the dictionary lookup to find スゴイ. Daidai composes combining
+dakuten and handakuten in kana. For input such as ﾀﾍﾞﾏｼﾀ, apply
+`text.unicode_normalize(:nfkc).tr("ァ-ヶ", "ぁ-ゖ")` to the lookup key before
+deinflecting. Keep the original text for display and character offsets.
 
 Suru nouns and nominal predicates are dictionary candidates too: 勉強しました
 can reach 勉強 with class `vs-noun`, and 静かだった can reach 静か with classes

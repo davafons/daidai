@@ -6,6 +6,19 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- A する noun with no known reading now leaves the reading empty for every
+  form. The reading of 勉強した is no longer just した.
+- Kana spellings survive a separate phonetic reading. Sudachi now conjugates
+  コピー and サボる as コピーした and サボった. Kana-only する nouns keep their
+  forms in `reading` with `kanji` empty, like other kana words.
+- Sudachi recognizes the irregular endings in いった, 立ち行った, 乞うた,
+  請うた and 恋うた. When it resolves 信じた to 信ずる, the class is `vz` and
+  conjugation returns `nil` instead of inventing 信した.
+- Conjugation and deinflection now read kana with a separate combining
+  dakuten or handakuten, including decomposed forms of 泳ぐ and 泳いだ.
+
 ## [0.5.1] - 2026-12-06
 
 ### Added

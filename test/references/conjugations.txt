@@ -605,66 +605,66 @@ alternative negative 1	待たなかったり	またなかったり
 alternative negative polite 1	待ちませんでしたり	まちませんでしたり
 stem 1	待ち	まち
 == ゆう v5u いう
-non_past 1		いう
-non_past polite 1		いいます
-non_past negative 1		いわない
-non_past negative polite 1		いいません
-past 1		いった
-past polite 1		いいました
-past negative 1		いわなかった
-past negative polite 1		いいませんでした
-te 1		いって
-te polite 1		いいまして
-te negative 1		いわなくて
-te negative 2		いわないで
-te negative polite 1		いいませんで
-provisional 1		いえば
-provisional polite 1		いいますなら
-provisional polite 2		いいますならば
-provisional negative 1		いわなければ
-provisional negative polite 1		いいませんなら
-provisional negative polite 2		いいませんならば
-potential 1		いえる
-potential polite 1		いえます
-potential negative 1		いえない
-potential negative polite 1		いえません
-passive 1		いわれる
-passive polite 1		いわれます
-passive negative 1		いわれない
-passive negative polite 1		いわれません
-causative 1		いわせる
-causative 2		いわす
-causative polite 1		いわせます
-causative polite 2		いわします
-causative negative 1		いわせない
-causative negative 2		いわさない
-causative negative polite 1		いわせません
-causative negative polite 2		いわしません
-causative_passive 1		いわせられる
-causative_passive 2		いわされる
-causative_passive polite 1		いわせられます
-causative_passive polite 2		いわされます
-causative_passive negative 1		いわせられない
-causative_passive negative 2		いわされない
-causative_passive negative polite 1		いわせられません
-causative_passive negative polite 2		いわされません
-volitional 1		いおう
-volitional polite 1		いいましょう
-volitional negative 1		いうまい
-volitional negative polite 1		いいますまい
-imperative 1		いえ
-imperative polite 1		いいなさい
-imperative negative 1		いうな
-imperative negative polite 1		いいなさるな
-conditional 1		いったら
-conditional polite 1		いいましたら
-conditional negative 1		いわなかったら
-conditional negative polite 1		いいませんでしたら
-alternative 1		いったり
-alternative polite 1		いいましたり
-alternative negative 1		いわなかったり
-alternative negative polite 1		いいませんでしたり
-stem 1		いい
+non_past 1		ゆう
+non_past polite 1		ゆいます
+non_past negative 1		ゆわない
+non_past negative polite 1		ゆいません
+past 1		ゆった
+past polite 1		ゆいました
+past negative 1		ゆわなかった
+past negative polite 1		ゆいませんでした
+te 1		ゆって
+te polite 1		ゆいまして
+te negative 1		ゆわなくて
+te negative 2		ゆわないで
+te negative polite 1		ゆいませんで
+provisional 1		ゆえば
+provisional polite 1		ゆいますなら
+provisional polite 2		ゆいますならば
+provisional negative 1		ゆわなければ
+provisional negative polite 1		ゆいませんなら
+provisional negative polite 2		ゆいませんならば
+potential 1		ゆえる
+potential polite 1		ゆえます
+potential negative 1		ゆえない
+potential negative polite 1		ゆえません
+passive 1		ゆわれる
+passive polite 1		ゆわれます
+passive negative 1		ゆわれない
+passive negative polite 1		ゆわれません
+causative 1		ゆわせる
+causative 2		ゆわす
+causative polite 1		ゆわせます
+causative polite 2		ゆわします
+causative negative 1		ゆわせない
+causative negative 2		ゆわさない
+causative negative polite 1		ゆわせません
+causative negative polite 2		ゆわしません
+causative_passive 1		ゆわせられる
+causative_passive 2		ゆわされる
+causative_passive polite 1		ゆわせられます
+causative_passive polite 2		ゆわされます
+causative_passive negative 1		ゆわせられない
+causative_passive negative 2		ゆわされない
+causative_passive negative polite 1		ゆわせられません
+causative_passive negative polite 2		ゆわされません
+volitional 1		ゆおう
+volitional polite 1		ゆいましょう
+volitional negative 1		ゆうまい
+volitional negative polite 1		ゆいますまい
+imperative 1		ゆえ
+imperative polite 1		ゆいなさい
+imperative negative 1		ゆうな
+imperative negative polite 1		ゆいなさるな
+conditional 1		ゆったら
+conditional polite 1		ゆいましたら
+conditional negative 1		ゆわなかったら
+conditional negative polite 1		ゆいませんでしたら
+alternative 1		ゆったり
+alternative polite 1		ゆいましたり
+alternative negative 1		ゆわなかったり
+alternative negative polite 1		ゆいませんでしたり
+stem 1		ゆい
 == いく v5k-s いく
 non_past 1		いく
 non_past polite 1		いきます
@@ -1114,63 +1114,63 @@ alternative negative 2		あいしなかったり
 alternative negative polite 1		あいしませんでしたり
 stem 1		あいし
 == ちゃんと vs ちゃんと
-non_past 1	ちゃんとする	ちゃんとする
-non_past polite 1	ちゃんとします	ちゃんとします
-non_past negative 1	ちゃんとしない	ちゃんとしない
-non_past negative polite 1	ちゃんとしません	ちゃんとしません
-past 1	ちゃんとした	ちゃんとした
-past polite 1	ちゃんとしました	ちゃんとしました
-past negative 1	ちゃんとしなかった	ちゃんとしなかった
-past negative polite 1	ちゃんとしませんでした	ちゃんとしませんでした
-te 1	ちゃんとして	ちゃんとして
-te polite 1	ちゃんとしまして	ちゃんとしまして
-te negative 1	ちゃんとしなくて	ちゃんとしなくて
-te negative 2	ちゃんとしないで	ちゃんとしないで
-te negative polite 1	ちゃんとしませんで	ちゃんとしませんで
-provisional 1	ちゃんとすれば	ちゃんとすれば
-provisional polite 1	ちゃんとしますなら	ちゃんとしますなら
-provisional polite 2	ちゃんとしますならば	ちゃんとしますならば
-provisional negative 1	ちゃんとしなければ	ちゃんとしなければ
-provisional negative polite 1	ちゃんとしませんなら	ちゃんとしませんなら
-provisional negative polite 2	ちゃんとしませんならば	ちゃんとしませんならば
-potential 1	ちゃんとできる	ちゃんとできる
-potential polite 1	ちゃんとできます	ちゃんとできます
-potential negative 1	ちゃんとできない	ちゃんとできない
-potential negative polite 1	ちゃんとできません	ちゃんとできません
-passive 1	ちゃんとされる	ちゃんとされる
-passive polite 1	ちゃんとされます	ちゃんとされます
-passive negative 1	ちゃんとされない	ちゃんとされない
-passive negative polite 1	ちゃんとされません	ちゃんとされません
-causative 1	ちゃんとさせる	ちゃんとさせる
-causative 2	ちゃんとさす	ちゃんとさす
-causative polite 1	ちゃんとさせます	ちゃんとさせます
-causative polite 2	ちゃんとさします	ちゃんとさします
-causative negative 1	ちゃんとさせない	ちゃんとさせない
-causative negative 2	ちゃんとささない	ちゃんとささない
-causative negative polite 1	ちゃんとさせません	ちゃんとさせません
-causative negative polite 2	ちゃんとさしません	ちゃんとさしません
-causative_passive 1	ちゃんとさせられる	ちゃんとさせられる
-causative_passive polite 1	ちゃんとさせられます	ちゃんとさせられます
-causative_passive negative 1	ちゃんとさせられない	ちゃんとさせられない
-causative_passive negative polite 1	ちゃんとさせられません	ちゃんとさせられません
-volitional 1	ちゃんとしよう	ちゃんとしよう
-volitional polite 1	ちゃんとしましょう	ちゃんとしましょう
-volitional negative 1	ちゃんとするまい	ちゃんとするまい
-volitional negative polite 1	ちゃんとしますまい	ちゃんとしますまい
-imperative 1	ちゃんとしろ	ちゃんとしろ
-imperative 2	ちゃんとせよ	ちゃんとせよ
-imperative polite 1	ちゃんとしなさい	ちゃんとしなさい
-imperative negative 1	ちゃんとするな	ちゃんとするな
-imperative negative polite 1	ちゃんとしなさるな	ちゃんとしなさるな
-conditional 1	ちゃんとしたら	ちゃんとしたら
-conditional polite 1	ちゃんとしましたら	ちゃんとしましたら
-conditional negative 1	ちゃんとしなかったら	ちゃんとしなかったら
-conditional negative polite 1	ちゃんとしませんでしたら	ちゃんとしませんでしたら
-alternative 1	ちゃんとしたり	ちゃんとしたり
-alternative polite 1	ちゃんとしましたり	ちゃんとしましたり
-alternative negative 1	ちゃんとしなかったり	ちゃんとしなかったり
-alternative negative polite 1	ちゃんとしませんでしたり	ちゃんとしませんでしたり
-stem 1	ちゃんとし	ちゃんとし
+non_past 1		ちゃんとする
+non_past polite 1		ちゃんとします
+non_past negative 1		ちゃんとしない
+non_past negative polite 1		ちゃんとしません
+past 1		ちゃんとした
+past polite 1		ちゃんとしました
+past negative 1		ちゃんとしなかった
+past negative polite 1		ちゃんとしませんでした
+te 1		ちゃんとして
+te polite 1		ちゃんとしまして
+te negative 1		ちゃんとしなくて
+te negative 2		ちゃんとしないで
+te negative polite 1		ちゃんとしませんで
+provisional 1		ちゃんとすれば
+provisional polite 1		ちゃんとしますなら
+provisional polite 2		ちゃんとしますならば
+provisional negative 1		ちゃんとしなければ
+provisional negative polite 1		ちゃんとしませんなら
+provisional negative polite 2		ちゃんとしませんならば
+potential 1		ちゃんとできる
+potential polite 1		ちゃんとできます
+potential negative 1		ちゃんとできない
+potential negative polite 1		ちゃんとできません
+passive 1		ちゃんとされる
+passive polite 1		ちゃんとされます
+passive negative 1		ちゃんとされない
+passive negative polite 1		ちゃんとされません
+causative 1		ちゃんとさせる
+causative 2		ちゃんとさす
+causative polite 1		ちゃんとさせます
+causative polite 2		ちゃんとさします
+causative negative 1		ちゃんとさせない
+causative negative 2		ちゃんとささない
+causative negative polite 1		ちゃんとさせません
+causative negative polite 2		ちゃんとさしません
+causative_passive 1		ちゃんとさせられる
+causative_passive polite 1		ちゃんとさせられます
+causative_passive negative 1		ちゃんとさせられない
+causative_passive negative polite 1		ちゃんとさせられません
+volitional 1		ちゃんとしよう
+volitional polite 1		ちゃんとしましょう
+volitional negative 1		ちゃんとするまい
+volitional negative polite 1		ちゃんとしますまい
+imperative 1		ちゃんとしろ
+imperative 2		ちゃんとせよ
+imperative polite 1		ちゃんとしなさい
+imperative negative 1		ちゃんとするな
+imperative negative polite 1		ちゃんとしなさるな
+conditional 1		ちゃんとしたら
+conditional polite 1		ちゃんとしましたら
+conditional negative 1		ちゃんとしなかったら
+conditional negative polite 1		ちゃんとしませんでしたら
+alternative 1		ちゃんとしたり
+alternative polite 1		ちゃんとしましたり
+alternative negative 1		ちゃんとしなかったり
+alternative negative polite 1		ちゃんとしませんでしたり
+stem 1		ちゃんとし
 == 好い adj-i よい
 non_past 1	好い	よい
 non_past polite 1	好いです	よいです

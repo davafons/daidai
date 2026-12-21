@@ -36,9 +36,9 @@ module Daidai
     def conjugate(word, pos, reading: nil)
       return nil if word.nil? || word.to_s.empty?
 
-      kanji = word.match?(/\p{Han}/) ? word : nil
-      reading ||= kanji ? nil : word
-      Conjugator.conjugate(kanji: kanji, reading: reading, pos: pos)
+      word = compose_kana(word)
+      kanji = word unless word.match?(/\A[\p{Hiragana}\p{Katakana}ー・ｰ･ﾞﾟ]+\z/)
+      Conjugator.conjugate(kanji:, reading: kanji ? compose_kana(reading) : word, pos:)
     end
 
     # Whether `pos` (a code or array of codes) describes a conjugatable word.
@@ -60,7 +60,17 @@ module Daidai
     def deinflect(text)
       return [] if text.nil? || text.to_s.empty?
 
-      Deinflector.deinflect(text)
+      Deinflector.deinflect(compose_kana(text.to_s))
+    end
+
+    private
+
+    # A stem cut and a suffix lookup both count kana as single characters.
+    # Compose dakuten and handakuten without folding the spelling of the stem.
+    def compose_kana(text)
+      return text unless text&.match?(/[\u3099\u309a]/)
+
+      text.gsub(/[\p{Hiragana}\p{Katakana}][\u3099\u309a]/) { |pair| pair.unicode_normalize(:nfc) }
     end
   end
 end

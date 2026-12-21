@@ -15,7 +15,8 @@ class SudachiTest < Minitest::Test
     nil
   end
 
-  DICTIONARY_READINGS = { "勉強" => "ベンキョウ", "する" => "スル", "行く" => "イク", "猫" => "ネコ" }.freeze
+  DICTIONARY_READINGS = { "勉強" => "ベンキョウ", "する" => "スル", "行く" => "イク", "猫" => "ネコ",
+                          "コピー" => "コピー", "信ずる" => "シンズル" }.freeze
   Morpheme = Data.define(:surface, :part_of_speech, :dictionary_form, :reading_form) do
     def dictionary_form_morpheme
       with(surface: dictionary_form, reading_form: DICTIONARY_READINGS.fetch(dictionary_form))
@@ -51,6 +52,30 @@ class SudachiTest < Minitest::Test
                        Morpheme.new("た", %w[助動詞 * * * 助動詞-タ 終止形-一般], "た", "タ"))
 
     assert_equal Daidai::Sudachi::Resolution.new(word: "勉強", pos: "vs", reading: "べんきょう"), resolver.resolve("勉強した")
+  end
+
+  def test_katakana_spelling_and_dictionary_pronunciation_stay_distinct
+    resolver = sudachi(Morpheme.new("コピー", %w[名詞 普通名詞 サ変可能 * * *], "コピー", "コピー"),
+                       Morpheme.new("し", %w[動詞 非自立可能 * * サ行変格 連用形-一般], "する", "シ"))
+
+    assert_equal %w[コピー vs こぴー], resolver.resolve("コピーした").to_h.values
+    word = resolver.conjugate("コピーした")
+    assert_equal "コピー", word.word
+    assert_equal "コピーした", word.past.text
+  end
+
+  def test_zuru_is_a_distinct_class_even_after_a_suru_noun
+    verb = Morpheme.new("信じ", %w[動詞 一般 * * サ行変格 連用形-一般], "信ずる", "シンジ")
+    noun = Morpheme.new("勉強", %w[名詞 普通名詞 サ変可能 * * *], "勉強", "ベンキョウ")
+
+    [ sudachi(verb), sudachi(noun, verb) ].each do |resolver|
+      assert_equal %w[信ずる vz しんずる], resolver.resolve("信じた").to_h.values
+      assert_nil resolver.conjugate("信じた")
+    end
+    assert_equal "v5r", map(%w[動詞 一般 * * 五段-ラ行 終止形], "引きずる")
+    assert_equal "v5r", map(%w[動詞 一般 * * 五段-ラ行 終止形], "ねじる")
+    assert_equal "v1", map(%w[動詞 一般 * * 上一段-ザ行 終止形], "信じる")
+    assert_equal "vs-i", map(%w[動詞 一般 * * サ行変格 終止形], "愛する")
   end
 
   def test_nothing_conjugating_resolves_to_nil
@@ -90,6 +115,21 @@ class SudachiTest < Minitest::Test
     assert_equal "v5k-s", map(%w[動詞 非自立可能 * * 五段-カ行 終止形], "行く")
     # ある is 五段-ラ行, but its irregular negative (ない) makes it v5r-i.
     assert_equal "v5r-i", map(%w[動詞 非自立可能 * * 五段-ラ行 終止形], "ある")
+  end
+
+  def test_iku_and_yuku_compounds_take_the_special_class
+    ka = %w[動詞 一般 * * 五段-カ行 終止形]
+    %w[いく ゆく イク 行く 往く 逝く 立ち行く 持っていく 消えゆく].each do |lemma|
+      assert_equal "v5k-s", map(ka, lemma), lemma
+    end
+    assert_equal "v5k", map(ka, "書く")
+    assert_nil map(%w[名詞 普通名詞 一般 * * *], "いく")
+  end
+
+  def test_only_the_established_godan_u_exceptions_keep_the_u_in_the_past
+    wa = %w[動詞 一般 * * 五段-ワア行 終止形]
+    %w[問う 裏問う 乞う 請う 恋う].each { |lemma| assert_equal "v5u-s", map(wa, lemma), lemma }
+    %w[買う 思う 行う].each { |lemma| assert_equal "v5u", map(wa, lemma), lemma }
   end
 
   def test_adjectives
@@ -185,5 +225,21 @@ class SudachiTest < Minitest::Test
     assert_equal %w[来る vk くる], resolver.resolve("来た").to_h.values
     assert_equal %w[行く v5k-s いく], resolver.resolve("行った").to_h.values
     assert_equal %w[食べる v1 たべる], resolver.resolve("食べている").to_h.values
+  end
+
+  def test_live_sudachi_preserves_irregular_classes_and_kana_spellings
+    resolver = live
+    { "いった" => %w[いく いった いって], "立ち行った" => %w[立ち行く 立ち行った 立ち行って],
+      "チェックしてる" => %w[チェック チェックした チェックして], "サボった" => %w[サボる サボった サボって],
+      "乞う" => %w[乞う 乞うた 乞うて], "書いた" => %w[書く 書いた 書いて] }.each do |surface, expected|
+      word = resolver.conjugate(surface)
+      assert_equal expected, [ word.word, word.past.text, word.te.text ], surface
+    end
+    assert_nil resolver.conjugate("ゆく").past
+    assert_nil resolver.conjugate("立ち行く").past.reading
+    %w[信じた 感じた 論じた].each do |surface|
+      assert_equal "vz", resolver.resolve(surface).pos, surface
+      assert_nil resolver.conjugate(surface), surface
+    end
   end
 end

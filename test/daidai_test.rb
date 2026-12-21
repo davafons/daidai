@@ -53,6 +53,43 @@ class DaidaiTest < Minitest::Test
     assert_equal "した", w.past.to_s # falls back to the kana
   end
 
+  def test_a_vs_noun_needs_a_stem_reading_for_the_whole_form
+    [ nil, "" ].each do |reading|
+      bare = Daidai.conjugate("勉強", "vs", reading:)
+      assert_equal "勉強した", bare.past.kanji
+      assert(bare.all? { |form| form.reading.nil? })
+    end
+
+    word = Daidai.conjugate("勉強", "vs", reading: "べんきょう")
+    assert_equal "べんきょうした", word.past.reading
+    assert_equal "べんきょうしません", word.polite.negative.non_past.reading
+  end
+
+  def test_a_phonetic_reading_does_not_replace_the_kana_spelling
+    [ %w[コピー vs こぴー コピーした], %w[サボる v5r さぼる サボった],
+      %w[スゴイ adj-i すごい スゴかった], %w[ゆう v5u いう ゆった] ].each do |lemma, pos, reading, past|
+      word = Daidai.conjugate(lemma, pos, reading:)
+      assert_equal lemma, word.word
+      assert_equal past, word.past.text
+      assert_equal past, word.past.reading
+      assert_nil word.past.kanji
+    end
+    assert_equal "コピーして", Daidai.conjugate("コピー", "vs").te.text
+  end
+
+  def test_a_non_kana_spelling_keeps_its_separate_reading
+    word = Daidai.conjugate("ＲＯＭる", "v5r", reading: "ロムる")
+    assert_equal "ＲＯＭった", word.past.text
+    assert_equal "ロムった", word.past.reading
+  end
+
+  def test_a_combining_mark_is_part_of_the_inflecting_kana
+    word = Daidai.conjugate("泳く\u3099", "v5g", reading: "およく\u3099")
+    assert_equal "泳ぐ", word.word
+    assert_equal "泳いだ", word.past.text
+    assert_equal "およいだ", word.past.reading
+  end
+
   def test_keyword_modifiers
     w = Daidai.conjugate("書く", "v5k")
     assert_equal "書く", w.non_past.to_s

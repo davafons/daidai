@@ -149,6 +149,14 @@ class DeinflectorTest < Minitest::Test
     assert_equal %w[-た -ます], chain("食べました", "食べる")
   end
 
+  def test_combining_marks_in_the_stem_and_ending
+    assert accepted?("食へ\u3099た", "食べる", "v1")
+    assert accepted?("泳いた\u3099", "泳ぐ", "v5g")
+    assert accepted?("泳き\u3099ます", "泳ぐ", "v5g")
+    assert accepted?("コヒ\u309Aーした", "コピー", "vs")
+    assert accepted?("ＲＯＭった", "ＲＯＭる", "v5r")
+  end
+
   # A v5u-s verb's past keeps the う (問うた); upstream lists only some of them.
   def test_v5u_s_past_keeps_the_u
     { "厭うた" => "厭う", "給うて" => "給う", "賜うたり" => "賜う", "たもうたら" => "たもう" }.each do |surface, verb|

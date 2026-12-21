@@ -20,8 +20,8 @@ module Daidai
     Resolution = Data.define(:word, :pos, :reading)
 
     # Sudachi 活用型 (conjugation type) => JMdict POS code. Sudachi names the verb
-    # row but not the JMdict subclass for a handful of irregulars, so LEMMA_POS
-    # overrides those by dictionary form.
+    # row but not the JMdict subclass for a handful of irregulars, so
+    # jmdict_pos checks their dictionary forms too.
     CONJUGATION_TYPE = {
       "五段-カ行" => "v5k", "五段-ガ行" => "v5g", "五段-サ行" => "v5s",
       "五段-タ行" => "v5t", "五段-ナ行" => "v5n", "五段-バ行" => "v5b",
@@ -41,16 +41,21 @@ module Daidai
     # Dictionary-form overrides for verbs whose JMdict subclass Sudachi's 活用型
     # can't distinguish (irregular okurigana inside an otherwise-regular row).
     LEMMA_POS = {
-      "行く" => "v5k-s", "逝く" => "v5k-s", "往く" => "v5k-s",
       "有る" => "v5r-i", "在る" => "v5r-i", "ある" => "v5r-i",
-      "問う" => "v5u-s",
       "いい" => "adj-ix"
     }.merge(HONORIFIC_READINGS.transform_values { "v5aru" }).freeze
 
     # A Sudachi part of speech (the six-level array) and dictionary form =>
     # JMdict POS code, or nil when the word does not conjugate.
     def self.jmdict_pos(pos, lemma)
-      LEMMA_POS[lemma] || from_conjugation_type(pos)
+      code = from_conjugation_type(pos)
+      # The same endings occur outside these classes (引きずる is godan).
+      # Check the whole ending so compounds such as 立ち行く use 行く's rows.
+      return "vz" if code == "vs-i" && lemma.match?(/[ずズ][るル]\z/)
+      return "v5k-s" if code == "v5k" && lemma.match?(/[行往逝いイゆユ][くク]\z/)
+      return "v5u-s" if code == "v5u" && lemma.end_with?("問う", "請う", "乞う", "恋う")
+
+      LEMMA_POS[lemma] || code
     end
 
     # Whether a morpheme with this Sudachi part of speech conjugates.
@@ -92,12 +97,12 @@ module Daidai
     private
 
     def resolution(morpheme, preceding)
-      pos = morpheme.part_of_speech
-      if pos[4] == "サ行変格" && preceding && preceding.part_of_speech.values_at(0, 2) == %w[名詞 サ変可能]
+      lemma = morpheme.dictionary_form
+      code = self.class.jmdict_pos(morpheme.part_of_speech, lemma)
+      if code == "vs-i" && %w[する 為る].include?(lemma) && preceding&.part_of_speech&.values_at(0, 2) == %w[名詞 サ変可能]
         return entry(preceding, "vs")
       end
 
-      code = self.class.jmdict_pos(pos, morpheme.dictionary_form)
       code && entry(morpheme, code)
     end
 

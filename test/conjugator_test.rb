@@ -68,6 +68,7 @@ class ConjugatorTest < Minitest::Test
     assert_nil word.te
     assert_nil word.conditional
     assert_nil word.alternative
+    assert_nil Daidai.conjugate("ユク", "v5k-s", reading: "ゆく").past
     assert_equal "ゆかなかった", word.past(negative: true).text
     assert_equal "ゆきました", word.past(polite: true).text
     read = Daidai.conjugate("行く", "v5k-s", reading: "ゆく").past
