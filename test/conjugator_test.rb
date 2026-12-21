@@ -110,6 +110,15 @@ class ConjugatorTest < Minitest::Test
     assert_equal %w[愛します], word.variants(:non_past, polite: true).map(&:text)
   end
 
+  def test_special_suru_order_uses_the_sound_of_a_katakana_stem
+    word = Daidai.conjugate("ダンする", "vs-s", reading: "だんする")
+    assert_equal %w[ダンしない ダンさない], word.variants(:non_past, negative: true).map(&:text)
+    assert_equal "ダンせられる", word.potential.text
+    assert_equal "ポイさない", text("ポイする", "vs-s", :non_past, negative: true)
+    assert_equal "察しない", text("察する", "vs-s", :non_past, reading: "サッスル", negative: true)
+    assert_equal "要しない", text("要する", "vs-s", :non_past, reading: "ヨウスル", negative: true)
+  end
+
   # A vs-s verb also conjugates as the godan す verb (ja.wiktionary 愛する: 五段動詞
   # 愛す のようにも活用する), and its potential is せられる, しられる or the godan
   # せる (Wikipedia, Japanese conjugation: aiseru, aise(ra)reru, aishi(ra)reru;

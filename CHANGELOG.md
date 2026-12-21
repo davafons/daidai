@@ -12,7 +12,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   form. The reading of 勉強した is no longer just した.
 - Kana spellings survive a separate phonetic reading. Sudachi now conjugates
   コピー and サボる as コピーした and サボった. Kana-only する nouns keep their
-  forms in `reading` with `kanji` empty, like other kana words.
+  forms in `reading` with `kanji` empty, like other kana words. For `vs-s`
+  verbs, ン counts like ん when ordering forms, so ダンしない comes first.
 - Sudachi recognizes the irregular endings in いった, 立ち行った, 乞うた,
   請うた and 恋うた. When it resolves 信じた to 信ずる, the class is `vz` and
   conjugation returns `nil` instead of inventing 信した.

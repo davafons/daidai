@@ -82,7 +82,7 @@ module Daidai
         # である is で + ある, and conjugates as ある: であった, でない, であります.
         strat = STRATEGIES.fetch("v5r-i").merge(kind: :copula) if code == "cop" && (kanji || reading).end_with?("である")
 
-        sahen_first = code == "vs-s" && reading.delete_suffix("する").match?(SAHEN_STEM)
+        sahen_first = code == "vs-s" && reading.tr("ァ-ヴ", "ぁ-ゔ").delete_suffix("する").match?(SAHEN_STEM)
         forms = build(strat, kanji, reading, sahen_first: sahen_first)
         if strat[:kind] == :na_adjective
           forms << Form.new(name: :adverbial, negative: false, polite: false, onum: 1,
